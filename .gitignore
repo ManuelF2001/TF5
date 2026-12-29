@@ -1,0 +1,7 @@
+maelstrom
+archives/
+kit/store/
+__pycache__/
+*.pyc
+.vscode/
+.idea/

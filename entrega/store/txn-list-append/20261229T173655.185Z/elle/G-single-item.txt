@@ -1,0 +1,48 @@
+G-single-item #0
+Let:
+  T1 = {:index 1211, :time 12574640019, :type :ok, :process 1, :f :txn, :value [[:r 51 nil] [:append 49 12]]}
+  T2 = {:index 1207, :time 12524982212, :type :ok, :process 0, :f :txn, :value [[:r 50 [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15]] [:append 51 1] [:append 49 11] [:append 51 2]]}
+
+Then:
+  - T1 < T2, because T1 observed the initial (nil) state of 51, which T2 created by appending 1.
+  - However, T2 < T1, because T1 appended 12 after T2 appended 11 to 49: a contradiction!
+
+
+G-single-item #1
+Let:
+  T1 = {:index 1066, :time 11194085665, :type :ok, :process 1, :f :txn, :value [[:r 43 [1 2 3 4]] [:append 45 1] [:append 43 6]]}
+  T2 = {:index 1051, :time 10991340073, :type :ok, :process 0, :f :txn, :value [[:r 42 [1 3 4 5 6 7 8 9 10 11 12 13 14]] [:append 42 15] [:append 43 5]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 5 to 43.
+  - However, T2 < T1, because T1 appended 6 after T2 appended 5 to 43: a contradiction!
+
+
+G-single-item #2
+Let:
+  T1 = {:index 151, :time 1580236486, :type :ok, :process 4, :f :txn, :value [[:r 7 [2 5 6 7]] [:append 6 4] [:append 12 8] [:r 13 [1 2]]]}
+  T2 = {:index 64, :time 764669765, :type :ok, :process 3, :f :txn, :value [[:r 10 [1]] [:append 8 10] [:append 7 8] [:append 8 11]]}
+  T3 = {:index 68, :time 814557784, :type :ok, :process 5, :f :txn, :value [[:r 10 [1 2 3]] [:r 4 [1]] [:append 8 12]]}
+  T4 = {:index 73, :time 865844894, :type :ok, :process 2, :f :txn, :value [[:append 10 8] [:r 10 [1 2 3 4 5 6 7 8]] [:r 10 [1 2 3 4 5 6 7 8]] [:append 8 13]]}
+  T5 = {:index 74, :time 867025501, :type :ok, :process 3, :f :txn, :value [[:append 8 14] [:append 8 15]]}
+  T6 = {:index 97, :time 1070399497, :type :ok, :process 0, :f :txn, :value [[:r 8 [3 4 5 6 7 8 9 10 11 12 13 14 15]] [:append 11 4] [:append 8 16]]}
+  T7 = {:index 101, :time 1120705249, :type :ok, :process 1, :f :txn, :value [[:r 11 [1 3 4]] [:append 11 5] [:append 11 6]]}
+  T8 = {:index 111, :time 1222737705, :type :ok, :process 1, :f :txn, :value [[:append 11 8]]}
+  T9 = {:index 114, :time 1224473338, :type :ok, :process 0, :f :txn, :value [[:append 11 9] [:r 11 [1 2 3 4 5 6 8 9]] [:append 12 1]]}
+  T10 = {:index 118, :time 1275096678, :type :ok, :process 3, :f :txn, :value [[:r 12 [1]] [:r 7 [2 3 4 5 7 8 9]] [:append 11 10] [:append 12 3]]}
+  T11 = {:index 122, :time 1327787903, :type :ok, :process 4, :f :txn, :value [[:append 12 4] [:append 11 11] [:r 7 [2 5 6 7]]]}
+  T12 = {:index 129, :time 1376710896, :type :ok, :process 3, :f :txn, :value [[:r 12 [1 3 4]] [:append 6 3] [:r 7 [2 3 4 5 7 8 9]] [:r 2 nil]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 8 to 7.
+  - T2 < T3, because T3 appended 12 after T2 appended 11 to 8.
+  - T3 < T4, because T4 appended 13 after T3 appended 12 to 8.
+  - T4 < T5, because T5 appended 14 after T4 appended 13 to 8.
+  - T5 < T6, because T6 appended 16 after T5 appended 15 to 8.
+  - T6 < T7, because T7 appended 5 after T6 appended 4 to 11.
+  - T7 < T8, because T8 appended 8 after T7 appended 6 to 11.
+  - T8 < T9, because T9 appended 9 after T8 appended 8 to 11.
+  - T9 < T10, because T10 appended 10 after T9 appended 9 to 11.
+  - T10 < T11, because T11 appended 4 after T10 appended 3 to 12.
+  - T11 < T12, because T12 observed T11's append of 4 to key 12.
+  - However, T12 < T1, because T1 appended 4 after T12 appended 3 to 6: a contradiction!

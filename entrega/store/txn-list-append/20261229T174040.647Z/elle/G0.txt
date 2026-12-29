@@ -1,0 +1,14 @@
+G0 #0
+Let:
+  T1 = {:index 260, :time 11642407330, :type :ok, :process 4, :f :txn, :value [[:append 6 10] [:append 14 4]]}
+  T2 = {:index 289, :time 12766367472, :type :ok, :process 4, :f :txn, :value [[:r 16 [1 4 5 6 7 10 11 12]] [:append 16 13] [:append 14 6] [:r 14 [1 2 3 4 6]]]}
+  T3 = {:index 291, :time 12969498025, :type :ok, :process 5, :f :txn, :value [[:append 16 14]]}
+  T4 = {:index 247, :time 11079511662, :type :ok, :process 4, :f :txn, :value [[:append 6 8] [:append 16 2]]}
+  T5 = {:index 259, :time 11641094233, :type :ok, :process 2, :f :txn, :value [[:append 15 2] [:append 16 6] [:append 6 9] [:append 16 7]]}
+
+Then:
+  - T1 < T2, because T2 appended 6 after T1 appended 4 to 14.
+  - T2 < T3, because T3 appended 14 after T2 appended 13 to 16.
+  - T3 < T4, because T4 appended 2 after T3 appended 14 to 16.
+  - T4 < T5, because T5 appended 9 after T4 appended 8 to 6.
+  - However, T5 < T1, because T1 appended 10 after T5 appended 9 to 6: a contradiction!

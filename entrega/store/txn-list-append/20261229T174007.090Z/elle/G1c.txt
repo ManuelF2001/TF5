@@ -1,0 +1,18 @@
+G1c #0
+Let:
+  T1 = {:index 265, :time 13278669221, :type :ok, :process 0, :f :txn, :value [[:append 16 15] [:append 14 10] [:r 14 [1 2 3 4 6 7 8 9 10]] [:r 6 [1 2 3 4 5 6 7]]]}
+  T2 = {:index 268, :time 13431811344, :type :ok, :process 0, :f :txn, :value [[:r 7 [1 2 3 4 5 6 7 8 9 11 14]] [:append 7 15] [:r 16 [1 2 4 6 7 8 9 12 13 14 15]]]}
+  T3 = {:index 241, :time 11796498625, :type :ok, :process 1, :f :txn, :value [[:append 7 13] [:r 14 [1 2 3 4 6 7]] [:append 16 6] [:r 14 [1 2 3 4 6 7]]]}
+  T4 = {:index 245, :time 11948221422, :type :ok, :process 3, :f :txn, :value [[:r 16 [1 2 4 6]] [:r 16 [1 2 4 6]] [:append 16 7]]}
+  T5 = {:index 247, :time 12000587776, :type :ok, :process 4, :f :txn, :value [[:append 16 8] [:r 7 [1 2 3 4 5 6 7 8 9 11 14]] [:r 16 [1 2 4 6 7 8]]]}
+  T6 = {:index 250, :time 12254801569, :type :ok, :process 5, :f :txn, :value [[:r 16 [1 2 4 6 7 8]] [:append 16 9] [:r 16 [1 2 4 6 7 8 9]] [:append 14 8]]}
+  T7 = {:index 259, :time 12920328264, :type :ok, :process 3, :f :txn, :value [[:append 14 9]]}
+
+Then:
+  - T1 < T2, because T2 observed T1's append of 15 to key 16.
+  - T2 < T3, because T3 appended 13 after T2 appended 15 to 7.
+  - T3 < T4, because T4 appended 7 after T3 appended 6 to 16.
+  - T4 < T5, because T5 appended 8 after T4 appended 7 to 16.
+  - T5 < T6, because T6 appended 9 after T5 appended 8 to 16.
+  - T6 < T7, because T7 appended 9 after T6 appended 8 to 14.
+  - However, T7 < T1, because T1 appended 10 after T7 appended 9 to 14: a contradiction!

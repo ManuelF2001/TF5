@@ -1,0 +1,1080 @@
+DEBUG:root:received {"id":2,"src":"c2","dest":"n0","body":{"type":"init","node_id":"n0","node_ids":["n0","n1","n2"],"msg_id":1}}
+DEBUG:root:sending {"dest": "c2", "src": "n0", "body": {"msg_id": 1, "in_reply_to": 1, "type": "init_ok"}}
+DEBUG:root:received {"id":6,"src":"c6","dest":"n0","body":{"txn":[["append",8,1]],"type":"txn","msg_id":1}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 2, "in_reply_to": 1, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":12,"src":"c9","dest":"n0","body":{"txn":[["append",9,1],["append",9,2],["append",9,3]],"type":"txn","msg_id":1}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 3, "in_reply_to": 1, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":18,"src":"n2","dest":"n0","body":{"msg_id":4,"type":"request_vote","term":1,"last_log_index":0,"last_log_term":0}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 4, "in_reply_to": 4, "type": "request_vote_ok", "term": 1, "granted": true}}
+DEBUG:root:received {"id":22,"src":"n2","dest":"n0","body":{"msg_id":6,"type":"append_entries","term":1,"prev_log_index":0,"prev_log_term":0,"entries":[],"leader_commit":0}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 5, "in_reply_to": 6, "type": "append_entries_ok", "term": 1, "success": true, "match": 0}}
+DEBUG:root:received {"id":26,"src":"n2","dest":"n0","body":{"msg_id":8,"type":"append_entries","term":1,"prev_log_index":0,"prev_log_term":0,"entries":[],"leader_commit":0}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 6, "in_reply_to": 8, "type": "append_entries_ok", "term": 1, "success": true, "match": 0}}
+DEBUG:root:received {"id":30,"src":"c6","dest":"n0","body":{"txn":[["r",8,null],["r",7,null],["r",8,null]],"type":"txn","msg_id":2}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 7, "type": "submit", "entry": ["n0.3", [["r", 8, null], ["r", 7, null], ["r", 8, null]]]}}
+DEBUG:root:received {"id":32,"src":"n2","dest":"n0","body":{"msg_id":10,"in_reply_to":7,"type":"submit_ok"}}
+DEBUG:root:received {"id":33,"src":"n2","dest":"n0","body":{"msg_id":11,"type":"append_entries","term":1,"prev_log_index":0,"prev_log_term":0,"entries":[[1,["n0.3",[["r",8,null],["r",7,null],["r",8,null]]]]],"leader_commit":0}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 8, "in_reply_to": 11, "type": "append_entries_ok", "term": 1, "success": true, "match": 1}}
+DEBUG:root:received {"id":41,"src":"n2","dest":"n0","body":{"msg_id":14,"type":"append_entries","term":1,"prev_log_index":1,"prev_log_term":1,"entries":[[1,["n1.3",[["r",8,null]]]],[1,["n2.3",[["r",9,null]]]]],"leader_commit":1}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 9, "in_reply_to": 2, "type": "txn_ok", "txn": [["r", 8, null], ["r", 7, null], ["r", 8, null]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 10, "in_reply_to": 14, "type": "append_entries_ok", "term": 1, "success": true, "match": 3}}
+DEBUG:root:received {"id":48,"src":"n2","dest":"n0","body":{"msg_id":17,"type":"append_entries","term":1,"prev_log_index":3,"prev_log_term":1,"entries":[[1,["n2.4",[["r",8,null],["append",8,4]]]]],"leader_commit":3}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 11, "in_reply_to": 17, "type": "append_entries_ok", "term": 1, "success": true, "match": 4}}
+DEBUG:root:received {"id":54,"src":"n2","dest":"n0","body":{"msg_id":20,"type":"append_entries","term":1,"prev_log_index":4,"prev_log_term":1,"entries":[],"leader_commit":4}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 12, "in_reply_to": 20, "type": "append_entries_ok", "term": 1, "success": true, "match": 4}}
+DEBUG:root:received {"id":58,"src":"n2","dest":"n0","body":{"msg_id":22,"type":"append_entries","term":1,"prev_log_index":4,"prev_log_term":1,"entries":[],"leader_commit":4}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 13, "in_reply_to": 22, "type": "append_entries_ok", "term": 1, "success": true, "match": 4}}
+DEBUG:root:received {"id":62,"src":"c9","dest":"n0","body":{"txn":[["append",9,6],["append",9,7],["r",6,null]],"type":"txn","msg_id":2}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 14, "type": "submit", "entry": ["n0.4", [["append", 9, 6], ["append", 9, 7], ["r", 6, null]]]}}
+DEBUG:root:received {"id":64,"src":"n2","dest":"n0","body":{"msg_id":24,"in_reply_to":14,"type":"submit_ok"}}
+DEBUG:root:received {"id":65,"src":"n2","dest":"n0","body":{"msg_id":25,"type":"append_entries","term":1,"prev_log_index":4,"prev_log_term":1,"entries":[[1,["n0.4",[["append",9,6],["append",9,7],["r",6,null]]]]],"leader_commit":4}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 15, "in_reply_to": 25, "type": "append_entries_ok", "term": 1, "success": true, "match": 5}}
+DEBUG:root:received {"id":72,"src":"n2","dest":"n0","body":{"msg_id":28,"type":"append_entries","term":1,"prev_log_index":5,"prev_log_term":1,"entries":[[1,["n1.4",[["append",6,3]]]]],"leader_commit":5}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 16, "in_reply_to": 2, "type": "txn_ok", "txn": [["append", 9, 6], ["append", 9, 7], ["r", 6, null]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 17, "in_reply_to": 28, "type": "append_entries_ok", "term": 1, "success": true, "match": 6}}
+DEBUG:root:received {"id":78,"src":"n2","dest":"n0","body":{"msg_id":30,"type":"append_entries","term":1,"prev_log_index":6,"prev_log_term":1,"entries":[[1,["n2.5",[["append",8,5],["append",9,8],["r",9,null]]]]],"leader_commit":6}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 18, "in_reply_to": 30, "type": "append_entries_ok", "term": 1, "success": true, "match": 7}}
+DEBUG:root:received {"id":84,"src":"c6","dest":"n0","body":{"txn":[["append",8,6],["append",7,2]],"type":"txn","msg_id":3}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 19, "type": "submit", "entry": ["n0.5", [["append", 8, 6], ["append", 7, 2]]]}}
+DEBUG:root:received {"id":86,"src":"n2","dest":"n0","body":{"msg_id":33,"in_reply_to":19,"type":"submit_ok"}}
+DEBUG:root:received {"id":87,"src":"n2","dest":"n0","body":{"msg_id":34,"type":"append_entries","term":1,"prev_log_index":7,"prev_log_term":1,"entries":[[1,["n0.5",[["append",8,6],["append",7,2]]]]],"leader_commit":7}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 20, "in_reply_to": 34, "type": "append_entries_ok", "term": 1, "success": true, "match": 8}}
+DEBUG:root:received {"id":95,"src":"n2","dest":"n0","body":{"msg_id":37,"type":"append_entries","term":1,"prev_log_index":8,"prev_log_term":1,"entries":[[1,["n1.5",[["append",9,9]]]],[1,["n2.6",[["r",8,null],["r",8,null]]]]],"leader_commit":8}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 21, "in_reply_to": 3, "type": "txn_ok", "txn": [["append", 8, 6], ["append", 7, 2]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 22, "in_reply_to": 37, "type": "append_entries_ok", "term": 1, "success": true, "match": 10}}
+DEBUG:root:received {"id":101,"src":"n2","dest":"n0","body":{"msg_id":40,"type":"append_entries","term":1,"prev_log_index":10,"prev_log_term":1,"entries":[],"leader_commit":10}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 23, "in_reply_to": 40, "type": "append_entries_ok", "term": 1, "success": true, "match": 10}}
+DEBUG:root:received {"id":107,"src":"n2","dest":"n0","body":{"msg_id":42,"type":"append_entries","term":1,"prev_log_index":10,"prev_log_term":1,"entries":[[1,["n2.7",[["append",7,3],["append",9,10],["r",6,null]]]]],"leader_commit":10}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 24, "in_reply_to": 42, "type": "append_entries_ok", "term": 1, "success": true, "match": 11}}
+DEBUG:root:received {"id":112,"src":"n2","dest":"n0","body":{"msg_id":45,"type":"append_entries","term":1,"prev_log_index":11,"prev_log_term":1,"entries":[],"leader_commit":11}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 25, "in_reply_to": 45, "type": "append_entries_ok", "term": 1, "success": true, "match": 11}}
+DEBUG:root:received {"id":116,"src":"n2","dest":"n0","body":{"msg_id":47,"type":"append_entries","term":1,"prev_log_index":11,"prev_log_term":1,"entries":[],"leader_commit":11}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 26, "in_reply_to": 47, "type": "append_entries_ok", "term": 1, "success": true, "match": 11}}
+DEBUG:root:received {"id":120,"src":"c9","dest":"n0","body":{"txn":[["append",9,11],["append",8,7]],"type":"txn","msg_id":3}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 27, "type": "submit", "entry": ["n0.6", [["append", 9, 11], ["append", 8, 7]]]}}
+DEBUG:root:received {"id":122,"src":"n2","dest":"n0","body":{"msg_id":49,"in_reply_to":27,"type":"submit_ok"}}
+DEBUG:root:received {"id":123,"src":"n2","dest":"n0","body":{"msg_id":50,"type":"append_entries","term":1,"prev_log_index":11,"prev_log_term":1,"entries":[[1,["n0.6",[["append",9,11],["append",8,7]]]]],"leader_commit":11}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 28, "in_reply_to": 50, "type": "append_entries_ok", "term": 1, "success": true, "match": 12}}
+DEBUG:root:received {"id":127,"src":"n2","dest":"n0","body":{"msg_id":52,"type":"append_entries","term":1,"prev_log_index":12,"prev_log_term":1,"entries":[],"leader_commit":12}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 29, "in_reply_to": 3, "type": "txn_ok", "txn": [["append", 9, 11], ["append", 8, 7]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 30, "in_reply_to": 52, "type": "append_entries_ok", "term": 1, "success": true, "match": 12}}
+DEBUG:root:received {"id":135,"src":"n2","dest":"n0","body":{"msg_id":55,"type":"append_entries","term":1,"prev_log_index":12,"prev_log_term":1,"entries":[[1,["n1.6",[["append",6,4]]]]],"leader_commit":12}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 31, "in_reply_to": 55, "type": "append_entries_ok", "term": 1, "success": true, "match": 13}}
+DEBUG:root:received {"id":139,"src":"n2","dest":"n0","body":{"msg_id":57,"type":"append_entries","term":1,"prev_log_index":13,"prev_log_term":1,"entries":[],"leader_commit":13}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 32, "in_reply_to": 57, "type": "append_entries_ok", "term": 1, "success": true, "match": 13}}
+DEBUG:root:received {"id":144,"src":"n2","dest":"n0","body":{"msg_id":59,"type":"append_entries","term":1,"prev_log_index":13,"prev_log_term":1,"entries":[],"leader_commit":13}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 33, "in_reply_to": 59, "type": "append_entries_ok", "term": 1, "success": true, "match": 13}}
+DEBUG:root:received {"id":149,"src":"n2","dest":"n0","body":{"msg_id":61,"type":"append_entries","term":1,"prev_log_index":13,"prev_log_term":1,"entries":[[1,["n2.8",[["r",9,null],["append",9,12]]]]],"leader_commit":13}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 34, "in_reply_to": 61, "type": "append_entries_ok", "term": 1, "success": true, "match": 14}}
+DEBUG:root:received {"id":154,"src":"c6","dest":"n0","body":{"txn":[["r",9,null],["r",7,null],["r",8,null],["r",8,null]],"type":"txn","msg_id":4}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 35, "type": "submit", "entry": ["n0.7", [["r", 9, null], ["r", 7, null], ["r", 8, null], ["r", 8, null]]]}}
+DEBUG:root:received {"id":156,"src":"n2","dest":"n0","body":{"msg_id":64,"in_reply_to":35,"type":"submit_ok"}}
+DEBUG:root:received {"id":157,"src":"n2","dest":"n0","body":{"msg_id":65,"type":"append_entries","term":1,"prev_log_index":14,"prev_log_term":1,"entries":[[1,["n0.7",[["r",9,null],["r",7,null],["r",8,null],["r",8,null]]]]],"leader_commit":14}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 36, "in_reply_to": 65, "type": "append_entries_ok", "term": 1, "success": true, "match": 15}}
+DEBUG:root:received {"id":161,"src":"n2","dest":"n0","body":{"msg_id":67,"type":"append_entries","term":1,"prev_log_index":15,"prev_log_term":1,"entries":[],"leader_commit":15}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 37, "in_reply_to": 4, "type": "txn_ok", "txn": [["r", 9, [6, 7, 8, 9, 10, 11, 12]], ["r", 7, [2, 3]], ["r", 8, [4, 5, 6, 7]], ["r", 8, [4, 5, 6, 7]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 38, "in_reply_to": 67, "type": "append_entries_ok", "term": 1, "success": true, "match": 15}}
+DEBUG:root:received {"id":166,"src":"n2","dest":"n0","body":{"msg_id":69,"type":"append_entries","term":1,"prev_log_index":15,"prev_log_term":1,"entries":[],"leader_commit":15}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 39, "in_reply_to": 69, "type": "append_entries_ok", "term": 1, "success": true, "match": 15}}
+DEBUG:root:received {"id":170,"src":"c6","dest":"n0","body":{"txn":[["append",8,8],["r",8,null]],"type":"txn","msg_id":5}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 40, "type": "submit", "entry": ["n0.8", [["append", 8, 8], ["r", 8, null]]]}}
+DEBUG:root:received {"id":172,"src":"n2","dest":"n0","body":{"msg_id":71,"in_reply_to":40,"type":"submit_ok"}}
+DEBUG:root:received {"id":173,"src":"n2","dest":"n0","body":{"msg_id":72,"type":"append_entries","term":1,"prev_log_index":15,"prev_log_term":1,"entries":[[1,["n0.8",[["append",8,8],["r",8,null]]]]],"leader_commit":15}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 41, "in_reply_to": 72, "type": "append_entries_ok", "term": 1, "success": true, "match": 16}}
+DEBUG:root:received {"id":180,"src":"n2","dest":"n0","body":{"msg_id":75,"type":"append_entries","term":1,"prev_log_index":16,"prev_log_term":1,"entries":[[1,["n1.7",[["r",9,null],["r",8,null],["append",9,13]]]]],"leader_commit":16}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 42, "in_reply_to": 5, "type": "txn_ok", "txn": [["append", 8, 8], ["r", 8, [4, 5, 6, 7, 8]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 43, "in_reply_to": 75, "type": "append_entries_ok", "term": 1, "success": true, "match": 17}}
+DEBUG:root:received {"id":186,"src":"n2","dest":"n0","body":{"msg_id":77,"type":"append_entries","term":1,"prev_log_index":17,"prev_log_term":1,"entries":[[1,["n2.9",[["append",9,14],["append",9,15]]]]],"leader_commit":17}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 44, "in_reply_to": 77, "type": "append_entries_ok", "term": 1, "success": true, "match": 18}}
+DEBUG:root:received {"id":192,"src":"n2","dest":"n0","body":{"msg_id":80,"type":"append_entries","term":1,"prev_log_index":18,"prev_log_term":1,"entries":[],"leader_commit":18}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 45, "in_reply_to": 80, "type": "append_entries_ok", "term": 1, "success": true, "match": 18}}
+DEBUG:root:received {"id":196,"src":"c9","dest":"n0","body":{"txn":[["append",7,4],["r",8,null]],"type":"txn","msg_id":4}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 46, "type": "submit", "entry": ["n0.9", [["append", 7, 4], ["r", 8, null]]]}}
+DEBUG:root:received {"id":198,"src":"n2","dest":"n0","body":{"msg_id":82,"in_reply_to":46,"type":"submit_ok"}}
+DEBUG:root:received {"id":199,"src":"n2","dest":"n0","body":{"msg_id":83,"type":"append_entries","term":1,"prev_log_index":18,"prev_log_term":1,"entries":[[1,["n0.9",[["append",7,4],["r",8,null]]]]],"leader_commit":18}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 47, "in_reply_to": 83, "type": "append_entries_ok", "term": 1, "success": true, "match": 19}}
+DEBUG:root:received {"id":206,"src":"n2","dest":"n0","body":{"msg_id":86,"type":"append_entries","term":1,"prev_log_index":19,"prev_log_term":1,"entries":[[1,["n1.8",[["r",8,null],["append",8,9],["append",9,16],["append",5,1]]]]],"leader_commit":19}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 48, "in_reply_to": 4, "type": "txn_ok", "txn": [["append", 7, 4], ["r", 8, [4, 5, 6, 7, 8]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 49, "in_reply_to": 86, "type": "append_entries_ok", "term": 1, "success": true, "match": 20}}
+DEBUG:root:received {"id":211,"src":"n2","dest":"n0","body":{"msg_id":88,"type":"append_entries","term":1,"prev_log_index":20,"prev_log_term":1,"entries":[],"leader_commit":20}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 50, "in_reply_to": 88, "type": "append_entries_ok", "term": 1, "success": true, "match": 20}}
+DEBUG:root:received {"id":217,"src":"n2","dest":"n0","body":{"msg_id":90,"type":"append_entries","term":1,"prev_log_index":20,"prev_log_term":1,"entries":[[1,["n2.10",[["r",8,null],["r",9,null],["append",2,1],["r",9,null]]]]],"leader_commit":20}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 51, "in_reply_to": 90, "type": "append_entries_ok", "term": 1, "success": true, "match": 21}}
+DEBUG:root:received {"id":222,"src":"n2","dest":"n0","body":{"msg_id":93,"type":"append_entries","term":1,"prev_log_index":21,"prev_log_term":1,"entries":[],"leader_commit":21}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 52, "in_reply_to": 93, "type": "append_entries_ok", "term": 1, "success": true, "match": 21}}
+DEBUG:root:received {"id":226,"src":"n2","dest":"n0","body":{"msg_id":95,"type":"append_entries","term":1,"prev_log_index":21,"prev_log_term":1,"entries":[],"leader_commit":21}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 53, "in_reply_to": 95, "type": "append_entries_ok", "term": 1, "success": true, "match": 21}}
+DEBUG:root:received {"id":230,"src":"c6","dest":"n0","body":{"txn":[["append",10,1]],"type":"txn","msg_id":6}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 54, "type": "submit", "entry": ["n0.10", [["append", 10, 1]]]}}
+DEBUG:root:received {"id":232,"src":"n2","dest":"n0","body":{"msg_id":97,"in_reply_to":54,"type":"submit_ok"}}
+DEBUG:root:received {"id":233,"src":"n2","dest":"n0","body":{"msg_id":98,"type":"append_entries","term":1,"prev_log_index":21,"prev_log_term":1,"entries":[[1,["n0.10",[["append",10,1]]]]],"leader_commit":21}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 55, "in_reply_to": 98, "type": "append_entries_ok", "term": 1, "success": true, "match": 22}}
+DEBUG:root:received {"id":237,"src":"n2","dest":"n0","body":{"msg_id":100,"type":"append_entries","term":1,"prev_log_index":22,"prev_log_term":1,"entries":[],"leader_commit":22}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 56, "in_reply_to": 6, "type": "txn_ok", "txn": [["append", 10, 1]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 57, "in_reply_to": 100, "type": "append_entries_ok", "term": 1, "success": true, "match": 22}}
+DEBUG:root:received {"id":242,"src":"c6","dest":"n0","body":{"txn":[["append",8,10],["append",10,2],["append",10,3]],"type":"txn","msg_id":7}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 58, "type": "submit", "entry": ["n0.11", [["append", 8, 10], ["append", 10, 2], ["append", 10, 3]]]}}
+DEBUG:root:received {"id":244,"src":"n2","dest":"n0","body":{"msg_id":102,"in_reply_to":58,"type":"submit_ok"}}
+DEBUG:root:received {"id":245,"src":"n2","dest":"n0","body":{"msg_id":103,"type":"append_entries","term":1,"prev_log_index":22,"prev_log_term":1,"entries":[[1,["n0.11",[["append",8,10],["append",10,2],["append",10,3]]]]],"leader_commit":22}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 59, "in_reply_to": 103, "type": "append_entries_ok", "term": 1, "success": true, "match": 23}}
+DEBUG:root:received {"id":249,"src":"n2","dest":"n0","body":{"msg_id":105,"type":"append_entries","term":1,"prev_log_index":23,"prev_log_term":1,"entries":[],"leader_commit":23}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 60, "in_reply_to": 7, "type": "txn_ok", "txn": [["append", 8, 10], ["append", 10, 2], ["append", 10, 3]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 61, "in_reply_to": 105, "type": "append_entries_ok", "term": 1, "success": true, "match": 23}}
+DEBUG:root:received {"id":254,"src":"n2","dest":"n0","body":{"msg_id":107,"type":"append_entries","term":1,"prev_log_index":23,"prev_log_term":1,"entries":[],"leader_commit":23}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 62, "in_reply_to": 107, "type": "append_entries_ok", "term": 1, "success": true, "match": 23}}
+DEBUG:root:received {"id":261,"src":"n2","dest":"n0","body":{"msg_id":110,"type":"append_entries","term":1,"prev_log_index":23,"prev_log_term":1,"entries":[[1,["n1.9",[["append",10,4],["append",10,5],["r",7,null]]]]],"leader_commit":23}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 63, "in_reply_to": 110, "type": "append_entries_ok", "term": 1, "success": true, "match": 24}}
+DEBUG:root:received {"id":266,"src":"c9","dest":"n0","body":{"txn":[["r",8,null],["r",10,null],["r",10,null]],"type":"txn","msg_id":5}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 64, "type": "submit", "entry": ["n0.12", [["r", 8, null], ["r", 10, null], ["r", 10, null]]]}}
+DEBUG:root:received {"id":268,"src":"n2","dest":"n0","body":{"msg_id":112,"in_reply_to":64,"type":"submit_ok"}}
+DEBUG:root:received {"id":272,"src":"n2","dest":"n0","body":{"msg_id":114,"type":"append_entries","term":1,"prev_log_index":24,"prev_log_term":1,"entries":[[1,["n2.11",[["append",10,6]]]],[1,["n0.12",[["r",8,null],["r",10,null],["r",10,null]]]],[1,["n1.10",[["r",10,null],["append",10,7]]]]],"leader_commit":24}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 65, "in_reply_to": 114, "type": "append_entries_ok", "term": 1, "success": true, "match": 27}}
+DEBUG:root:received {"id":278,"src":"n2","dest":"n0","body":{"msg_id":117,"type":"append_entries","term":1,"prev_log_index":27,"prev_log_term":1,"entries":[],"leader_commit":27}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 66, "in_reply_to": 5, "type": "txn_ok", "txn": [["r", 8, [4, 5, 6, 7, 8, 9, 10]], ["r", 10, [1, 2, 3, 4, 5, 6]], ["r", 10, [1, 2, 3, 4, 5, 6]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 67, "in_reply_to": 117, "type": "append_entries_ok", "term": 1, "success": true, "match": 27}}
+DEBUG:root:received {"id":284,"src":"n2","dest":"n0","body":{"msg_id":119,"type":"append_entries","term":1,"prev_log_index":27,"prev_log_term":1,"entries":[],"leader_commit":27}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 68, "in_reply_to": 119, "type": "append_entries_ok", "term": 1, "success": true, "match": 27}}
+DEBUG:root:received {"id":289,"src":"n2","dest":"n0","body":{"msg_id":121,"type":"append_entries","term":1,"prev_log_index":27,"prev_log_term":1,"entries":[[1,["n2.12",[["r",10,null],["append",6,5]]]]],"leader_commit":27}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 69, "in_reply_to": 121, "type": "append_entries_ok", "term": 1, "success": true, "match": 28}}
+DEBUG:root:received {"id":294,"src":"c6","dest":"n0","body":{"txn":[["append",6,6],["append",8,11],["r",10,null]],"type":"txn","msg_id":8}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 70, "type": "submit", "entry": ["n0.13", [["append", 6, 6], ["append", 8, 11], ["r", 10, null]]]}}
+DEBUG:root:received {"id":296,"src":"n2","dest":"n0","body":{"msg_id":124,"in_reply_to":70,"type":"submit_ok"}}
+DEBUG:root:received {"id":297,"src":"n2","dest":"n0","body":{"msg_id":125,"type":"append_entries","term":1,"prev_log_index":28,"prev_log_term":1,"entries":[[1,["n0.13",[["append",6,6],["append",8,11],["r",10,null]]]]],"leader_commit":28}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 71, "in_reply_to": 125, "type": "append_entries_ok", "term": 1, "success": true, "match": 29}}
+DEBUG:root:received {"id":301,"src":"n2","dest":"n0","body":{"msg_id":127,"type":"append_entries","term":1,"prev_log_index":29,"prev_log_term":1,"entries":[],"leader_commit":29}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 72, "in_reply_to": 8, "type": "txn_ok", "txn": [["append", 6, 6], ["append", 8, 11], ["r", 10, [1, 2, 3, 4, 5, 6, 7]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 73, "in_reply_to": 127, "type": "append_entries_ok", "term": 1, "success": true, "match": 29}}
+DEBUG:root:received {"id":306,"src":"n2","dest":"n0","body":{"msg_id":129,"type":"append_entries","term":1,"prev_log_index":29,"prev_log_term":1,"entries":[],"leader_commit":29}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 74, "in_reply_to": 129, "type": "append_entries_ok", "term": 1, "success": true, "match": 29}}
+DEBUG:root:received {"id":310,"src":"n2","dest":"n0","body":{"msg_id":131,"type":"append_entries","term":1,"prev_log_index":29,"prev_log_term":1,"entries":[],"leader_commit":29}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 75, "in_reply_to": 131, "type": "append_entries_ok", "term": 1, "success": true, "match": 29}}
+DEBUG:root:received {"id":314,"src":"c6","dest":"n0","body":{"txn":[["r",10,null]],"type":"txn","msg_id":9}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 76, "type": "submit", "entry": ["n0.14", [["r", 10, null]]]}}
+DEBUG:root:received {"id":316,"src":"n2","dest":"n0","body":{"msg_id":133,"in_reply_to":76,"type":"submit_ok"}}
+DEBUG:root:received {"id":317,"src":"n2","dest":"n0","body":{"msg_id":134,"type":"append_entries","term":1,"prev_log_index":29,"prev_log_term":1,"entries":[[1,["n0.14",[["r",10,null]]]]],"leader_commit":29}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 77, "in_reply_to": 134, "type": "append_entries_ok", "term": 1, "success": true, "match": 30}}
+DEBUG:root:received {"id":321,"src":"n2","dest":"n0","body":{"msg_id":136,"type":"append_entries","term":1,"prev_log_index":30,"prev_log_term":1,"entries":[],"leader_commit":30}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 78, "in_reply_to": 9, "type": "txn_ok", "txn": [["r", 10, [1, 2, 3, 4, 5, 6, 7]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 79, "in_reply_to": 136, "type": "append_entries_ok", "term": 1, "success": true, "match": 30}}
+DEBUG:root:received {"id":330,"src":"n2","dest":"n0","body":{"msg_id":139,"type":"append_entries","term":1,"prev_log_index":30,"prev_log_term":1,"entries":[[1,["n1.11",[["append",10,8],["append",10,9],["append",10,10],["append",8,12]]]],[1,["n2.13",[["r",10,null]]]]],"leader_commit":30}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 80, "in_reply_to": 139, "type": "append_entries_ok", "term": 1, "success": true, "match": 32}}
+DEBUG:root:received {"id":335,"src":"n2","dest":"n0","body":{"msg_id":142,"type":"append_entries","term":1,"prev_log_index":32,"prev_log_term":1,"entries":[],"leader_commit":32}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 81, "in_reply_to": 142, "type": "append_entries_ok", "term": 1, "success": true, "match": 32}}
+DEBUG:root:received {"id":340,"src":"n2","dest":"n0","body":{"msg_id":144,"type":"append_entries","term":1,"prev_log_index":32,"prev_log_term":1,"entries":[],"leader_commit":32}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 82, "in_reply_to": 144, "type": "append_entries_ok", "term": 1, "success": true, "match": 32}}
+DEBUG:root:received {"id":344,"src":"c9","dest":"n0","body":{"txn":[["append",8,13],["r",10,null],["r",8,null]],"type":"txn","msg_id":6}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 83, "type": "submit", "entry": ["n0.15", [["append", 8, 13], ["r", 10, null], ["r", 8, null]]]}}
+DEBUG:root:received {"id":346,"src":"n2","dest":"n0","body":{"msg_id":146,"in_reply_to":83,"type":"submit_ok"}}
+DEBUG:root:received {"id":347,"src":"n2","dest":"n0","body":{"msg_id":147,"type":"append_entries","term":1,"prev_log_index":32,"prev_log_term":1,"entries":[[1,["n0.15",[["append",8,13],["r",10,null],["r",8,null]]]]],"leader_commit":32}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 84, "in_reply_to": 147, "type": "append_entries_ok", "term": 1, "success": true, "match": 33}}
+DEBUG:root:received {"id":351,"src":"n2","dest":"n0","body":{"msg_id":149,"type":"append_entries","term":1,"prev_log_index":33,"prev_log_term":1,"entries":[],"leader_commit":33}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 85, "in_reply_to": 6, "type": "txn_ok", "txn": [["append", 8, 13], ["r", 10, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], ["r", 8, [4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 86, "in_reply_to": 149, "type": "append_entries_ok", "term": 1, "success": true, "match": 33}}
+DEBUG:root:received {"id":356,"src":"n2","dest":"n0","body":{"msg_id":151,"type":"append_entries","term":1,"prev_log_index":33,"prev_log_term":1,"entries":[],"leader_commit":33}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 87, "in_reply_to": 151, "type": "append_entries_ok", "term": 1, "success": true, "match": 33}}
+DEBUG:root:received {"id":361,"src":"n2","dest":"n0","body":{"msg_id":153,"type":"append_entries","term":1,"prev_log_index":33,"prev_log_term":1,"entries":[],"leader_commit":33}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 88, "in_reply_to": 153, "type": "append_entries_ok", "term": 1, "success": true, "match": 33}}
+DEBUG:root:received {"id":367,"src":"n2","dest":"n0","body":{"msg_id":156,"type":"append_entries","term":1,"prev_log_index":33,"prev_log_term":1,"entries":[[1,["n1.12",[["append",10,11],["r",10,null],["append",10,12]]]]],"leader_commit":33}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 89, "in_reply_to": 156, "type": "append_entries_ok", "term": 1, "success": true, "match": 34}}
+DEBUG:root:received {"id":371,"src":"n2","dest":"n0","body":{"msg_id":158,"type":"append_entries","term":1,"prev_log_index":34,"prev_log_term":1,"entries":[],"leader_commit":34}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 90, "in_reply_to": 158, "type": "append_entries_ok", "term": 1, "success": true, "match": 34}}
+DEBUG:root:received {"id":377,"src":"n2","dest":"n0","body":{"msg_id":160,"type":"append_entries","term":1,"prev_log_index":34,"prev_log_term":1,"entries":[[1,["n2.14",[["append",8,14],["r",3,null]]]]],"leader_commit":34}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 91, "in_reply_to": 160, "type": "append_entries_ok", "term": 1, "success": true, "match": 35}}
+DEBUG:root:received {"id":382,"src":"n2","dest":"n0","body":{"msg_id":163,"type":"append_entries","term":1,"prev_log_index":35,"prev_log_term":1,"entries":[],"leader_commit":35}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 92, "in_reply_to": 163, "type": "append_entries_ok", "term": 1, "success": true, "match": 35}}
+DEBUG:root:received {"id":386,"src":"c6","dest":"n0","body":{"txn":[["append",7,5],["append",10,13],["append",10,14],["r",10,null]],"type":"txn","msg_id":10}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 93, "type": "submit", "entry": ["n0.16", [["append", 7, 5], ["append", 10, 13], ["append", 10, 14], ["r", 10, null]]]}}
+DEBUG:root:received {"id":388,"src":"n2","dest":"n0","body":{"msg_id":165,"in_reply_to":93,"type":"submit_ok"}}
+DEBUG:root:received {"id":389,"src":"n2","dest":"n0","body":{"msg_id":166,"type":"append_entries","term":1,"prev_log_index":35,"prev_log_term":1,"entries":[[1,["n0.16",[["append",7,5],["append",10,13],["append",10,14],["r",10,null]]]]],"leader_commit":35}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 94, "in_reply_to": 166, "type": "append_entries_ok", "term": 1, "success": true, "match": 36}}
+DEBUG:root:received {"id":396,"src":"n2","dest":"n0","body":{"msg_id":169,"type":"append_entries","term":1,"prev_log_index":36,"prev_log_term":1,"entries":[[1,["n1.13",[["append",10,15],["r",10,null],["append",8,15]]]]],"leader_commit":36}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 95, "in_reply_to": 10, "type": "txn_ok", "txn": [["append", 7, 5], ["append", 10, 13], ["append", 10, 14], ["r", 10, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 96, "in_reply_to": 169, "type": "append_entries_ok", "term": 1, "success": true, "match": 37}}
+DEBUG:root:received {"id":401,"src":"n2","dest":"n0","body":{"msg_id":171,"type":"append_entries","term":1,"prev_log_index":37,"prev_log_term":1,"entries":[],"leader_commit":37}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 97, "in_reply_to": 171, "type": "append_entries_ok", "term": 1, "success": true, "match": 37}}
+DEBUG:root:received {"id":406,"src":"n2","dest":"n0","body":{"msg_id":173,"type":"append_entries","term":1,"prev_log_index":37,"prev_log_term":1,"entries":[],"leader_commit":37}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 98, "in_reply_to": 173, "type": "append_entries_ok", "term": 1, "success": true, "match": 37}}
+DEBUG:root:received {"id":413,"src":"n2","dest":"n0","body":{"msg_id":176,"type":"append_entries","term":1,"prev_log_index":37,"prev_log_term":1,"entries":[[1,["n1.14",[["append",7,6],["r",8,null],["append",8,16],["append",10,16]]]]],"leader_commit":37}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 99, "in_reply_to": 176, "type": "append_entries_ok", "term": 1, "success": true, "match": 38}}
+DEBUG:root:received {"id":417,"src":"n2","dest":"n0","body":{"msg_id":178,"type":"append_entries","term":1,"prev_log_index":38,"prev_log_term":1,"entries":[],"leader_commit":38}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 100, "in_reply_to": 178, "type": "append_entries_ok", "term": 1, "success": true, "match": 38}}
+DEBUG:root:received {"id":422,"src":"n2","dest":"n0","body":{"msg_id":180,"type":"append_entries","term":1,"prev_log_index":38,"prev_log_term":1,"entries":[],"leader_commit":38}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 101, "in_reply_to": 180, "type": "append_entries_ok", "term": 1, "success": true, "match": 38}}
+DEBUG:root:received {"id":426,"src":"n2","dest":"n0","body":{"msg_id":182,"type":"append_entries","term":1,"prev_log_index":38,"prev_log_term":1,"entries":[],"leader_commit":38}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 102, "in_reply_to": 182, "type": "append_entries_ok", "term": 1, "success": true, "match": 38}}
+DEBUG:root:received {"id":431,"src":"n2","dest":"n0","body":{"msg_id":184,"type":"append_entries","term":1,"prev_log_index":38,"prev_log_term":1,"entries":[[1,["n2.15",[["r",7,null],["r",11,null],["r",7,null]]]]],"leader_commit":38}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 103, "in_reply_to": 184, "type": "append_entries_ok", "term": 1, "success": true, "match": 39}}
+DEBUG:root:received {"id":436,"src":"n2","dest":"n0","body":{"msg_id":187,"type":"append_entries","term":1,"prev_log_index":39,"prev_log_term":1,"entries":[],"leader_commit":39}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 104, "in_reply_to": 187, "type": "append_entries_ok", "term": 1, "success": true, "match": 39}}
+DEBUG:root:received {"id":440,"src":"c9","dest":"n0","body":{"txn":[["r",11,null],["append",6,7],["r",11,null],["r",11,null]],"type":"txn","msg_id":7}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 105, "type": "submit", "entry": ["n0.17", [["r", 11, null], ["append", 6, 7], ["r", 11, null], ["r", 11, null]]]}}
+DEBUG:root:received {"id":442,"src":"n2","dest":"n0","body":{"msg_id":189,"in_reply_to":105,"type":"submit_ok"}}
+DEBUG:root:received {"id":443,"src":"n2","dest":"n0","body":{"msg_id":190,"type":"append_entries","term":1,"prev_log_index":39,"prev_log_term":1,"entries":[[1,["n0.17",[["r",11,null],["append",6,7],["r",11,null],["r",11,null]]]]],"leader_commit":39}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 106, "in_reply_to": 190, "type": "append_entries_ok", "term": 1, "success": true, "match": 40}}
+DEBUG:root:received {"id":447,"src":"n2","dest":"n0","body":{"msg_id":192,"type":"append_entries","term":1,"prev_log_index":40,"prev_log_term":1,"entries":[],"leader_commit":40}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 107, "in_reply_to": 7, "type": "txn_ok", "txn": [["r", 11, null], ["append", 6, 7], ["r", 11, null], ["r", 11, null]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 108, "in_reply_to": 192, "type": "append_entries_ok", "term": 1, "success": true, "match": 40}}
+DEBUG:root:received {"id":452,"src":"n2","dest":"n0","body":{"msg_id":194,"type":"append_entries","term":1,"prev_log_index":40,"prev_log_term":1,"entries":[],"leader_commit":40}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 109, "in_reply_to": 194, "type": "append_entries_ok", "term": 1, "success": true, "match": 40}}
+DEBUG:root:received {"id":456,"src":"n2","dest":"n0","body":{"msg_id":196,"type":"append_entries","term":1,"prev_log_index":40,"prev_log_term":1,"entries":[],"leader_commit":40}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 110, "in_reply_to": 196, "type": "append_entries_ok", "term": 1, "success": true, "match": 40}}
+DEBUG:root:received {"id":464,"src":"n2","dest":"n0","body":{"msg_id":199,"type":"append_entries","term":1,"prev_log_index":40,"prev_log_term":1,"entries":[[1,["n1.15",[["r",7,null],["r",11,null]]]],[1,["n2.16",[["append",11,1],["r",11,null]]]]],"leader_commit":40}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 111, "in_reply_to": 199, "type": "append_entries_ok", "term": 1, "success": true, "match": 42}}
+DEBUG:root:received {"id":469,"src":"n2","dest":"n0","body":{"msg_id":202,"type":"append_entries","term":1,"prev_log_index":42,"prev_log_term":1,"entries":[],"leader_commit":42}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 112, "in_reply_to": 202, "type": "append_entries_ok", "term": 1, "success": true, "match": 42}}
+DEBUG:root:received {"id":474,"src":"c6","dest":"n0","body":{"txn":[["append",11,2],["append",11,3],["append",12,1],["append",12,2]],"type":"txn","msg_id":11}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 113, "type": "submit", "entry": ["n0.18", [["append", 11, 2], ["append", 11, 3], ["append", 12, 1], ["append", 12, 2]]]}}
+DEBUG:root:received {"id":476,"src":"n2","dest":"n0","body":{"msg_id":204,"in_reply_to":113,"type":"submit_ok"}}
+DEBUG:root:received {"id":477,"src":"n2","dest":"n0","body":{"msg_id":205,"type":"append_entries","term":1,"prev_log_index":42,"prev_log_term":1,"entries":[[1,["n0.18",[["append",11,2],["append",11,3],["append",12,1],["append",12,2]]]]],"leader_commit":42}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 114, "in_reply_to": 205, "type": "append_entries_ok", "term": 1, "success": true, "match": 43}}
+DEBUG:root:received {"id":481,"src":"n2","dest":"n0","body":{"msg_id":207,"type":"append_entries","term":1,"prev_log_index":43,"prev_log_term":1,"entries":[],"leader_commit":43}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 115, "in_reply_to": 11, "type": "txn_ok", "txn": [["append", 11, 2], ["append", 11, 3], ["append", 12, 1], ["append", 12, 2]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 116, "in_reply_to": 207, "type": "append_entries_ok", "term": 1, "success": true, "match": 43}}
+DEBUG:root:received {"id":486,"src":"c6","dest":"n0","body":{"txn":[["r",11,null]],"type":"txn","msg_id":12}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 117, "type": "submit", "entry": ["n0.19", [["r", 11, null]]]}}
+DEBUG:root:received {"id":488,"src":"n2","dest":"n0","body":{"msg_id":209,"in_reply_to":117,"type":"submit_ok"}}
+DEBUG:root:received {"id":489,"src":"n2","dest":"n0","body":{"msg_id":210,"type":"append_entries","term":1,"prev_log_index":43,"prev_log_term":1,"entries":[[1,["n0.19",[["r",11,null]]]]],"leader_commit":43}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 118, "in_reply_to": 210, "type": "append_entries_ok", "term": 1, "success": true, "match": 44}}
+DEBUG:root:received {"id":493,"src":"n2","dest":"n0","body":{"msg_id":212,"type":"append_entries","term":1,"prev_log_index":44,"prev_log_term":1,"entries":[],"leader_commit":44}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 119, "in_reply_to": 12, "type": "txn_ok", "txn": [["r", 11, [1, 2, 3]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 120, "in_reply_to": 212, "type": "append_entries_ok", "term": 1, "success": true, "match": 44}}
+DEBUG:root:received {"id":498,"src":"n2","dest":"n0","body":{"msg_id":214,"type":"append_entries","term":1,"prev_log_index":44,"prev_log_term":1,"entries":[],"leader_commit":44}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 121, "in_reply_to": 214, "type": "append_entries_ok", "term": 1, "success": true, "match": 44}}
+DEBUG:root:received {"id":506,"src":"n2","dest":"n0","body":{"msg_id":217,"type":"append_entries","term":1,"prev_log_index":44,"prev_log_term":1,"entries":[[1,["n1.16",[["r",12,null]]]],[1,["n2.17",[["append",6,8],["r",12,null],["r",11,null]]]]],"leader_commit":44}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 122, "in_reply_to": 217, "type": "append_entries_ok", "term": 1, "success": true, "match": 46}}
+DEBUG:root:received {"id":511,"src":"n2","dest":"n0","body":{"msg_id":220,"type":"append_entries","term":1,"prev_log_index":46,"prev_log_term":1,"entries":[],"leader_commit":46}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 123, "in_reply_to": 220, "type": "append_entries_ok", "term": 1, "success": true, "match": 46}}
+DEBUG:root:received {"id":516,"src":"n2","dest":"n0","body":{"msg_id":222,"type":"append_entries","term":1,"prev_log_index":46,"prev_log_term":1,"entries":[],"leader_commit":46}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 124, "in_reply_to": 222, "type": "append_entries_ok", "term": 1, "success": true, "match": 46}}
+DEBUG:root:received {"id":520,"src":"c9","dest":"n0","body":{"txn":[["r",7,null],["r",11,null]],"type":"txn","msg_id":8}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 125, "type": "submit", "entry": ["n0.20", [["r", 7, null], ["r", 11, null]]]}}
+DEBUG:root:received {"id":522,"src":"n2","dest":"n0","body":{"msg_id":224,"in_reply_to":125,"type":"submit_ok"}}
+DEBUG:root:received {"id":523,"src":"n2","dest":"n0","body":{"msg_id":225,"type":"append_entries","term":1,"prev_log_index":46,"prev_log_term":1,"entries":[[1,["n0.20",[["r",7,null],["r",11,null]]]]],"leader_commit":46}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 126, "in_reply_to": 225, "type": "append_entries_ok", "term": 1, "success": true, "match": 47}}
+DEBUG:root:received {"id":527,"src":"n2","dest":"n0","body":{"msg_id":227,"type":"append_entries","term":1,"prev_log_index":47,"prev_log_term":1,"entries":[],"leader_commit":47}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 127, "in_reply_to": 8, "type": "txn_ok", "txn": [["r", 7, [2, 3, 4, 5, 6]], ["r", 11, [1, 2, 3]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 128, "in_reply_to": 227, "type": "append_entries_ok", "term": 1, "success": true, "match": 47}}
+DEBUG:root:received {"id":532,"src":"n2","dest":"n0","body":{"msg_id":229,"type":"append_entries","term":1,"prev_log_index":47,"prev_log_term":1,"entries":[],"leader_commit":47}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 129, "in_reply_to": 229, "type": "append_entries_ok", "term": 1, "success": true, "match": 47}}
+DEBUG:root:received {"id":540,"src":"n2","dest":"n0","body":{"msg_id":232,"type":"append_entries","term":1,"prev_log_index":47,"prev_log_term":1,"entries":[[1,["n1.17",[["append",7,7]]]],[1,["n2.18",[["r",11,null],["r",11,null]]]]],"leader_commit":47}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 130, "in_reply_to": 232, "type": "append_entries_ok", "term": 1, "success": true, "match": 49}}
+DEBUG:root:received {"id":545,"src":"n2","dest":"n0","body":{"msg_id":235,"type":"append_entries","term":1,"prev_log_index":49,"prev_log_term":1,"entries":[],"leader_commit":49}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 131, "in_reply_to": 235, "type": "append_entries_ok", "term": 1, "success": true, "match": 49}}
+DEBUG:root:received {"id":550,"src":"n2","dest":"n0","body":{"msg_id":237,"type":"append_entries","term":1,"prev_log_index":49,"prev_log_term":1,"entries":[],"leader_commit":49}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 132, "in_reply_to": 237, "type": "append_entries_ok", "term": 1, "success": true, "match": 49}}
+DEBUG:root:received {"id":554,"src":"c6","dest":"n0","body":{"txn":[["append",11,4],["r",6,null]],"type":"txn","msg_id":13}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 133, "type": "submit", "entry": ["n0.21", [["append", 11, 4], ["r", 6, null]]]}}
+DEBUG:root:received {"id":556,"src":"n2","dest":"n0","body":{"msg_id":239,"in_reply_to":133,"type":"submit_ok"}}
+DEBUG:root:received {"id":557,"src":"n2","dest":"n0","body":{"msg_id":240,"type":"append_entries","term":1,"prev_log_index":49,"prev_log_term":1,"entries":[[1,["n0.21",[["append",11,4],["r",6,null]]]]],"leader_commit":49}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 134, "in_reply_to": 240, "type": "append_entries_ok", "term": 1, "success": true, "match": 50}}
+DEBUG:root:received {"id":564,"src":"n2","dest":"n0","body":{"msg_id":243,"type":"append_entries","term":1,"prev_log_index":50,"prev_log_term":1,"entries":[[1,["n1.18",[["r",6,null]]]]],"leader_commit":50}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 135, "in_reply_to": 13, "type": "txn_ok", "txn": [["append", 11, 4], ["r", 6, [3, 4, 5, 6, 7, 8]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 136, "in_reply_to": 243, "type": "append_entries_ok", "term": 1, "success": true, "match": 51}}
+DEBUG:root:received {"id":569,"src":"n2","dest":"n0","body":{"msg_id":245,"type":"append_entries","term":1,"prev_log_index":51,"prev_log_term":1,"entries":[],"leader_commit":51}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 137, "in_reply_to": 245, "type": "append_entries_ok", "term": 1, "success": true, "match": 51}}
+DEBUG:root:received {"id":577,"src":"n2","dest":"n0","body":{"msg_id":248,"type":"append_entries","term":1,"prev_log_index":51,"prev_log_term":1,"entries":[[1,["n1.19",[["append",12,3],["r",12,null],["append",11,5]]]]],"leader_commit":51}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 138, "in_reply_to": 248, "type": "append_entries_ok", "term": 1, "success": true, "match": 52}}
+DEBUG:root:received {"id":581,"src":"n2","dest":"n0","body":{"msg_id":250,"type":"append_entries","term":1,"prev_log_index":52,"prev_log_term":1,"entries":[],"leader_commit":52}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 139, "in_reply_to": 250, "type": "append_entries_ok", "term": 1, "success": true, "match": 52}}
+DEBUG:root:received {"id":586,"src":"n2","dest":"n0","body":{"msg_id":252,"type":"append_entries","term":1,"prev_log_index":52,"prev_log_term":1,"entries":[],"leader_commit":52}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 140, "in_reply_to": 252, "type": "append_entries_ok", "term": 1, "success": true, "match": 52}}
+DEBUG:root:received {"id":591,"src":"n2","dest":"n0","body":{"msg_id":254,"type":"append_entries","term":1,"prev_log_index":52,"prev_log_term":1,"entries":[[1,["n2.19",[["append",12,4],["append",11,6]]]]],"leader_commit":52}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 141, "in_reply_to": 254, "type": "append_entries_ok", "term": 1, "success": true, "match": 53}}
+DEBUG:root:received {"id":596,"src":"c9","dest":"n0","body":{"txn":[["append",12,5],["append",11,7],["append",11,8]],"type":"txn","msg_id":9}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 142, "type": "submit", "entry": ["n0.22", [["append", 12, 5], ["append", 11, 7], ["append", 11, 8]]]}}
+DEBUG:root:received {"id":598,"src":"n2","dest":"n0","body":{"msg_id":257,"in_reply_to":142,"type":"submit_ok"}}
+DEBUG:root:received {"id":599,"src":"n2","dest":"n0","body":{"msg_id":258,"type":"append_entries","term":1,"prev_log_index":53,"prev_log_term":1,"entries":[[1,["n0.22",[["append",12,5],["append",11,7],["append",11,8]]]]],"leader_commit":53}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 143, "in_reply_to": 258, "type": "append_entries_ok", "term": 1, "success": true, "match": 54}}
+DEBUG:root:received {"id":603,"src":"n2","dest":"n0","body":{"msg_id":260,"type":"append_entries","term":1,"prev_log_index":54,"prev_log_term":1,"entries":[],"leader_commit":54}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 144, "in_reply_to": 9, "type": "txn_ok", "txn": [["append", 12, 5], ["append", 11, 7], ["append", 11, 8]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 145, "in_reply_to": 260, "type": "append_entries_ok", "term": 1, "success": true, "match": 54}}
+DEBUG:root:received {"id":608,"src":"n2","dest":"n0","body":{"msg_id":262,"type":"append_entries","term":1,"prev_log_index":54,"prev_log_term":1,"entries":[],"leader_commit":54}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 146, "in_reply_to": 262, "type": "append_entries_ok", "term": 1, "success": true, "match": 54}}
+DEBUG:root:received {"id":615,"src":"n2","dest":"n0","body":{"msg_id":265,"type":"append_entries","term":1,"prev_log_index":54,"prev_log_term":1,"entries":[[1,["n1.20",[["append",4,2],["r",11,null],["append",11,9]]]]],"leader_commit":54}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 147, "in_reply_to": 265, "type": "append_entries_ok", "term": 1, "success": true, "match": 55}}
+DEBUG:root:received {"id":619,"src":"n2","dest":"n0","body":{"msg_id":267,"type":"append_entries","term":1,"prev_log_index":55,"prev_log_term":1,"entries":[],"leader_commit":55}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 148, "in_reply_to": 267, "type": "append_entries_ok", "term": 1, "success": true, "match": 55}}
+DEBUG:root:received {"id":624,"src":"n2","dest":"n0","body":{"msg_id":269,"type":"append_entries","term":1,"prev_log_index":55,"prev_log_term":1,"entries":[],"leader_commit":55}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 149, "in_reply_to": 269, "type": "append_entries_ok", "term": 1, "success": true, "match": 55}}
+DEBUG:root:received {"id":629,"src":"n2","dest":"n0","body":{"msg_id":271,"type":"append_entries","term":1,"prev_log_index":55,"prev_log_term":1,"entries":[[1,["n2.20",[["r",6,null]]]]],"leader_commit":55}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 150, "in_reply_to": 271, "type": "append_entries_ok", "term": 1, "success": true, "match": 56}}
+DEBUG:root:received {"id":634,"src":"n2","dest":"n0","body":{"msg_id":274,"type":"append_entries","term":1,"prev_log_index":56,"prev_log_term":1,"entries":[],"leader_commit":56}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 151, "in_reply_to": 274, "type": "append_entries_ok", "term": 1, "success": true, "match": 56}}
+DEBUG:root:received {"id":638,"src":"c6","dest":"n0","body":{"txn":[["append",11,10],["r",7,null],["r",11,null],["append",12,6]],"type":"txn","msg_id":14}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 152, "type": "submit", "entry": ["n0.23", [["append", 11, 10], ["r", 7, null], ["r", 11, null], ["append", 12, 6]]]}}
+DEBUG:root:received {"id":640,"src":"n2","dest":"n0","body":{"msg_id":276,"in_reply_to":152,"type":"submit_ok"}}
+DEBUG:root:received {"id":641,"src":"n2","dest":"n0","body":{"msg_id":277,"type":"append_entries","term":1,"prev_log_index":56,"prev_log_term":1,"entries":[[1,["n0.23",[["append",11,10],["r",7,null],["r",11,null],["append",12,6]]]]],"leader_commit":56}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 153, "in_reply_to": 277, "type": "append_entries_ok", "term": 1, "success": true, "match": 57}}
+DEBUG:root:received {"id":645,"src":"n2","dest":"n0","body":{"msg_id":279,"type":"append_entries","term":1,"prev_log_index":57,"prev_log_term":1,"entries":[],"leader_commit":57}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 154, "in_reply_to": 14, "type": "txn_ok", "txn": [["append", 11, 10], ["r", 7, [2, 3, 4, 5, 6, 7]], ["r", 11, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], ["append", 12, 6]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 155, "in_reply_to": 279, "type": "append_entries_ok", "term": 1, "success": true, "match": 57}}
+DEBUG:root:received {"id":650,"src":"n2","dest":"n0","body":{"msg_id":281,"type":"append_entries","term":1,"prev_log_index":57,"prev_log_term":1,"entries":[],"leader_commit":57}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 156, "in_reply_to": 281, "type": "append_entries_ok", "term": 1, "success": true, "match": 57}}
+DEBUG:root:received {"id":654,"src":"n2","dest":"n0","body":{"msg_id":283,"type":"append_entries","term":1,"prev_log_index":57,"prev_log_term":1,"entries":[],"leader_commit":57}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 157, "in_reply_to": 283, "type": "append_entries_ok", "term": 1, "success": true, "match": 57}}
+DEBUG:root:received {"id":658,"src":"c6","dest":"n0","body":{"txn":[["r",11,null],["append",12,7]],"type":"txn","msg_id":15}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 158, "type": "submit", "entry": ["n0.24", [["r", 11, null], ["append", 12, 7]]]}}
+DEBUG:root:received {"id":660,"src":"n2","dest":"n0","body":{"msg_id":285,"in_reply_to":158,"type":"submit_ok"}}
+DEBUG:root:received {"id":661,"src":"n2","dest":"n0","body":{"msg_id":286,"type":"append_entries","term":1,"prev_log_index":57,"prev_log_term":1,"entries":[[1,["n0.24",[["r",11,null],["append",12,7]]]]],"leader_commit":57}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 159, "in_reply_to": 286, "type": "append_entries_ok", "term": 1, "success": true, "match": 58}}
+DEBUG:root:received {"id":665,"src":"n2","dest":"n0","body":{"msg_id":288,"type":"append_entries","term":1,"prev_log_index":58,"prev_log_term":1,"entries":[],"leader_commit":58}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 160, "in_reply_to": 15, "type": "txn_ok", "txn": [["r", 11, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], ["append", 12, 7]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 161, "in_reply_to": 288, "type": "append_entries_ok", "term": 1, "success": true, "match": 58}}
+DEBUG:root:received {"id":670,"src":"n2","dest":"n0","body":{"msg_id":290,"type":"append_entries","term":1,"prev_log_index":58,"prev_log_term":1,"entries":[],"leader_commit":58}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 162, "in_reply_to": 290, "type": "append_entries_ok", "term": 1, "success": true, "match": 58}}
+DEBUG:root:received {"id":677,"src":"n2","dest":"n0","body":{"msg_id":293,"type":"append_entries","term":1,"prev_log_index":58,"prev_log_term":1,"entries":[[1,["n1.21",[["r",12,null]]]]],"leader_commit":58}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 163, "in_reply_to": 293, "type": "append_entries_ok", "term": 1, "success": true, "match": 59}}
+DEBUG:root:received {"id":681,"src":"n2","dest":"n0","body":{"msg_id":295,"type":"append_entries","term":1,"prev_log_index":59,"prev_log_term":1,"entries":[],"leader_commit":59}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 164, "in_reply_to": 295, "type": "append_entries_ok", "term": 1, "success": true, "match": 59}}
+DEBUG:root:received {"id":686,"src":"n2","dest":"n0","body":{"msg_id":297,"type":"append_entries","term":1,"prev_log_index":59,"prev_log_term":1,"entries":[],"leader_commit":59}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 165, "in_reply_to": 297, "type": "append_entries_ok", "term": 1, "success": true, "match": 59}}
+DEBUG:root:received {"id":691,"src":"c9","dest":"n0","body":{"txn":[["append",12,8]],"type":"txn","msg_id":10}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 166, "type": "submit", "entry": ["n0.25", [["append", 12, 8]]]}}
+DEBUG:root:received {"id":693,"src":"n2","dest":"n0","body":{"msg_id":299,"in_reply_to":166,"type":"submit_ok"}}
+DEBUG:root:received {"id":694,"src":"n2","dest":"n0","body":{"msg_id":300,"type":"append_entries","term":1,"prev_log_index":59,"prev_log_term":1,"entries":[[1,["n2.21",[["r",11,null],["r",7,null]]]],[1,["n0.25",[["append",12,8]]]]],"leader_commit":59}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 167, "in_reply_to": 300, "type": "append_entries_ok", "term": 1, "success": true, "match": 61}}
+DEBUG:root:received {"id":702,"src":"n2","dest":"n0","body":{"msg_id":304,"type":"append_entries","term":1,"prev_log_index":61,"prev_log_term":1,"entries":[[1,["n1.22",[["append",11,11],["r",11,null],["r",11,null],["r",5,null]]]]],"leader_commit":61}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 168, "in_reply_to": 10, "type": "txn_ok", "txn": [["append", 12, 8]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 169, "in_reply_to": 304, "type": "append_entries_ok", "term": 1, "success": true, "match": 62}}
+DEBUG:root:received {"id":707,"src":"n2","dest":"n0","body":{"msg_id":306,"type":"append_entries","term":1,"prev_log_index":62,"prev_log_term":1,"entries":[],"leader_commit":62}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 170, "in_reply_to": 306, "type": "append_entries_ok", "term": 1, "success": true, "match": 62}}
+DEBUG:root:received {"id":712,"src":"n2","dest":"n0","body":{"msg_id":308,"type":"append_entries","term":1,"prev_log_index":62,"prev_log_term":1,"entries":[],"leader_commit":62}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 171, "in_reply_to": 308, "type": "append_entries_ok", "term": 1, "success": true, "match": 62}}
+DEBUG:root:received {"id":716,"src":"n2","dest":"n0","body":{"msg_id":310,"type":"append_entries","term":1,"prev_log_index":62,"prev_log_term":1,"entries":[],"leader_commit":62}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 172, "in_reply_to": 310, "type": "append_entries_ok", "term": 1, "success": true, "match": 62}}
+DEBUG:root:received {"id":721,"src":"n2","dest":"n0","body":{"msg_id":312,"type":"append_entries","term":1,"prev_log_index":62,"prev_log_term":1,"entries":[[1,["n2.22",[["append",11,12]]]]],"leader_commit":62}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 173, "in_reply_to": 312, "type": "append_entries_ok", "term": 1, "success": true, "match": 63}}
+DEBUG:root:received {"id":726,"src":"n2","dest":"n0","body":{"msg_id":315,"type":"append_entries","term":1,"prev_log_index":63,"prev_log_term":1,"entries":[],"leader_commit":63}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 174, "in_reply_to": 315, "type": "append_entries_ok", "term": 1, "success": true, "match": 63}}
+DEBUG:root:received {"id":730,"src":"n2","dest":"n0","body":{"msg_id":317,"type":"append_entries","term":1,"prev_log_index":63,"prev_log_term":1,"entries":[],"leader_commit":63}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 175, "in_reply_to": 317, "type": "append_entries_ok", "term": 1, "success": true, "match": 63}}
+DEBUG:root:received {"id":734,"src":"c6","dest":"n0","body":{"txn":[["append",11,13],["r",11,null],["append",11,14]],"type":"txn","msg_id":16}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 176, "type": "submit", "entry": ["n0.26", [["append", 11, 13], ["r", 11, null], ["append", 11, 14]]]}}
+DEBUG:root:received {"id":736,"src":"n2","dest":"n0","body":{"msg_id":319,"in_reply_to":176,"type":"submit_ok"}}
+DEBUG:root:received {"id":740,"src":"n2","dest":"n0","body":{"msg_id":321,"type":"append_entries","term":1,"prev_log_index":63,"prev_log_term":1,"entries":[[1,["n0.26",[["append",11,13],["r",11,null],["append",11,14]]]],[1,["n1.23",[["r",12,null],["r",11,null],["r",11,null]]]]],"leader_commit":63}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 177, "in_reply_to": 321, "type": "append_entries_ok", "term": 1, "success": true, "match": 65}}
+DEBUG:root:received {"id":745,"src":"n2","dest":"n0","body":{"msg_id":323,"type":"append_entries","term":1,"prev_log_index":65,"prev_log_term":1,"entries":[[1,["n2.23",[["append",11,15],["r",6,null],["append",11,16]]]]],"leader_commit":65}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 178, "in_reply_to": 16, "type": "txn_ok", "txn": [["append", 11, 13], ["r", 11, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]], ["append", 11, 14]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 179, "in_reply_to": 323, "type": "append_entries_ok", "term": 1, "success": true, "match": 66}}
+DEBUG:root:received {"id":752,"src":"n2","dest":"n0","body":{"msg_id":326,"type":"append_entries","term":1,"prev_log_index":66,"prev_log_term":1,"entries":[],"leader_commit":66}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 180, "in_reply_to": 326, "type": "append_entries_ok", "term": 1, "success": true, "match": 66}}
+DEBUG:root:received {"id":756,"src":"n2","dest":"n0","body":{"msg_id":328,"type":"append_entries","term":1,"prev_log_index":66,"prev_log_term":1,"entries":[],"leader_commit":66}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 181, "in_reply_to": 328, "type": "append_entries_ok", "term": 1, "success": true, "match": 66}}
+DEBUG:root:received {"id":760,"src":"n2","dest":"n0","body":{"msg_id":330,"type":"append_entries","term":1,"prev_log_index":66,"prev_log_term":1,"entries":[],"leader_commit":66}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 182, "in_reply_to": 330, "type": "append_entries_ok", "term": 1, "success": true, "match": 66}}
+DEBUG:root:received {"id":765,"src":"c9","dest":"n0","body":{"txn":[["append",12,11],["r",13,null],["r",12,null],["append",12,12]],"type":"txn","msg_id":11}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 183, "type": "submit", "entry": ["n0.27", [["append", 12, 11], ["r", 13, null], ["r", 12, null], ["append", 12, 12]]]}}
+DEBUG:root:received {"id":767,"src":"n2","dest":"n0","body":{"msg_id":332,"in_reply_to":183,"type":"submit_ok"}}
+DEBUG:root:received {"id":768,"src":"n2","dest":"n0","body":{"msg_id":333,"type":"append_entries","term":1,"prev_log_index":66,"prev_log_term":1,"entries":[[1,["n2.24",[["append",13,1],["append",12,9],["append",12,10],["append",6,9]]]],[1,["n0.27",[["append",12,11],["r",13,null],["r",12,null],["append",12,12]]]]],"leader_commit":66}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 184, "in_reply_to": 333, "type": "append_entries_ok", "term": 1, "success": true, "match": 68}}
+DEBUG:root:received {"id":773,"src":"n2","dest":"n0","body":{"msg_id":336,"type":"append_entries","term":1,"prev_log_index":68,"prev_log_term":1,"entries":[],"leader_commit":68}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 185, "in_reply_to": 11, "type": "txn_ok", "txn": [["append", 12, 11], ["r", 13, [1]], ["r", 12, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]], ["append", 12, 12]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 186, "in_reply_to": 336, "type": "append_entries_ok", "term": 1, "success": true, "match": 68}}
+DEBUG:root:received {"id":782,"src":"n2","dest":"n0","body":{"msg_id":339,"type":"append_entries","term":1,"prev_log_index":68,"prev_log_term":1,"entries":[[1,["n1.24",[["append",12,13],["r",13,null]]]]],"leader_commit":68}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 187, "in_reply_to": 339, "type": "append_entries_ok", "term": 1, "success": true, "match": 69}}
+DEBUG:root:received {"id":786,"src":"n2","dest":"n0","body":{"msg_id":341,"type":"append_entries","term":1,"prev_log_index":69,"prev_log_term":1,"entries":[[1,["n2.25",[["r",7,null]]]]],"leader_commit":69}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 188, "in_reply_to": 341, "type": "append_entries_ok", "term": 1, "success": true, "match": 70}}
+DEBUG:root:received {"id":792,"src":"n2","dest":"n0","body":{"msg_id":344,"type":"append_entries","term":1,"prev_log_index":70,"prev_log_term":1,"entries":[],"leader_commit":70}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 189, "in_reply_to": 344, "type": "append_entries_ok", "term": 1, "success": true, "match": 70}}
+DEBUG:root:received {"id":796,"src":"n2","dest":"n0","body":{"msg_id":346,"type":"append_entries","term":1,"prev_log_index":70,"prev_log_term":1,"entries":[],"leader_commit":70}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 190, "in_reply_to": 346, "type": "append_entries_ok", "term": 1, "success": true, "match": 70}}
+DEBUG:root:received {"id":800,"src":"c6","dest":"n0","body":{"txn":[["r",7,null],["r",12,null],["append",13,2]],"type":"txn","msg_id":17}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 191, "type": "submit", "entry": ["n0.28", [["r", 7, null], ["r", 12, null], ["append", 13, 2]]]}}
+DEBUG:root:received {"id":802,"src":"n2","dest":"n0","body":{"msg_id":348,"in_reply_to":191,"type":"submit_ok"}}
+DEBUG:root:received {"id":803,"src":"n2","dest":"n0","body":{"msg_id":349,"type":"append_entries","term":1,"prev_log_index":70,"prev_log_term":1,"entries":[[1,["n0.28",[["r",7,null],["r",12,null],["append",13,2]]]]],"leader_commit":70}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 192, "in_reply_to": 349, "type": "append_entries_ok", "term": 1, "success": true, "match": 71}}
+DEBUG:root:received {"id":807,"src":"n2","dest":"n0","body":{"msg_id":351,"type":"append_entries","term":1,"prev_log_index":71,"prev_log_term":1,"entries":[],"leader_commit":71}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 193, "in_reply_to": 17, "type": "txn_ok", "txn": [["r", 7, [2, 3, 4, 5, 6, 7]], ["r", 12, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]], ["append", 13, 2]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 194, "in_reply_to": 351, "type": "append_entries_ok", "term": 1, "success": true, "match": 71}}
+DEBUG:root:received {"id":812,"src":"c6","dest":"n0","body":{"txn":[["r",12,null],["r",13,null]],"type":"txn","msg_id":18}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 195, "type": "submit", "entry": ["n0.29", [["r", 12, null], ["r", 13, null]]]}}
+DEBUG:root:received {"id":814,"src":"n2","dest":"n0","body":{"msg_id":353,"in_reply_to":195,"type":"submit_ok"}}
+DEBUG:root:received {"id":815,"src":"n2","dest":"n0","body":{"msg_id":354,"type":"append_entries","term":1,"prev_log_index":71,"prev_log_term":1,"entries":[[1,["n0.29",[["r",12,null],["r",13,null]]]]],"leader_commit":71}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 196, "in_reply_to": 354, "type": "append_entries_ok", "term": 1, "success": true, "match": 72}}
+DEBUG:root:received {"id":819,"src":"n2","dest":"n0","body":{"msg_id":356,"type":"append_entries","term":1,"prev_log_index":72,"prev_log_term":1,"entries":[],"leader_commit":72}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 197, "in_reply_to": 18, "type": "txn_ok", "txn": [["r", 12, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]], ["r", 13, [1, 2]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 198, "in_reply_to": 356, "type": "append_entries_ok", "term": 1, "success": true, "match": 72}}
+DEBUG:root:received {"id":827,"src":"n2","dest":"n0","body":{"msg_id":359,"type":"append_entries","term":1,"prev_log_index":72,"prev_log_term":1,"entries":[[1,["n1.25",[["append",12,14],["append",13,3],["append",13,4]]]]],"leader_commit":72}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 199, "in_reply_to": 359, "type": "append_entries_ok", "term": 1, "success": true, "match": 73}}
+DEBUG:root:received {"id":832,"src":"c9","dest":"n0","body":{"txn":[["r",6,null],["r",5,null],["r",13,null]],"type":"txn","msg_id":12}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 200, "type": "submit", "entry": ["n0.30", [["r", 6, null], ["r", 5, null], ["r", 13, null]]]}}
+DEBUG:root:received {"id":834,"src":"n2","dest":"n0","body":{"msg_id":361,"in_reply_to":200,"type":"submit_ok"}}
+DEBUG:root:received {"id":838,"src":"n2","dest":"n0","body":{"msg_id":363,"type":"append_entries","term":1,"prev_log_index":73,"prev_log_term":1,"entries":[[1,["n2.26",[["r",7,null],["r",12,null]]]],[1,["n0.30",[["r",6,null],["r",5,null],["r",13,null]]]],[1,["n1.26",[["r",12,null]]]]],"leader_commit":73}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 201, "in_reply_to": 363, "type": "append_entries_ok", "term": 1, "success": true, "match": 76}}
+DEBUG:root:received {"id":844,"src":"n2","dest":"n0","body":{"msg_id":366,"type":"append_entries","term":1,"prev_log_index":76,"prev_log_term":1,"entries":[],"leader_commit":76}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 202, "in_reply_to": 12, "type": "txn_ok", "txn": [["r", 6, [3, 4, 5, 6, 7, 8, 9]], ["r", 5, [1]], ["r", 13, [1, 2, 3, 4]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 203, "in_reply_to": 366, "type": "append_entries_ok", "term": 1, "success": true, "match": 76}}
+DEBUG:root:received {"id":850,"src":"n2","dest":"n0","body":{"msg_id":368,"type":"append_entries","term":1,"prev_log_index":76,"prev_log_term":1,"entries":[],"leader_commit":76}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 204, "in_reply_to": 368, "type": "append_entries_ok", "term": 1, "success": true, "match": 76}}
+DEBUG:root:received {"id":854,"src":"n2","dest":"n0","body":{"msg_id":370,"type":"append_entries","term":1,"prev_log_index":76,"prev_log_term":1,"entries":[],"leader_commit":76}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 205, "in_reply_to": 370, "type": "append_entries_ok", "term": 1, "success": true, "match": 76}}
+DEBUG:root:received {"id":859,"src":"n2","dest":"n0","body":{"msg_id":372,"type":"append_entries","term":1,"prev_log_index":76,"prev_log_term":1,"entries":[[1,["n2.27",[["r",13,null],["append",12,15]]]]],"leader_commit":76}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 206, "in_reply_to": 372, "type": "append_entries_ok", "term": 1, "success": true, "match": 77}}
+DEBUG:root:received {"id":864,"src":"c6","dest":"n0","body":{"txn":[["append",13,5],["append",12,16],["r",13,null]],"type":"txn","msg_id":19}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 207, "type": "submit", "entry": ["n0.31", [["append", 13, 5], ["append", 12, 16], ["r", 13, null]]]}}
+DEBUG:root:received {"id":866,"src":"n2","dest":"n0","body":{"msg_id":375,"in_reply_to":207,"type":"submit_ok"}}
+DEBUG:root:received {"id":867,"src":"n2","dest":"n0","body":{"msg_id":376,"type":"append_entries","term":1,"prev_log_index":77,"prev_log_term":1,"entries":[[1,["n0.31",[["append",13,5],["append",12,16],["r",13,null]]]]],"leader_commit":77}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 208, "in_reply_to": 376, "type": "append_entries_ok", "term": 1, "success": true, "match": 78}}
+DEBUG:root:received {"id":874,"src":"n2","dest":"n0","body":{"msg_id":379,"type":"append_entries","term":1,"prev_log_index":78,"prev_log_term":1,"entries":[[1,["n1.27",[["r",13,null],["r",7,null],["r",13,null],["r",12,null]]]]],"leader_commit":78}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 209, "in_reply_to": 19, "type": "txn_ok", "txn": [["append", 13, 5], ["append", 12, 16], ["r", 13, [1, 2, 3, 4, 5]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 210, "in_reply_to": 379, "type": "append_entries_ok", "term": 1, "success": true, "match": 79}}
+DEBUG:root:received {"id":879,"src":"n2","dest":"n0","body":{"msg_id":381,"type":"append_entries","term":1,"prev_log_index":79,"prev_log_term":1,"entries":[],"leader_commit":79}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 211, "in_reply_to": 381, "type": "append_entries_ok", "term": 1, "success": true, "match": 79}}
+DEBUG:root:received {"id":887,"src":"n2","dest":"n0","body":{"msg_id":384,"type":"append_entries","term":1,"prev_log_index":79,"prev_log_term":1,"entries":[[1,["n1.28",[["r",5,null],["append",14,1]]]]],"leader_commit":79}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 212, "in_reply_to": 384, "type": "append_entries_ok", "term": 1, "success": true, "match": 80}}
+DEBUG:root:received {"id":891,"src":"n2","dest":"n0","body":{"msg_id":386,"type":"append_entries","term":1,"prev_log_index":80,"prev_log_term":1,"entries":[],"leader_commit":80}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 213, "in_reply_to": 386, "type": "append_entries_ok", "term": 1, "success": true, "match": 80}}
+DEBUG:root:received {"id":896,"src":"n2","dest":"n0","body":{"msg_id":388,"type":"append_entries","term":1,"prev_log_index":80,"prev_log_term":1,"entries":[],"leader_commit":80}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 214, "in_reply_to": 388, "type": "append_entries_ok", "term": 1, "success": true, "match": 80}}
+DEBUG:root:received {"id":901,"src":"n2","dest":"n0","body":{"msg_id":390,"type":"append_entries","term":1,"prev_log_index":80,"prev_log_term":1,"entries":[[1,["n2.28",[["r",13,null],["append",7,8],["r",7,null],["append",14,2]]]]],"leader_commit":80}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 215, "in_reply_to": 390, "type": "append_entries_ok", "term": 1, "success": true, "match": 81}}
+DEBUG:root:received {"id":906,"src":"n2","dest":"n0","body":{"msg_id":393,"type":"append_entries","term":1,"prev_log_index":81,"prev_log_term":1,"entries":[],"leader_commit":81}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 216, "in_reply_to": 393, "type": "append_entries_ok", "term": 1, "success": true, "match": 81}}
+DEBUG:root:received {"id":910,"src":"n2","dest":"n0","body":{"msg_id":395,"type":"append_entries","term":1,"prev_log_index":81,"prev_log_term":1,"entries":[],"leader_commit":81}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 217, "in_reply_to": 395, "type": "append_entries_ok", "term": 1, "success": true, "match": 81}}
+DEBUG:root:received {"id":914,"src":"c9","dest":"n0","body":{"txn":[["append",13,6]],"type":"txn","msg_id":13}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 218, "type": "submit", "entry": ["n0.32", [["append", 13, 6]]]}}
+DEBUG:root:received {"id":916,"src":"n2","dest":"n0","body":{"msg_id":397,"in_reply_to":218,"type":"submit_ok"}}
+DEBUG:root:received {"id":917,"src":"n2","dest":"n0","body":{"msg_id":398,"type":"append_entries","term":1,"prev_log_index":81,"prev_log_term":1,"entries":[[1,["n0.32",[["append",13,6]]]]],"leader_commit":81}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 219, "in_reply_to": 398, "type": "append_entries_ok", "term": 1, "success": true, "match": 82}}
+DEBUG:root:received {"id":924,"src":"n2","dest":"n0","body":{"msg_id":401,"type":"append_entries","term":1,"prev_log_index":82,"prev_log_term":1,"entries":[[1,["n1.29",[["append",13,7],["r",6,null],["r",6,null]]]]],"leader_commit":82}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 220, "in_reply_to": 13, "type": "txn_ok", "txn": [["append", 13, 6]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 221, "in_reply_to": 401, "type": "append_entries_ok", "term": 1, "success": true, "match": 83}}
+DEBUG:root:received {"id":929,"src":"n2","dest":"n0","body":{"msg_id":403,"type":"append_entries","term":1,"prev_log_index":83,"prev_log_term":1,"entries":[],"leader_commit":83}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 222, "in_reply_to": 403, "type": "append_entries_ok", "term": 1, "success": true, "match": 83}}
+DEBUG:root:received {"id":935,"src":"n2","dest":"n0","body":{"msg_id":405,"type":"append_entries","term":1,"prev_log_index":83,"prev_log_term":1,"entries":[],"leader_commit":83}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 223, "in_reply_to": 405, "type": "append_entries_ok", "term": 1, "success": true, "match": 83}}
+DEBUG:root:received {"id":939,"src":"n2","dest":"n0","body":{"msg_id":407,"type":"append_entries","term":1,"prev_log_index":83,"prev_log_term":1,"entries":[[1,["n2.29",[["append",7,9],["append",7,10],["append",6,10],["append",13,8]]]]],"leader_commit":83}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 224, "in_reply_to": 407, "type": "append_entries_ok", "term": 1, "success": true, "match": 84}}
+DEBUG:root:received {"id":944,"src":"c6","dest":"n0","body":{"txn":[["r",13,null],["r",14,null],["append",13,9]],"type":"txn","msg_id":20}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 225, "type": "submit", "entry": ["n0.33", [["r", 13, null], ["r", 14, null], ["append", 13, 9]]]}}
+DEBUG:root:received {"id":946,"src":"n2","dest":"n0","body":{"msg_id":410,"in_reply_to":225,"type":"submit_ok"}}
+DEBUG:root:received {"id":947,"src":"n2","dest":"n0","body":{"msg_id":411,"type":"append_entries","term":1,"prev_log_index":84,"prev_log_term":1,"entries":[[1,["n0.33",[["r",13,null],["r",14,null],["append",13,9]]]]],"leader_commit":84}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 226, "in_reply_to": 411, "type": "append_entries_ok", "term": 1, "success": true, "match": 85}}
+DEBUG:root:received {"id":951,"src":"n2","dest":"n0","body":{"msg_id":413,"type":"append_entries","term":1,"prev_log_index":85,"prev_log_term":1,"entries":[],"leader_commit":85}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 227, "in_reply_to": 20, "type": "txn_ok", "txn": [["r", 13, [1, 2, 3, 4, 5, 6, 7, 8]], ["r", 14, [1, 2]], ["append", 13, 9]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 228, "in_reply_to": 413, "type": "append_entries_ok", "term": 1, "success": true, "match": 85}}
+DEBUG:root:received {"id":956,"src":"n2","dest":"n0","body":{"msg_id":415,"type":"append_entries","term":1,"prev_log_index":85,"prev_log_term":1,"entries":[],"leader_commit":85}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 229, "in_reply_to": 415, "type": "append_entries_ok", "term": 1, "success": true, "match": 85}}
+DEBUG:root:received {"id":960,"src":"n2","dest":"n0","body":{"msg_id":417,"type":"append_entries","term":1,"prev_log_index":85,"prev_log_term":1,"entries":[],"leader_commit":85}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 230, "in_reply_to": 417, "type": "append_entries_ok", "term": 1, "success": true, "match": 85}}
+DEBUG:root:received {"id":964,"src":"c6","dest":"n0","body":{"txn":[["append",14,3],["r",13,null],["r",13,null]],"type":"txn","msg_id":21}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 231, "type": "submit", "entry": ["n0.34", [["append", 14, 3], ["r", 13, null], ["r", 13, null]]]}}
+DEBUG:root:received {"id":966,"src":"n2","dest":"n0","body":{"msg_id":419,"in_reply_to":231,"type":"submit_ok"}}
+DEBUG:root:received {"id":967,"src":"n2","dest":"n0","body":{"msg_id":420,"type":"append_entries","term":1,"prev_log_index":85,"prev_log_term":1,"entries":[[1,["n0.34",[["append",14,3],["r",13,null],["r",13,null]]]]],"leader_commit":85}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 232, "in_reply_to": 420, "type": "append_entries_ok", "term": 1, "success": true, "match": 86}}
+DEBUG:root:received {"id":971,"src":"n2","dest":"n0","body":{"msg_id":422,"type":"append_entries","term":1,"prev_log_index":86,"prev_log_term":1,"entries":[],"leader_commit":86}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 233, "in_reply_to": 21, "type": "txn_ok", "txn": [["append", 14, 3], ["r", 13, [1, 2, 3, 4, 5, 6, 7, 8, 9]], ["r", 13, [1, 2, 3, 4, 5, 6, 7, 8, 9]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 234, "in_reply_to": 422, "type": "append_entries_ok", "term": 1, "success": true, "match": 86}}
+DEBUG:root:received {"id":976,"src":"n2","dest":"n0","body":{"msg_id":424,"type":"append_entries","term":1,"prev_log_index":86,"prev_log_term":1,"entries":[],"leader_commit":86}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 235, "in_reply_to": 424, "type": "append_entries_ok", "term": 1, "success": true, "match": 86}}
+DEBUG:root:received {"id":980,"src":"n2","dest":"n0","body":{"msg_id":426,"type":"append_entries","term":1,"prev_log_index":86,"prev_log_term":1,"entries":[],"leader_commit":86}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 236, "in_reply_to": 426, "type": "append_entries_ok", "term": 1, "success": true, "match": 86}}
+DEBUG:root:received {"id":988,"src":"n2","dest":"n0","body":{"msg_id":429,"type":"append_entries","term":1,"prev_log_index":86,"prev_log_term":1,"entries":[[1,["n1.30",[["append",14,4]]]],[1,["n2.30",[["r",13,null],["r",14,null],["append",14,5]]]]],"leader_commit":86}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 237, "in_reply_to": 429, "type": "append_entries_ok", "term": 1, "success": true, "match": 88}}
+DEBUG:root:received {"id":993,"src":"n2","dest":"n0","body":{"msg_id":432,"type":"append_entries","term":1,"prev_log_index":88,"prev_log_term":1,"entries":[],"leader_commit":88}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 238, "in_reply_to": 432, "type": "append_entries_ok", "term": 1, "success": true, "match": 88}}
+DEBUG:root:received {"id":998,"src":"n2","dest":"n0","body":{"msg_id":434,"type":"append_entries","term":1,"prev_log_index":88,"prev_log_term":1,"entries":[],"leader_commit":88}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 239, "in_reply_to": 434, "type": "append_entries_ok", "term": 1, "success": true, "match": 88}}
+DEBUG:root:received {"id":1002,"src":"n2","dest":"n0","body":{"msg_id":436,"type":"append_entries","term":1,"prev_log_index":88,"prev_log_term":1,"entries":[],"leader_commit":88}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 240, "in_reply_to": 436, "type": "append_entries_ok", "term": 1, "success": true, "match": 88}}
+DEBUG:root:received {"id":1006,"src":"c9","dest":"n0","body":{"txn":[["r",13,null],["append",13,10]],"type":"txn","msg_id":14}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 241, "type": "submit", "entry": ["n0.35", [["r", 13, null], ["append", 13, 10]]]}}
+DEBUG:root:received {"id":1008,"src":"n2","dest":"n0","body":{"msg_id":438,"in_reply_to":241,"type":"submit_ok"}}
+DEBUG:root:received {"id":1009,"src":"n2","dest":"n0","body":{"msg_id":439,"type":"append_entries","term":1,"prev_log_index":88,"prev_log_term":1,"entries":[[1,["n0.35",[["r",13,null],["append",13,10]]]]],"leader_commit":88}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 242, "in_reply_to": 439, "type": "append_entries_ok", "term": 1, "success": true, "match": 89}}
+DEBUG:root:received {"id":1013,"src":"n2","dest":"n0","body":{"msg_id":441,"type":"append_entries","term":1,"prev_log_index":89,"prev_log_term":1,"entries":[],"leader_commit":89}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 243, "in_reply_to": 14, "type": "txn_ok", "txn": [["r", 13, [1, 2, 3, 4, 5, 6, 7, 8, 9]], ["append", 13, 10]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 244, "in_reply_to": 441, "type": "append_entries_ok", "term": 1, "success": true, "match": 89}}
+DEBUG:root:received {"id":1018,"src":"n2","dest":"n0","body":{"msg_id":443,"type":"append_entries","term":1,"prev_log_index":89,"prev_log_term":1,"entries":[],"leader_commit":89}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 245, "in_reply_to": 443, "type": "append_entries_ok", "term": 1, "success": true, "match": 89}}
+DEBUG:root:received {"id":1025,"src":"n2","dest":"n0","body":{"msg_id":446,"type":"append_entries","term":1,"prev_log_index":89,"prev_log_term":1,"entries":[[1,["n1.31",[["append",13,11],["r",13,null],["append",13,12],["r",14,null]]]]],"leader_commit":89}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 246, "in_reply_to": 446, "type": "append_entries_ok", "term": 1, "success": true, "match": 90}}
+DEBUG:root:received {"id":1029,"src":"n2","dest":"n0","body":{"msg_id":448,"type":"append_entries","term":1,"prev_log_index":90,"prev_log_term":1,"entries":[],"leader_commit":90}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 247, "in_reply_to": 448, "type": "append_entries_ok", "term": 1, "success": true, "match": 90}}
+DEBUG:root:received {"id":1035,"src":"n2","dest":"n0","body":{"msg_id":450,"type":"append_entries","term":1,"prev_log_index":90,"prev_log_term":1,"entries":[[1,["n2.31",[["r",13,null]]]]],"leader_commit":90}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 248, "in_reply_to": 450, "type": "append_entries_ok", "term": 1, "success": true, "match": 91}}
+DEBUG:root:received {"id":1040,"src":"n2","dest":"n0","body":{"msg_id":453,"type":"append_entries","term":1,"prev_log_index":91,"prev_log_term":1,"entries":[],"leader_commit":91}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 249, "in_reply_to": 453, "type": "append_entries_ok", "term": 1, "success": true, "match": 91}}
+DEBUG:root:received {"id":1044,"src":"c6","dest":"n0","body":{"txn":[["r",7,null],["r",7,null],["r",14,null]],"type":"txn","msg_id":22}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 250, "type": "submit", "entry": ["n0.36", [["r", 7, null], ["r", 7, null], ["r", 14, null]]]}}
+DEBUG:root:received {"id":1046,"src":"n2","dest":"n0","body":{"msg_id":455,"in_reply_to":250,"type":"submit_ok"}}
+DEBUG:root:received {"id":1047,"src":"n2","dest":"n0","body":{"msg_id":456,"type":"append_entries","term":1,"prev_log_index":91,"prev_log_term":1,"entries":[[1,["n0.36",[["r",7,null],["r",7,null],["r",14,null]]]]],"leader_commit":91}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 251, "in_reply_to": 456, "type": "append_entries_ok", "term": 1, "success": true, "match": 92}}
+DEBUG:root:received {"id":1054,"src":"n2","dest":"n0","body":{"msg_id":459,"type":"append_entries","term":1,"prev_log_index":92,"prev_log_term":1,"entries":[[1,["n1.32",[["r",13,null]]]]],"leader_commit":92}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 252, "in_reply_to": 22, "type": "txn_ok", "txn": [["r", 7, [2, 3, 4, 5, 6, 7, 8, 9, 10]], ["r", 7, [2, 3, 4, 5, 6, 7, 8, 9, 10]], ["r", 14, [1, 2, 3, 4, 5]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 253, "in_reply_to": 459, "type": "append_entries_ok", "term": 1, "success": true, "match": 93}}
+DEBUG:root:received {"id":1059,"src":"n2","dest":"n0","body":{"msg_id":461,"type":"append_entries","term":1,"prev_log_index":93,"prev_log_term":1,"entries":[],"leader_commit":93}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 254, "in_reply_to": 461, "type": "append_entries_ok", "term": 1, "success": true, "match": 93}}
+DEBUG:root:received {"id":1064,"src":"n2","dest":"n0","body":{"msg_id":463,"type":"append_entries","term":1,"prev_log_index":93,"prev_log_term":1,"entries":[],"leader_commit":93}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 255, "in_reply_to": 463, "type": "append_entries_ok", "term": 1, "success": true, "match": 93}}
+DEBUG:root:received {"id":1071,"src":"n2","dest":"n0","body":{"msg_id":466,"type":"append_entries","term":1,"prev_log_index":93,"prev_log_term":1,"entries":[[1,["n1.33",[["r",4,null],["r",6,null],["append",6,11],["r",13,null]]]]],"leader_commit":93}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 256, "in_reply_to": 466, "type": "append_entries_ok", "term": 1, "success": true, "match": 94}}
+DEBUG:root:received {"id":1075,"src":"n2","dest":"n0","body":{"msg_id":468,"type":"append_entries","term":1,"prev_log_index":94,"prev_log_term":1,"entries":[],"leader_commit":94}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 257, "in_reply_to": 468, "type": "append_entries_ok", "term": 1, "success": true, "match": 94}}
+DEBUG:root:received {"id":1080,"src":"n2","dest":"n0","body":{"msg_id":470,"type":"append_entries","term":1,"prev_log_index":94,"prev_log_term":1,"entries":[],"leader_commit":94}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 258, "in_reply_to": 470, "type": "append_entries_ok", "term": 1, "success": true, "match": 94}}
+DEBUG:root:received {"id":1085,"src":"c9","dest":"n0","body":{"txn":[["r",13,null],["r",7,null],["append",5,3]],"type":"txn","msg_id":15}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 259, "type": "submit", "entry": ["n0.37", [["r", 13, null], ["r", 7, null], ["append", 5, 3]]]}}
+DEBUG:root:received {"id":1087,"src":"n2","dest":"n0","body":{"msg_id":472,"in_reply_to":259,"type":"submit_ok"}}
+DEBUG:root:received {"id":1090,"src":"n2","dest":"n0","body":{"msg_id":473,"type":"append_entries","term":1,"prev_log_index":94,"prev_log_term":1,"entries":[[1,["n2.32",[["r",14,null],["append",5,2],["r",13,null],["r",13,null]]]],[1,["n0.37",[["r",13,null],["r",7,null],["append",5,3]]]]],"leader_commit":94}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 260, "in_reply_to": 473, "type": "append_entries_ok", "term": 1, "success": true, "match": 96}}
+DEBUG:root:received {"id":1096,"src":"n2","dest":"n0","body":{"msg_id":477,"type":"append_entries","term":1,"prev_log_index":96,"prev_log_term":1,"entries":[[1,["n1.34",[["append",13,13],["r",13,null]]]]],"leader_commit":96}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 261, "in_reply_to": 15, "type": "txn_ok", "txn": [["r", 13, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]], ["r", 7, [2, 3, 4, 5, 6, 7, 8, 9, 10]], ["append", 5, 3]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 262, "in_reply_to": 477, "type": "append_entries_ok", "term": 1, "success": true, "match": 97}}
+DEBUG:root:received {"id":1101,"src":"n2","dest":"n0","body":{"msg_id":479,"type":"append_entries","term":1,"prev_log_index":97,"prev_log_term":1,"entries":[],"leader_commit":97}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 263, "in_reply_to": 479, "type": "append_entries_ok", "term": 1, "success": true, "match": 97}}
+DEBUG:root:received {"id":1107,"src":"n2","dest":"n0","body":{"msg_id":481,"type":"append_entries","term":1,"prev_log_index":97,"prev_log_term":1,"entries":[[1,["n2.33",[["r",14,null]]]]],"leader_commit":97}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 264, "in_reply_to": 481, "type": "append_entries_ok", "term": 1, "success": true, "match": 98}}
+DEBUG:root:received {"id":1112,"src":"n2","dest":"n0","body":{"msg_id":484,"type":"append_entries","term":1,"prev_log_index":98,"prev_log_term":1,"entries":[],"leader_commit":98}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 265, "in_reply_to": 484, "type": "append_entries_ok", "term": 1, "success": true, "match": 98}}
+DEBUG:root:received {"id":1116,"src":"n2","dest":"n0","body":{"msg_id":486,"type":"append_entries","term":1,"prev_log_index":98,"prev_log_term":1,"entries":[],"leader_commit":98}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 266, "in_reply_to": 486, "type": "append_entries_ok", "term": 1, "success": true, "match": 98}}
+DEBUG:root:received {"id":1120,"src":"c6","dest":"n0","body":{"txn":[["r",13,null],["append",13,14],["r",14,null],["append",14,6]],"type":"txn","msg_id":23}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 267, "type": "submit", "entry": ["n0.38", [["r", 13, null], ["append", 13, 14], ["r", 14, null], ["append", 14, 6]]]}}
+DEBUG:root:received {"id":1122,"src":"n2","dest":"n0","body":{"msg_id":488,"in_reply_to":267,"type":"submit_ok"}}
+DEBUG:root:received {"id":1123,"src":"n2","dest":"n0","body":{"msg_id":489,"type":"append_entries","term":1,"prev_log_index":98,"prev_log_term":1,"entries":[[1,["n0.38",[["r",13,null],["append",13,14],["r",14,null],["append",14,6]]]]],"leader_commit":98}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 268, "in_reply_to": 489, "type": "append_entries_ok", "term": 1, "success": true, "match": 99}}
+DEBUG:root:received {"id":1127,"src":"n2","dest":"n0","body":{"msg_id":491,"type":"append_entries","term":1,"prev_log_index":99,"prev_log_term":1,"entries":[],"leader_commit":99}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 269, "in_reply_to": 23, "type": "txn_ok", "txn": [["r", 13, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]], ["append", 13, 14], ["r", 14, [1, 2, 3, 4, 5]], ["append", 14, 6]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 270, "in_reply_to": 491, "type": "append_entries_ok", "term": 1, "success": true, "match": 99}}
+DEBUG:root:received {"id":1132,"src":"c6","dest":"n0","body":{"txn":[["append",13,15],["r",13,null],["r",3,null]],"type":"txn","msg_id":24}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 271, "type": "submit", "entry": ["n0.39", [["append", 13, 15], ["r", 13, null], ["r", 3, null]]]}}
+DEBUG:root:received {"id":1134,"src":"n2","dest":"n0","body":{"msg_id":493,"in_reply_to":271,"type":"submit_ok"}}
+DEBUG:root:received {"id":1135,"src":"n2","dest":"n0","body":{"msg_id":494,"type":"append_entries","term":1,"prev_log_index":99,"prev_log_term":1,"entries":[[1,["n0.39",[["append",13,15],["r",13,null],["r",3,null]]]]],"leader_commit":99}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 272, "in_reply_to": 494, "type": "append_entries_ok", "term": 1, "success": true, "match": 100}}
+DEBUG:root:received {"id":1139,"src":"n2","dest":"n0","body":{"msg_id":496,"type":"append_entries","term":1,"prev_log_index":100,"prev_log_term":1,"entries":[],"leader_commit":100}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 273, "in_reply_to": 24, "type": "txn_ok", "txn": [["append", 13, 15], ["r", 13, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]], ["r", 3, null]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 274, "in_reply_to": 496, "type": "append_entries_ok", "term": 1, "success": true, "match": 100}}
+DEBUG:root:received {"id":1147,"src":"n2","dest":"n0","body":{"msg_id":499,"type":"append_entries","term":1,"prev_log_index":100,"prev_log_term":1,"entries":[[1,["n1.35",[["append",14,7]]]]],"leader_commit":100}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 275, "in_reply_to": 499, "type": "append_entries_ok", "term": 1, "success": true, "match": 101}}
+DEBUG:root:received {"id":1151,"src":"n2","dest":"n0","body":{"msg_id":501,"type":"append_entries","term":1,"prev_log_index":101,"prev_log_term":1,"entries":[],"leader_commit":101}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 276, "in_reply_to": 501, "type": "append_entries_ok", "term": 1, "success": true, "match": 101}}
+DEBUG:root:received {"id":1156,"src":"n2","dest":"n0","body":{"msg_id":503,"type":"append_entries","term":1,"prev_log_index":101,"prev_log_term":1,"entries":[],"leader_commit":101}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 277, "in_reply_to": 503, "type": "append_entries_ok", "term": 1, "success": true, "match": 101}}
+DEBUG:root:received {"id":1161,"src":"n2","dest":"n0","body":{"msg_id":505,"type":"append_entries","term":1,"prev_log_index":101,"prev_log_term":1,"entries":[[1,["n2.34",[["append",13,16],["r",7,null]]]]],"leader_commit":101}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 278, "in_reply_to": 505, "type": "append_entries_ok", "term": 1, "success": true, "match": 102}}
+DEBUG:root:received {"id":1166,"src":"n2","dest":"n0","body":{"msg_id":508,"type":"append_entries","term":1,"prev_log_index":102,"prev_log_term":1,"entries":[],"leader_commit":102}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 279, "in_reply_to": 508, "type": "append_entries_ok", "term": 1, "success": true, "match": 102}}
+DEBUG:root:received {"id":1170,"src":"n2","dest":"n0","body":{"msg_id":510,"type":"append_entries","term":1,"prev_log_index":102,"prev_log_term":1,"entries":[],"leader_commit":102}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 280, "in_reply_to": 510, "type": "append_entries_ok", "term": 1, "success": true, "match": 102}}
+DEBUG:root:received {"id":1174,"src":"c9","dest":"n0","body":{"txn":[["append",15,1],["r",15,null],["r",15,null]],"type":"txn","msg_id":16}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 281, "type": "submit", "entry": ["n0.40", [["append", 15, 1], ["r", 15, null], ["r", 15, null]]]}}
+DEBUG:root:received {"id":1176,"src":"n2","dest":"n0","body":{"msg_id":512,"in_reply_to":281,"type":"submit_ok"}}
+DEBUG:root:received {"id":1177,"src":"n2","dest":"n0","body":{"msg_id":513,"type":"append_entries","term":1,"prev_log_index":102,"prev_log_term":1,"entries":[[1,["n0.40",[["append",15,1],["r",15,null],["r",15,null]]]]],"leader_commit":102}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 282, "in_reply_to": 513, "type": "append_entries_ok", "term": 1, "success": true, "match": 103}}
+DEBUG:root:received {"id":1181,"src":"n2","dest":"n0","body":{"msg_id":515,"type":"append_entries","term":1,"prev_log_index":103,"prev_log_term":1,"entries":[],"leader_commit":103}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 283, "in_reply_to": 16, "type": "txn_ok", "txn": [["append", 15, 1], ["r", 15, [1]], ["r", 15, [1]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 284, "in_reply_to": 515, "type": "append_entries_ok", "term": 1, "success": true, "match": 103}}
+DEBUG:root:received {"id":1186,"src":"n2","dest":"n0","body":{"msg_id":517,"type":"append_entries","term":1,"prev_log_index":103,"prev_log_term":1,"entries":[],"leader_commit":103}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 285, "in_reply_to": 517, "type": "append_entries_ok", "term": 1, "success": true, "match": 103}}
+DEBUG:root:received {"id":1193,"src":"n2","dest":"n0","body":{"msg_id":520,"type":"append_entries","term":1,"prev_log_index":103,"prev_log_term":1,"entries":[[1,["n1.36",[["append",5,4],["r",15,null],["append",15,2]]]]],"leader_commit":103}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 286, "in_reply_to": 520, "type": "append_entries_ok", "term": 1, "success": true, "match": 104}}
+DEBUG:root:received {"id":1197,"src":"n2","dest":"n0","body":{"msg_id":522,"type":"append_entries","term":1,"prev_log_index":104,"prev_log_term":1,"entries":[],"leader_commit":104}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 287, "in_reply_to": 522, "type": "append_entries_ok", "term": 1, "success": true, "match": 104}}
+DEBUG:root:received {"id":1202,"src":"n2","dest":"n0","body":{"msg_id":524,"type":"append_entries","term":1,"prev_log_index":104,"prev_log_term":1,"entries":[],"leader_commit":104}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 288, "in_reply_to": 524, "type": "append_entries_ok", "term": 1, "success": true, "match": 104}}
+DEBUG:root:received {"id":1206,"src":"n2","dest":"n0","body":{"msg_id":526,"type":"append_entries","term":1,"prev_log_index":104,"prev_log_term":1,"entries":[],"leader_commit":104}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 289, "in_reply_to": 526, "type": "append_entries_ok", "term": 1, "success": true, "match": 104}}
+DEBUG:root:received {"id":1211,"src":"n2","dest":"n0","body":{"msg_id":528,"type":"append_entries","term":1,"prev_log_index":104,"prev_log_term":1,"entries":[[1,["n2.35",[["append",14,8],["append",3,1],["append",15,3]]]]],"leader_commit":104}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 290, "in_reply_to": 528, "type": "append_entries_ok", "term": 1, "success": true, "match": 105}}
+DEBUG:root:received {"id":1216,"src":"c6","dest":"n0","body":{"txn":[["append",15,4],["append",15,5],["append",6,12],["append",14,9]],"type":"txn","msg_id":25}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 291, "type": "submit", "entry": ["n0.41", [["append", 15, 4], ["append", 15, 5], ["append", 6, 12], ["append", 14, 9]]]}}
+DEBUG:root:received {"id":1218,"src":"n2","dest":"n0","body":{"msg_id":531,"in_reply_to":291,"type":"submit_ok"}}
+DEBUG:root:received {"id":1219,"src":"n2","dest":"n0","body":{"msg_id":532,"type":"append_entries","term":1,"prev_log_index":105,"prev_log_term":1,"entries":[[1,["n0.41",[["append",15,4],["append",15,5],["append",6,12],["append",14,9]]]]],"leader_commit":105}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 292, "in_reply_to": 532, "type": "append_entries_ok", "term": 1, "success": true, "match": 106}}
+DEBUG:root:received {"id":1223,"src":"n2","dest":"n0","body":{"msg_id":534,"type":"append_entries","term":1,"prev_log_index":106,"prev_log_term":1,"entries":[],"leader_commit":106}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 293, "in_reply_to": 25, "type": "txn_ok", "txn": [["append", 15, 4], ["append", 15, 5], ["append", 6, 12], ["append", 14, 9]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 294, "in_reply_to": 534, "type": "append_entries_ok", "term": 1, "success": true, "match": 106}}
+DEBUG:root:received {"id":1232,"src":"n2","dest":"n0","body":{"msg_id":537,"type":"append_entries","term":1,"prev_log_index":106,"prev_log_term":1,"entries":[[1,["n1.37",[["append",15,6],["append",15,7]]]],[1,["n2.36",[["append",14,10],["r",14,null],["r",15,null],["r",15,null]]]]],"leader_commit":106}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 295, "in_reply_to": 537, "type": "append_entries_ok", "term": 1, "success": true, "match": 108}}
+DEBUG:root:received {"id":1237,"src":"n2","dest":"n0","body":{"msg_id":540,"type":"append_entries","term":1,"prev_log_index":108,"prev_log_term":1,"entries":[],"leader_commit":108}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 296, "in_reply_to": 540, "type": "append_entries_ok", "term": 1, "success": true, "match": 108}}
+DEBUG:root:received {"id":1243,"src":"n2","dest":"n0","body":{"msg_id":542,"type":"append_entries","term":1,"prev_log_index":108,"prev_log_term":1,"entries":[[1,["n2.37",[["r",14,null]]]]],"leader_commit":108}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 297, "in_reply_to": 542, "type": "append_entries_ok", "term": 1, "success": true, "match": 109}}
+DEBUG:root:received {"id":1248,"src":"n2","dest":"n0","body":{"msg_id":545,"type":"append_entries","term":1,"prev_log_index":109,"prev_log_term":1,"entries":[],"leader_commit":109}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 298, "in_reply_to": 545, "type": "append_entries_ok", "term": 1, "success": true, "match": 109}}
+DEBUG:root:received {"id":1252,"src":"n2","dest":"n0","body":{"msg_id":547,"type":"append_entries","term":1,"prev_log_index":109,"prev_log_term":1,"entries":[],"leader_commit":109}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 299, "in_reply_to": 547, "type": "append_entries_ok", "term": 1, "success": true, "match": 109}}
+DEBUG:root:received {"id":1256,"src":"c9","dest":"n0","body":{"txn":[["append",15,8],["r",7,null],["r",15,null],["append",15,9]],"type":"txn","msg_id":17}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 300, "type": "submit", "entry": ["n0.42", [["append", 15, 8], ["r", 7, null], ["r", 15, null], ["append", 15, 9]]]}}
+DEBUG:root:received {"id":1258,"src":"n2","dest":"n0","body":{"msg_id":549,"in_reply_to":300,"type":"submit_ok"}}
+DEBUG:root:received {"id":1259,"src":"n2","dest":"n0","body":{"msg_id":550,"type":"append_entries","term":1,"prev_log_index":109,"prev_log_term":1,"entries":[[1,["n0.42",[["append",15,8],["r",7,null],["r",15,null],["append",15,9]]]]],"leader_commit":109}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 301, "in_reply_to": 550, "type": "append_entries_ok", "term": 1, "success": true, "match": 110}}
+DEBUG:root:received {"id":1263,"src":"n2","dest":"n0","body":{"msg_id":552,"type":"append_entries","term":1,"prev_log_index":110,"prev_log_term":1,"entries":[],"leader_commit":110}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 302, "in_reply_to": 17, "type": "txn_ok", "txn": [["append", 15, 8], ["r", 7, [2, 3, 4, 5, 6, 7, 8, 9, 10]], ["r", 15, [1, 2, 3, 4, 5, 6, 7, 8]], ["append", 15, 9]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 303, "in_reply_to": 552, "type": "append_entries_ok", "term": 1, "success": true, "match": 110}}
+DEBUG:root:received {"id":1272,"src":"n2","dest":"n0","body":{"msg_id":555,"type":"append_entries","term":1,"prev_log_index":110,"prev_log_term":1,"entries":[[1,["n1.38",[["r",15,null],["append",3,2],["r",7,null],["r",15,null]]]],[1,["n2.38",[["append",14,11],["r",15,null]]]]],"leader_commit":110}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 304, "in_reply_to": 555, "type": "append_entries_ok", "term": 1, "success": true, "match": 112}}
+DEBUG:root:received {"id":1277,"src":"n2","dest":"n0","body":{"msg_id":558,"type":"append_entries","term":1,"prev_log_index":112,"prev_log_term":1,"entries":[],"leader_commit":112}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 305, "in_reply_to": 558, "type": "append_entries_ok", "term": 1, "success": true, "match": 112}}
+DEBUG:root:received {"id":1282,"src":"c6","dest":"n0","body":{"txn":[["r",7,null],["append",15,10]],"type":"txn","msg_id":26}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 306, "type": "submit", "entry": ["n0.43", [["r", 7, null], ["append", 15, 10]]]}}
+DEBUG:root:received {"id":1284,"src":"n2","dest":"n0","body":{"msg_id":560,"in_reply_to":306,"type":"submit_ok"}}
+DEBUG:root:received {"id":1285,"src":"n2","dest":"n0","body":{"msg_id":561,"type":"append_entries","term":1,"prev_log_index":112,"prev_log_term":1,"entries":[[1,["n0.43",[["r",7,null],["append",15,10]]]]],"leader_commit":112}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 307, "in_reply_to": 561, "type": "append_entries_ok", "term": 1, "success": true, "match": 113}}
+DEBUG:root:received {"id":1291,"src":"n2","dest":"n0","body":{"msg_id":563,"type":"append_entries","term":1,"prev_log_index":113,"prev_log_term":1,"entries":[],"leader_commit":113}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 308, "in_reply_to": 26, "type": "txn_ok", "txn": [["r", 7, [2, 3, 4, 5, 6, 7, 8, 9, 10]], ["append", 15, 10]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 309, "in_reply_to": 563, "type": "append_entries_ok", "term": 1, "success": true, "match": 113}}
+DEBUG:root:received {"id":1298,"src":"n2","dest":"n0","body":{"msg_id":566,"type":"append_entries","term":1,"prev_log_index":113,"prev_log_term":1,"entries":[[1,["n1.39",[["r",14,null],["r",15,null],["r",6,null]]]],[1,["n2.39",[["r",15,null]]]]],"leader_commit":113}}
+DEBUG:root:received {"id":1300,"src":"c9","dest":"n0","body":{"txn":[["append",7,11],["r",7,null],["r",14,null]],"type":"txn","msg_id":18}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 310, "in_reply_to": 566, "type": "append_entries_ok", "term": 1, "success": true, "match": 115}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 311, "type": "submit", "entry": ["n0.44", [["append", 7, 11], ["r", 7, null], ["r", 14, null]]]}}
+DEBUG:root:received {"id":1305,"src":"n2","dest":"n0","body":{"msg_id":569,"in_reply_to":311,"type":"submit_ok"}}
+DEBUG:root:received {"id":1309,"src":"n2","dest":"n0","body":{"msg_id":571,"type":"append_entries","term":1,"prev_log_index":115,"prev_log_term":1,"entries":[[1,["n0.44",[["append",7,11],["r",7,null],["r",14,null]]]],[1,["n1.40",[["r",14,null]]]]],"leader_commit":115}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 312, "in_reply_to": 571, "type": "append_entries_ok", "term": 1, "success": true, "match": 117}}
+DEBUG:root:received {"id":1315,"src":"c6","dest":"n0","body":{"txn":[["append",15,12]],"type":"txn","msg_id":27}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 313, "type": "submit", "entry": ["n0.45", [["append", 15, 12]]]}}
+DEBUG:root:received {"id":1317,"src":"n2","dest":"n0","body":{"msg_id":573,"in_reply_to":313,"type":"submit_ok"}}
+DEBUG:root:received {"id":1318,"src":"n2","dest":"n0","body":{"msg_id":574,"type":"append_entries","term":1,"prev_log_index":117,"prev_log_term":1,"entries":[[1,["n2.40",[["append",15,11],["r",15,null]]]],[1,["n0.45",[["append",15,12]]]]],"leader_commit":117}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 314, "in_reply_to": 18, "type": "txn_ok", "txn": [["append", 7, 11], ["r", 7, [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]], ["r", 14, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 315, "in_reply_to": 574, "type": "append_entries_ok", "term": 1, "success": true, "match": 119}}
+DEBUG:root:received {"id":1325,"src":"n2","dest":"n0","body":{"msg_id":577,"type":"append_entries","term":1,"prev_log_index":119,"prev_log_term":1,"entries":[],"leader_commit":119}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 316, "in_reply_to": 27, "type": "txn_ok", "txn": [["append", 15, 12]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 317, "in_reply_to": 577, "type": "append_entries_ok", "term": 1, "success": true, "match": 119}}
+DEBUG:root:received {"id":1330,"src":"n2","dest":"n0","body":{"msg_id":579,"type":"append_entries","term":1,"prev_log_index":119,"prev_log_term":1,"entries":[],"leader_commit":119}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 318, "in_reply_to": 579, "type": "append_entries_ok", "term": 1, "success": true, "match": 119}}
+DEBUG:root:received {"id":1334,"src":"c6","dest":"n0","body":{"txn":[["append",15,13],["append",14,12]],"type":"txn","msg_id":28}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 319, "type": "submit", "entry": ["n0.46", [["append", 15, 13], ["append", 14, 12]]]}}
+DEBUG:root:received {"id":1336,"src":"n2","dest":"n0","body":{"msg_id":581,"in_reply_to":319,"type":"submit_ok"}}
+DEBUG:root:received {"id":1337,"src":"n2","dest":"n0","body":{"msg_id":582,"type":"append_entries","term":1,"prev_log_index":119,"prev_log_term":1,"entries":[[1,["n0.46",[["append",15,13],["append",14,12]]]]],"leader_commit":119}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 320, "in_reply_to": 582, "type": "append_entries_ok", "term": 1, "success": true, "match": 120}}
+DEBUG:root:received {"id":1341,"src":"n2","dest":"n0","body":{"msg_id":584,"type":"append_entries","term":1,"prev_log_index":120,"prev_log_term":1,"entries":[],"leader_commit":120}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 321, "in_reply_to": 28, "type": "txn_ok", "txn": [["append", 15, 13], ["append", 14, 12]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 322, "in_reply_to": 584, "type": "append_entries_ok", "term": 1, "success": true, "match": 120}}
+DEBUG:root:received {"id":1346,"src":"n2","dest":"n0","body":{"msg_id":586,"type":"append_entries","term":1,"prev_log_index":120,"prev_log_term":1,"entries":[],"leader_commit":120}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 323, "in_reply_to": 586, "type": "append_entries_ok", "term": 1, "success": true, "match": 120}}
+DEBUG:root:received {"id":1350,"src":"c6","dest":"n0","body":{"txn":[["append",7,12],["append",7,13],["r",15,null],["r",5,null]],"type":"txn","msg_id":29}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 324, "type": "submit", "entry": ["n0.47", [["append", 7, 12], ["append", 7, 13], ["r", 15, null], ["r", 5, null]]]}}
+DEBUG:root:received {"id":1352,"src":"n2","dest":"n0","body":{"msg_id":588,"in_reply_to":324,"type":"submit_ok"}}
+DEBUG:root:received {"id":1353,"src":"n2","dest":"n0","body":{"msg_id":589,"type":"append_entries","term":1,"prev_log_index":120,"prev_log_term":1,"entries":[[1,["n0.47",[["append",7,12],["append",7,13],["r",15,null],["r",5,null]]]]],"leader_commit":120}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 325, "in_reply_to": 589, "type": "append_entries_ok", "term": 1, "success": true, "match": 121}}
+DEBUG:root:received {"id":1357,"src":"n2","dest":"n0","body":{"msg_id":591,"type":"append_entries","term":1,"prev_log_index":121,"prev_log_term":1,"entries":[],"leader_commit":121}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 326, "in_reply_to": 29, "type": "txn_ok", "txn": [["append", 7, 12], ["append", 7, 13], ["r", 15, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]], ["r", 5, [1, 2, 3, 4]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 327, "in_reply_to": 591, "type": "append_entries_ok", "term": 1, "success": true, "match": 121}}
+DEBUG:root:received {"id":1362,"src":"n2","dest":"n0","body":{"msg_id":593,"type":"append_entries","term":1,"prev_log_index":121,"prev_log_term":1,"entries":[],"leader_commit":121}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 328, "in_reply_to": 593, "type": "append_entries_ok", "term": 1, "success": true, "match": 121}}
+DEBUG:root:received {"id":1369,"src":"n2","dest":"n0","body":{"msg_id":596,"type":"append_entries","term":1,"prev_log_index":121,"prev_log_term":1,"entries":[[1,["n1.41",[["append",15,14],["r",15,null],["append",14,13]]]]],"leader_commit":121}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 329, "in_reply_to": 596, "type": "append_entries_ok", "term": 1, "success": true, "match": 122}}
+DEBUG:root:received {"id":1374,"src":"n2","dest":"n0","body":{"msg_id":598,"type":"append_entries","term":1,"prev_log_index":122,"prev_log_term":1,"entries":[[1,["n2.41",[["append",14,14]]]]],"leader_commit":122}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 330, "in_reply_to": 598, "type": "append_entries_ok", "term": 1, "success": true, "match": 123}}
+DEBUG:root:received {"id":1380,"src":"n2","dest":"n0","body":{"msg_id":601,"type":"append_entries","term":1,"prev_log_index":123,"prev_log_term":1,"entries":[],"leader_commit":123}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 331, "in_reply_to": 601, "type": "append_entries_ok", "term": 1, "success": true, "match": 123}}
+DEBUG:root:received {"id":1384,"src":"c9","dest":"n0","body":{"txn":[["r",7,null]],"type":"txn","msg_id":19}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 332, "type": "submit", "entry": ["n0.48", [["r", 7, null]]]}}
+DEBUG:root:received {"id":1386,"src":"n2","dest":"n0","body":{"msg_id":603,"in_reply_to":332,"type":"submit_ok"}}
+DEBUG:root:received {"id":1387,"src":"n2","dest":"n0","body":{"msg_id":604,"type":"append_entries","term":1,"prev_log_index":123,"prev_log_term":1,"entries":[[1,["n0.48",[["r",7,null]]]]],"leader_commit":123}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 333, "in_reply_to": 604, "type": "append_entries_ok", "term": 1, "success": true, "match": 124}}
+DEBUG:root:received {"id":1391,"src":"n2","dest":"n0","body":{"msg_id":606,"type":"append_entries","term":1,"prev_log_index":124,"prev_log_term":1,"entries":[],"leader_commit":124}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 334, "in_reply_to": 19, "type": "txn_ok", "txn": [["r", 7, [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 335, "in_reply_to": 606, "type": "append_entries_ok", "term": 1, "success": true, "match": 124}}
+DEBUG:root:received {"id":1399,"src":"n2","dest":"n0","body":{"msg_id":609,"type":"append_entries","term":1,"prev_log_index":124,"prev_log_term":1,"entries":[[1,["n1.42",[["append",15,15],["append",7,14],["r",6,null],["append",14,15]]]]],"leader_commit":124}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 336, "in_reply_to": 609, "type": "append_entries_ok", "term": 1, "success": true, "match": 125}}
+DEBUG:root:received {"id":1403,"src":"n2","dest":"n0","body":{"msg_id":611,"type":"append_entries","term":1,"prev_log_index":125,"prev_log_term":1,"entries":[],"leader_commit":125}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 337, "in_reply_to": 611, "type": "append_entries_ok", "term": 1, "success": true, "match": 125}}
+DEBUG:root:received {"id":1408,"src":"n2","dest":"n0","body":{"msg_id":613,"type":"append_entries","term":1,"prev_log_index":125,"prev_log_term":1,"entries":[],"leader_commit":125}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 338, "in_reply_to": 613, "type": "append_entries_ok", "term": 1, "success": true, "match": 125}}
+DEBUG:root:received {"id":1412,"src":"n2","dest":"n0","body":{"msg_id":615,"type":"append_entries","term":1,"prev_log_index":125,"prev_log_term":1,"entries":[],"leader_commit":125}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 339, "in_reply_to": 615, "type": "append_entries_ok", "term": 1, "success": true, "match": 125}}
+DEBUG:root:received {"id":1417,"src":"n2","dest":"n0","body":{"msg_id":617,"type":"append_entries","term":1,"prev_log_index":125,"prev_log_term":1,"entries":[[1,["n2.42",[["append",14,16],["append",15,16]]]]],"leader_commit":125}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 340, "in_reply_to": 617, "type": "append_entries_ok", "term": 1, "success": true, "match": 126}}
+DEBUG:root:received {"id":1422,"src":"n2","dest":"n0","body":{"msg_id":620,"type":"append_entries","term":1,"prev_log_index":126,"prev_log_term":1,"entries":[],"leader_commit":126}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 341, "in_reply_to": 620, "type": "append_entries_ok", "term": 1, "success": true, "match": 126}}
+DEBUG:root:received {"id":1426,"src":"n2","dest":"n0","body":{"msg_id":622,"type":"append_entries","term":1,"prev_log_index":126,"prev_log_term":1,"entries":[],"leader_commit":126}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 342, "in_reply_to": 622, "type": "append_entries_ok", "term": 1, "success": true, "match": 126}}
+DEBUG:root:received {"id":1430,"src":"c6","dest":"n0","body":{"txn":[["r",15,null],["append",7,15],["append",7,16]],"type":"txn","msg_id":30}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 343, "type": "submit", "entry": ["n0.49", [["r", 15, null], ["append", 7, 15], ["append", 7, 16]]]}}
+DEBUG:root:received {"id":1432,"src":"n2","dest":"n0","body":{"msg_id":624,"in_reply_to":343,"type":"submit_ok"}}
+DEBUG:root:received {"id":1433,"src":"n2","dest":"n0","body":{"msg_id":625,"type":"append_entries","term":1,"prev_log_index":126,"prev_log_term":1,"entries":[[1,["n0.49",[["r",15,null],["append",7,15],["append",7,16]]]]],"leader_commit":126}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 344, "in_reply_to": 625, "type": "append_entries_ok", "term": 1, "success": true, "match": 127}}
+DEBUG:root:received {"id":1437,"src":"n2","dest":"n0","body":{"msg_id":627,"type":"append_entries","term":1,"prev_log_index":127,"prev_log_term":1,"entries":[],"leader_commit":127}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 345, "in_reply_to": 30, "type": "txn_ok", "txn": [["r", 15, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]], ["append", 7, 15], ["append", 7, 16]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 346, "in_reply_to": 627, "type": "append_entries_ok", "term": 1, "success": true, "match": 127}}
+DEBUG:root:received {"id":1442,"src":"n2","dest":"n0","body":{"msg_id":629,"type":"append_entries","term":1,"prev_log_index":127,"prev_log_term":1,"entries":[],"leader_commit":127}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 347, "in_reply_to": 629, "type": "append_entries_ok", "term": 1, "success": true, "match": 127}}
+DEBUG:root:received {"id":1446,"src":"c6","dest":"n0","body":{"txn":[["r",14,null],["r",14,null],["append",5,5]],"type":"txn","msg_id":31}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 348, "type": "submit", "entry": ["n0.50", [["r", 14, null], ["r", 14, null], ["append", 5, 5]]]}}
+DEBUG:root:received {"id":1448,"src":"n2","dest":"n0","body":{"msg_id":631,"in_reply_to":348,"type":"submit_ok"}}
+DEBUG:root:received {"id":1449,"src":"n2","dest":"n0","body":{"msg_id":632,"type":"append_entries","term":1,"prev_log_index":127,"prev_log_term":1,"entries":[[1,["n0.50",[["r",14,null],["r",14,null],["append",5,5]]]]],"leader_commit":127}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 349, "in_reply_to": 632, "type": "append_entries_ok", "term": 1, "success": true, "match": 128}}
+DEBUG:root:received {"id":1453,"src":"n2","dest":"n0","body":{"msg_id":634,"type":"append_entries","term":1,"prev_log_index":128,"prev_log_term":1,"entries":[],"leader_commit":128}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 350, "in_reply_to": 31, "type": "txn_ok", "txn": [["r", 14, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]], ["r", 14, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]], ["append", 5, 5]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 351, "in_reply_to": 634, "type": "append_entries_ok", "term": 1, "success": true, "match": 128}}
+DEBUG:root:received {"id":1458,"src":"n2","dest":"n0","body":{"msg_id":636,"type":"append_entries","term":1,"prev_log_index":128,"prev_log_term":1,"entries":[],"leader_commit":128}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 352, "in_reply_to": 636, "type": "append_entries_ok", "term": 1, "success": true, "match": 128}}
+DEBUG:root:received {"id":1462,"src":"n2","dest":"n0","body":{"msg_id":638,"type":"append_entries","term":1,"prev_log_index":128,"prev_log_term":1,"entries":[],"leader_commit":128}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 353, "in_reply_to": 638, "type": "append_entries_ok", "term": 1, "success": true, "match": 128}}
+DEBUG:root:received {"id":1469,"src":"n2","dest":"n0","body":{"msg_id":641,"type":"append_entries","term":1,"prev_log_index":128,"prev_log_term":1,"entries":[[1,["n1.43",[["r",15,null],["r",15,null],["append",16,1]]]]],"leader_commit":128}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 354, "in_reply_to": 641, "type": "append_entries_ok", "term": 1, "success": true, "match": 129}}
+DEBUG:root:received {"id":1473,"src":"n2","dest":"n0","body":{"msg_id":643,"type":"append_entries","term":1,"prev_log_index":129,"prev_log_term":1,"entries":[],"leader_commit":129}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 355, "in_reply_to": 643, "type": "append_entries_ok", "term": 1, "success": true, "match": 129}}
+DEBUG:root:received {"id":1479,"src":"n2","dest":"n0","body":{"msg_id":645,"type":"append_entries","term":1,"prev_log_index":129,"prev_log_term":1,"entries":[[1,["n2.43",[["r",6,null],["append",17,1],["append",16,2],["r",17,null]]]]],"leader_commit":129}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 356, "in_reply_to": 645, "type": "append_entries_ok", "term": 1, "success": true, "match": 130}}
+DEBUG:root:received {"id":1484,"src":"n2","dest":"n0","body":{"msg_id":648,"type":"append_entries","term":1,"prev_log_index":130,"prev_log_term":1,"entries":[],"leader_commit":130}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 357, "in_reply_to": 648, "type": "append_entries_ok", "term": 1, "success": true, "match": 130}}
+DEBUG:root:received {"id":1488,"src":"n2","dest":"n0","body":{"msg_id":650,"type":"append_entries","term":1,"prev_log_index":130,"prev_log_term":1,"entries":[],"leader_commit":130}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 358, "in_reply_to": 650, "type": "append_entries_ok", "term": 1, "success": true, "match": 130}}
+DEBUG:root:received {"id":1492,"src":"n2","dest":"n0","body":{"msg_id":652,"type":"append_entries","term":1,"prev_log_index":130,"prev_log_term":1,"entries":[],"leader_commit":130}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 359, "in_reply_to": 652, "type": "append_entries_ok", "term": 1, "success": true, "match": 130}}
+DEBUG:root:received {"id":1496,"src":"c9","dest":"n0","body":{"txn":[["r",7,null],["append",16,3],["r",16,null],["append",16,4]],"type":"txn","msg_id":20}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 360, "type": "submit", "entry": ["n0.51", [["r", 7, null], ["append", 16, 3], ["r", 16, null], ["append", 16, 4]]]}}
+DEBUG:root:received {"id":1498,"src":"n2","dest":"n0","body":{"msg_id":654,"in_reply_to":360,"type":"submit_ok"}}
+DEBUG:root:received {"id":1499,"src":"n2","dest":"n0","body":{"msg_id":655,"type":"append_entries","term":1,"prev_log_index":130,"prev_log_term":1,"entries":[[1,["n0.51",[["r",7,null],["append",16,3],["r",16,null],["append",16,4]]]]],"leader_commit":130}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 361, "in_reply_to": 655, "type": "append_entries_ok", "term": 1, "success": true, "match": 131}}
+DEBUG:root:received {"id":1506,"src":"n2","dest":"n0","body":{"msg_id":658,"type":"append_entries","term":1,"prev_log_index":131,"prev_log_term":1,"entries":[[1,["n1.44",[["append",5,6],["append",6,13],["r",5,null]]]]],"leader_commit":131}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 362, "in_reply_to": 20, "type": "txn_ok", "txn": [["r", 7, [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]], ["append", 16, 3], ["r", 16, [1, 2, 3]], ["append", 16, 4]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 363, "in_reply_to": 658, "type": "append_entries_ok", "term": 1, "success": true, "match": 132}}
+DEBUG:root:received {"id":1512,"src":"n2","dest":"n0","body":{"msg_id":660,"type":"append_entries","term":1,"prev_log_index":132,"prev_log_term":1,"entries":[[1,["n2.44",[["r",16,null],["append",16,5]]]]],"leader_commit":132}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 364, "in_reply_to": 660, "type": "append_entries_ok", "term": 1, "success": true, "match": 133}}
+DEBUG:root:received {"id":1518,"src":"c6","dest":"n0","body":{"txn":[["append",6,14],["append",16,6],["append",16,7]],"type":"txn","msg_id":32}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 365, "type": "submit", "entry": ["n0.52", [["append", 6, 14], ["append", 16, 6], ["append", 16, 7]]]}}
+DEBUG:root:received {"id":1519,"src":"n2","dest":"n0","body":{"msg_id":663,"type":"append_entries","term":1,"prev_log_index":133,"prev_log_term":1,"entries":[],"leader_commit":133}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 366, "in_reply_to": 663, "type": "append_entries_ok", "term": 1, "success": true, "match": 133}}
+DEBUG:root:received {"id":1523,"src":"n2","dest":"n0","body":{"msg_id":665,"in_reply_to":365,"type":"submit_ok"}}
+DEBUG:root:received {"id":1525,"src":"n2","dest":"n0","body":{"msg_id":666,"type":"append_entries","term":1,"prev_log_index":133,"prev_log_term":1,"entries":[[1,["n0.52",[["append",6,14],["append",16,6],["append",16,7]]]]],"leader_commit":133}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 367, "in_reply_to": 666, "type": "append_entries_ok", "term": 1, "success": true, "match": 134}}
+DEBUG:root:received {"id":1529,"src":"n2","dest":"n0","body":{"msg_id":668,"type":"append_entries","term":1,"prev_log_index":134,"prev_log_term":1,"entries":[],"leader_commit":134}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 368, "in_reply_to": 32, "type": "txn_ok", "txn": [["append", 6, 14], ["append", 16, 6], ["append", 16, 7]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 369, "in_reply_to": 668, "type": "append_entries_ok", "term": 1, "success": true, "match": 134}}
+DEBUG:root:received {"id":1534,"src":"c6","dest":"n0","body":{"txn":[["r",16,null],["append",6,15],["append",16,8]],"type":"txn","msg_id":33}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 370, "type": "submit", "entry": ["n0.53", [["r", 16, null], ["append", 6, 15], ["append", 16, 8]]]}}
+DEBUG:root:received {"id":1536,"src":"n2","dest":"n0","body":{"msg_id":670,"in_reply_to":370,"type":"submit_ok"}}
+DEBUG:root:received {"id":1537,"src":"n2","dest":"n0","body":{"msg_id":671,"type":"append_entries","term":1,"prev_log_index":134,"prev_log_term":1,"entries":[[1,["n0.53",[["r",16,null],["append",6,15],["append",16,8]]]]],"leader_commit":134}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 371, "in_reply_to": 671, "type": "append_entries_ok", "term": 1, "success": true, "match": 135}}
+DEBUG:root:received {"id":1541,"src":"n2","dest":"n0","body":{"msg_id":673,"type":"append_entries","term":1,"prev_log_index":135,"prev_log_term":1,"entries":[],"leader_commit":135}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 372, "in_reply_to": 33, "type": "txn_ok", "txn": [["r", 16, [1, 2, 3, 4, 5, 6, 7]], ["append", 6, 15], ["append", 16, 8]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 373, "in_reply_to": 673, "type": "append_entries_ok", "term": 1, "success": true, "match": 135}}
+DEBUG:root:received {"id":1546,"src":"n2","dest":"n0","body":{"msg_id":675,"type":"append_entries","term":1,"prev_log_index":135,"prev_log_term":1,"entries":[],"leader_commit":135}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 374, "in_reply_to": 675, "type": "append_entries_ok", "term": 1, "success": true, "match": 135}}
+DEBUG:root:received {"id":1553,"src":"n2","dest":"n0","body":{"msg_id":678,"type":"append_entries","term":1,"prev_log_index":135,"prev_log_term":1,"entries":[[1,["n1.45",[["r",17,null],["r",5,null],["append",16,9]]]]],"leader_commit":135}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 375, "in_reply_to": 678, "type": "append_entries_ok", "term": 1, "success": true, "match": 136}}
+DEBUG:root:received {"id":1557,"src":"n2","dest":"n0","body":{"msg_id":680,"type":"append_entries","term":1,"prev_log_index":136,"prev_log_term":1,"entries":[],"leader_commit":136}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 376, "in_reply_to": 680, "type": "append_entries_ok", "term": 1, "success": true, "match": 136}}
+DEBUG:root:received {"id":1563,"src":"n2","dest":"n0","body":{"msg_id":682,"type":"append_entries","term":1,"prev_log_index":136,"prev_log_term":1,"entries":[[1,["n2.45",[["r",17,null]]]]],"leader_commit":136}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 377, "in_reply_to": 682, "type": "append_entries_ok", "term": 1, "success": true, "match": 137}}
+DEBUG:root:received {"id":1568,"src":"c9","dest":"n0","body":{"txn":[["r",16,null],["append",5,7]],"type":"txn","msg_id":21}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 378, "type": "submit", "entry": ["n0.54", [["r", 16, null], ["append", 5, 7]]]}}
+DEBUG:root:received {"id":1570,"src":"n2","dest":"n0","body":{"msg_id":685,"in_reply_to":378,"type":"submit_ok"}}
+DEBUG:root:received {"id":1571,"src":"n2","dest":"n0","body":{"msg_id":686,"type":"append_entries","term":1,"prev_log_index":137,"prev_log_term":1,"entries":[[1,["n0.54",[["r",16,null],["append",5,7]]]]],"leader_commit":137}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 379, "in_reply_to": 686, "type": "append_entries_ok", "term": 1, "success": true, "match": 138}}
+DEBUG:root:received {"id":1575,"src":"n2","dest":"n0","body":{"msg_id":688,"type":"append_entries","term":1,"prev_log_index":138,"prev_log_term":1,"entries":[],"leader_commit":138}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 380, "in_reply_to": 21, "type": "txn_ok", "txn": [["r", 16, [1, 2, 3, 4, 5, 6, 7, 8, 9]], ["append", 5, 7]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 381, "in_reply_to": 688, "type": "append_entries_ok", "term": 1, "success": true, "match": 138}}
+DEBUG:root:received {"id":1580,"src":"n2","dest":"n0","body":{"msg_id":690,"type":"append_entries","term":1,"prev_log_index":138,"prev_log_term":1,"entries":[],"leader_commit":138}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 382, "in_reply_to": 690, "type": "append_entries_ok", "term": 1, "success": true, "match": 138}}
+DEBUG:root:received {"id":1584,"src":"n2","dest":"n0","body":{"msg_id":692,"type":"append_entries","term":1,"prev_log_index":138,"prev_log_term":1,"entries":[],"leader_commit":138}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 383, "in_reply_to": 692, "type": "append_entries_ok", "term": 1, "success": true, "match": 138}}
+DEBUG:root:received {"id":1592,"src":"n2","dest":"n0","body":{"msg_id":695,"type":"append_entries","term":1,"prev_log_index":138,"prev_log_term":1,"entries":[[1,["n1.46",[["r",16,null],["r",16,null],["append",16,10],["r",16,null]]]],[1,["n2.46",[["r",16,null]]]]],"leader_commit":138}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 384, "in_reply_to": 695, "type": "append_entries_ok", "term": 1, "success": true, "match": 140}}
+DEBUG:root:received {"id":1597,"src":"c6","dest":"n0","body":{"txn":[["r",16,null],["r",16,null],["append",16,11]],"type":"txn","msg_id":34}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 385, "type": "submit", "entry": ["n0.55", [["r", 16, null], ["r", 16, null], ["append", 16, 11]]]}}
+DEBUG:root:received {"id":1599,"src":"n2","dest":"n0","body":{"msg_id":698,"in_reply_to":385,"type":"submit_ok"}}
+DEBUG:root:received {"id":1600,"src":"n2","dest":"n0","body":{"msg_id":699,"type":"append_entries","term":1,"prev_log_index":140,"prev_log_term":1,"entries":[[1,["n0.55",[["r",16,null],["r",16,null],["append",16,11]]]]],"leader_commit":140}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 386, "in_reply_to": 699, "type": "append_entries_ok", "term": 1, "success": true, "match": 141}}
+DEBUG:root:received {"id":1605,"src":"n2","dest":"n0","body":{"msg_id":701,"type":"append_entries","term":1,"prev_log_index":141,"prev_log_term":1,"entries":[],"leader_commit":141}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 387, "in_reply_to": 34, "type": "txn_ok", "txn": [["r", 16, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], ["r", 16, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], ["append", 16, 11]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 388, "in_reply_to": 701, "type": "append_entries_ok", "term": 1, "success": true, "match": 141}}
+DEBUG:root:received {"id":1610,"src":"c6","dest":"n0","body":{"txn":[["append",16,12]],"type":"txn","msg_id":35}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 389, "type": "submit", "entry": ["n0.56", [["append", 16, 12]]]}}
+DEBUG:root:received {"id":1612,"src":"n2","dest":"n0","body":{"msg_id":703,"in_reply_to":389,"type":"submit_ok"}}
+DEBUG:root:received {"id":1616,"src":"n2","dest":"n0","body":{"msg_id":705,"type":"append_entries","term":1,"prev_log_index":141,"prev_log_term":1,"entries":[[1,["n0.56",[["append",16,12]]]],[1,["n1.47",[["r",16,null],["r",7,null],["append",17,2],["append",16,13]]]]],"leader_commit":141}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 390, "in_reply_to": 705, "type": "append_entries_ok", "term": 1, "success": true, "match": 143}}
+DEBUG:root:received {"id":1621,"src":"n2","dest":"n0","body":{"msg_id":707,"type":"append_entries","term":1,"prev_log_index":143,"prev_log_term":1,"entries":[[1,["n2.47",[["append",16,14],["append",6,16],["append",5,8]]]]],"leader_commit":143}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 391, "in_reply_to": 35, "type": "txn_ok", "txn": [["append", 16, 12]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 392, "in_reply_to": 707, "type": "append_entries_ok", "term": 1, "success": true, "match": 144}}
+DEBUG:root:received {"id":1628,"src":"n2","dest":"n0","body":{"msg_id":710,"type":"append_entries","term":1,"prev_log_index":144,"prev_log_term":1,"entries":[],"leader_commit":144}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 393, "in_reply_to": 710, "type": "append_entries_ok", "term": 1, "success": true, "match": 144}}
+DEBUG:root:received {"id":1632,"src":"n2","dest":"n0","body":{"msg_id":712,"type":"append_entries","term":1,"prev_log_index":144,"prev_log_term":1,"entries":[],"leader_commit":144}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 394, "in_reply_to": 712, "type": "append_entries_ok", "term": 1, "success": true, "match": 144}}
+DEBUG:root:received {"id":1636,"src":"c9","dest":"n0","body":{"txn":[["append",16,15],["r",17,null]],"type":"txn","msg_id":22}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 395, "type": "submit", "entry": ["n0.57", [["append", 16, 15], ["r", 17, null]]]}}
+DEBUG:root:received {"id":1638,"src":"n2","dest":"n0","body":{"msg_id":714,"in_reply_to":395,"type":"submit_ok"}}
+DEBUG:root:received {"id":1639,"src":"n2","dest":"n0","body":{"msg_id":715,"type":"append_entries","term":1,"prev_log_index":144,"prev_log_term":1,"entries":[[1,["n0.57",[["append",16,15],["r",17,null]]]]],"leader_commit":144}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 396, "in_reply_to": 715, "type": "append_entries_ok", "term": 1, "success": true, "match": 145}}
+DEBUG:root:received {"id":1643,"src":"n2","dest":"n0","body":{"msg_id":717,"type":"append_entries","term":1,"prev_log_index":145,"prev_log_term":1,"entries":[],"leader_commit":145}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 397, "in_reply_to": 22, "type": "txn_ok", "txn": [["append", 16, 15], ["r", 17, [1, 2]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 398, "in_reply_to": 717, "type": "append_entries_ok", "term": 1, "success": true, "match": 145}}
+DEBUG:root:received {"id":1648,"src":"n2","dest":"n0","body":{"msg_id":719,"type":"append_entries","term":1,"prev_log_index":145,"prev_log_term":1,"entries":[],"leader_commit":145}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 399, "in_reply_to": 719, "type": "append_entries_ok", "term": 1, "success": true, "match": 145}}
+DEBUG:root:received {"id":1656,"src":"n2","dest":"n0","body":{"msg_id":722,"type":"append_entries","term":1,"prev_log_index":145,"prev_log_term":1,"entries":[[1,["n1.48",[["append",17,3],["r",16,null],["append",17,4]]]],[1,["n2.48",[["append",16,16],["append",18,1],["r",16,null]]]]],"leader_commit":145}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 400, "in_reply_to": 722, "type": "append_entries_ok", "term": 1, "success": true, "match": 147}}
+DEBUG:root:received {"id":1661,"src":"n2","dest":"n0","body":{"msg_id":725,"type":"append_entries","term":1,"prev_log_index":147,"prev_log_term":1,"entries":[],"leader_commit":147}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 401, "in_reply_to": 725, "type": "append_entries_ok", "term": 1, "success": true, "match": 147}}
+DEBUG:root:received {"id":1666,"src":"n2","dest":"n0","body":{"msg_id":727,"type":"append_entries","term":1,"prev_log_index":147,"prev_log_term":1,"entries":[],"leader_commit":147}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 402, "in_reply_to": 727, "type": "append_entries_ok", "term": 1, "success": true, "match": 147}}
+DEBUG:root:received {"id":1670,"src":"n2","dest":"n0","body":{"msg_id":729,"type":"append_entries","term":1,"prev_log_index":147,"prev_log_term":1,"entries":[],"leader_commit":147}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 403, "in_reply_to": 729, "type": "append_entries_ok", "term": 1, "success": true, "match": 147}}
+DEBUG:root:received {"id":1674,"src":"c6","dest":"n0","body":{"txn":[["append",19,1]],"type":"txn","msg_id":36}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 404, "type": "submit", "entry": ["n0.58", [["append", 19, 1]]]}}
+DEBUG:root:received {"id":1676,"src":"n2","dest":"n0","body":{"msg_id":731,"in_reply_to":404,"type":"submit_ok"}}
+DEBUG:root:received {"id":1677,"src":"n2","dest":"n0","body":{"msg_id":732,"type":"append_entries","term":1,"prev_log_index":147,"prev_log_term":1,"entries":[[1,["n0.58",[["append",19,1]]]]],"leader_commit":147}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 405, "in_reply_to": 732, "type": "append_entries_ok", "term": 1, "success": true, "match": 148}}
+DEBUG:root:received {"id":1681,"src":"n2","dest":"n0","body":{"msg_id":734,"type":"append_entries","term":1,"prev_log_index":148,"prev_log_term":1,"entries":[],"leader_commit":148}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 406, "in_reply_to": 36, "type": "txn_ok", "txn": [["append", 19, 1]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 407, "in_reply_to": 734, "type": "append_entries_ok", "term": 1, "success": true, "match": 148}}
+DEBUG:root:received {"id":1686,"src":"c6","dest":"n0","body":{"txn":[["r",5,null],["r",17,null]],"type":"txn","msg_id":37}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 408, "type": "submit", "entry": ["n0.59", [["r", 5, null], ["r", 17, null]]]}}
+DEBUG:root:received {"id":1688,"src":"n2","dest":"n0","body":{"msg_id":736,"in_reply_to":408,"type":"submit_ok"}}
+DEBUG:root:received {"id":1689,"src":"n2","dest":"n0","body":{"msg_id":737,"type":"append_entries","term":1,"prev_log_index":148,"prev_log_term":1,"entries":[[1,["n0.59",[["r",5,null],["r",17,null]]]]],"leader_commit":148}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 409, "in_reply_to": 737, "type": "append_entries_ok", "term": 1, "success": true, "match": 149}}
+DEBUG:root:received {"id":1693,"src":"n2","dest":"n0","body":{"msg_id":739,"type":"append_entries","term":1,"prev_log_index":149,"prev_log_term":1,"entries":[],"leader_commit":149}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 410, "in_reply_to": 37, "type": "txn_ok", "txn": [["r", 5, [1, 2, 3, 4, 5, 6, 7, 8]], ["r", 17, [1, 2, 3, 4]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 411, "in_reply_to": 739, "type": "append_entries_ok", "term": 1, "success": true, "match": 149}}
+DEBUG:root:received {"id":1701,"src":"n2","dest":"n0","body":{"msg_id":742,"type":"append_entries","term":1,"prev_log_index":149,"prev_log_term":1,"entries":[[1,["n1.49",[["append",20,1],["r",19,null]]]]],"leader_commit":149}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 412, "in_reply_to": 742, "type": "append_entries_ok", "term": 1, "success": true, "match": 150}}
+DEBUG:root:received {"id":1705,"src":"n2","dest":"n0","body":{"msg_id":744,"type":"append_entries","term":1,"prev_log_index":150,"prev_log_term":1,"entries":[],"leader_commit":150}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 413, "in_reply_to": 744, "type": "append_entries_ok", "term": 1, "success": true, "match": 150}}
+DEBUG:root:received {"id":1711,"src":"n2","dest":"n0","body":{"msg_id":746,"type":"append_entries","term":1,"prev_log_index":150,"prev_log_term":1,"entries":[[1,["n2.49",[["r",20,null]]]]],"leader_commit":150}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 414, "in_reply_to": 746, "type": "append_entries_ok", "term": 1, "success": true, "match": 151}}
+DEBUG:root:received {"id":1716,"src":"c9","dest":"n0","body":{"txn":[["r",20,null],["append",17,5],["append",18,2]],"type":"txn","msg_id":23}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 415, "type": "submit", "entry": ["n0.60", [["r", 20, null], ["append", 17, 5], ["append", 18, 2]]]}}
+DEBUG:root:received {"id":1718,"src":"n2","dest":"n0","body":{"msg_id":749,"in_reply_to":415,"type":"submit_ok"}}
+DEBUG:root:received {"id":1719,"src":"n2","dest":"n0","body":{"msg_id":750,"type":"append_entries","term":1,"prev_log_index":151,"prev_log_term":1,"entries":[[1,["n0.60",[["r",20,null],["append",17,5],["append",18,2]]]]],"leader_commit":151}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 416, "in_reply_to": 750, "type": "append_entries_ok", "term": 1, "success": true, "match": 152}}
+DEBUG:root:received {"id":1723,"src":"n2","dest":"n0","body":{"msg_id":752,"type":"append_entries","term":1,"prev_log_index":152,"prev_log_term":1,"entries":[],"leader_commit":152}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 417, "in_reply_to": 23, "type": "txn_ok", "txn": [["r", 20, [1]], ["append", 17, 5], ["append", 18, 2]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 418, "in_reply_to": 752, "type": "append_entries_ok", "term": 1, "success": true, "match": 152}}
+DEBUG:root:received {"id":1728,"src":"n2","dest":"n0","body":{"msg_id":754,"type":"append_entries","term":1,"prev_log_index":152,"prev_log_term":1,"entries":[],"leader_commit":152}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 419, "in_reply_to": 754, "type": "append_entries_ok", "term": 1, "success": true, "match": 152}}
+DEBUG:root:received {"id":1735,"src":"n2","dest":"n0","body":{"msg_id":757,"type":"append_entries","term":1,"prev_log_index":152,"prev_log_term":1,"entries":[[1,["n1.50",[["r",18,null]]]]],"leader_commit":152}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 420, "in_reply_to": 757, "type": "append_entries_ok", "term": 1, "success": true, "match": 153}}
+DEBUG:root:received {"id":1739,"src":"n2","dest":"n0","body":{"msg_id":759,"type":"append_entries","term":1,"prev_log_index":153,"prev_log_term":1,"entries":[],"leader_commit":153}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 421, "in_reply_to": 759, "type": "append_entries_ok", "term": 1, "success": true, "match": 153}}
+DEBUG:root:received {"id":1744,"src":"n2","dest":"n0","body":{"msg_id":761,"type":"append_entries","term":1,"prev_log_index":153,"prev_log_term":1,"entries":[],"leader_commit":153}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 422, "in_reply_to": 761, "type": "append_entries_ok", "term": 1, "success": true, "match": 153}}
+DEBUG:root:received {"id":1748,"src":"n2","dest":"n0","body":{"msg_id":763,"type":"append_entries","term":1,"prev_log_index":153,"prev_log_term":1,"entries":[],"leader_commit":153}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 423, "in_reply_to": 763, "type": "append_entries_ok", "term": 1, "success": true, "match": 153}}
+DEBUG:root:received {"id":1753,"src":"n2","dest":"n0","body":{"msg_id":765,"type":"append_entries","term":1,"prev_log_index":153,"prev_log_term":1,"entries":[[1,["n2.50",[["append",20,2],["r",20,null]]]]],"leader_commit":153}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 424, "in_reply_to": 765, "type": "append_entries_ok", "term": 1, "success": true, "match": 154}}
+DEBUG:root:received {"id":1758,"src":"c6","dest":"n0","body":{"txn":[["append",18,3],["append",18,4],["r",18,null]],"type":"txn","msg_id":38}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 425, "type": "submit", "entry": ["n0.61", [["append", 18, 3], ["append", 18, 4], ["r", 18, null]]]}}
+DEBUG:root:received {"id":1760,"src":"n2","dest":"n0","body":{"msg_id":768,"in_reply_to":425,"type":"submit_ok"}}
+DEBUG:root:received {"id":1761,"src":"n2","dest":"n0","body":{"msg_id":769,"type":"append_entries","term":1,"prev_log_index":154,"prev_log_term":1,"entries":[[1,["n0.61",[["append",18,3],["append",18,4],["r",18,null]]]]],"leader_commit":154}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 426, "in_reply_to": 769, "type": "append_entries_ok", "term": 1, "success": true, "match": 155}}
+DEBUG:root:received {"id":1765,"src":"n2","dest":"n0","body":{"msg_id":771,"type":"append_entries","term":1,"prev_log_index":155,"prev_log_term":1,"entries":[],"leader_commit":155}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 427, "in_reply_to": 38, "type": "txn_ok", "txn": [["append", 18, 3], ["append", 18, 4], ["r", 18, [1, 2, 3, 4]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 428, "in_reply_to": 771, "type": "append_entries_ok", "term": 1, "success": true, "match": 155}}
+DEBUG:root:received {"id":1770,"src":"c6","dest":"n0","body":{"txn":[["append",19,2],["r",20,null],["append",17,6],["append",20,3]],"type":"txn","msg_id":39}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 429, "type": "submit", "entry": ["n0.62", [["append", 19, 2], ["r", 20, null], ["append", 17, 6], ["append", 20, 3]]]}}
+DEBUG:root:received {"id":1772,"src":"n2","dest":"n0","body":{"msg_id":773,"in_reply_to":429,"type":"submit_ok"}}
+DEBUG:root:received {"id":1773,"src":"n2","dest":"n0","body":{"msg_id":774,"type":"append_entries","term":1,"prev_log_index":155,"prev_log_term":1,"entries":[[1,["n0.62",[["append",19,2],["r",20,null],["append",17,6],["append",20,3]]]]],"leader_commit":155}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 430, "in_reply_to": 774, "type": "append_entries_ok", "term": 1, "success": true, "match": 156}}
+DEBUG:root:received {"id":1777,"src":"n2","dest":"n0","body":{"msg_id":776,"type":"append_entries","term":1,"prev_log_index":156,"prev_log_term":1,"entries":[],"leader_commit":156}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 431, "in_reply_to": 39, "type": "txn_ok", "txn": [["append", 19, 2], ["r", 20, [1, 2]], ["append", 17, 6], ["append", 20, 3]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 432, "in_reply_to": 776, "type": "append_entries_ok", "term": 1, "success": true, "match": 156}}
+DEBUG:root:received {"id":1785,"src":"n2","dest":"n0","body":{"msg_id":779,"type":"append_entries","term":1,"prev_log_index":156,"prev_log_term":1,"entries":[[1,["n1.51",[["r",20,null],["append",20,4],["append",20,5],["append",20,6]]]]],"leader_commit":156}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 433, "in_reply_to": 779, "type": "append_entries_ok", "term": 1, "success": true, "match": 157}}
+DEBUG:root:received {"id":1789,"src":"n2","dest":"n0","body":{"msg_id":781,"type":"append_entries","term":1,"prev_log_index":157,"prev_log_term":1,"entries":[],"leader_commit":157}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 434, "in_reply_to": 781, "type": "append_entries_ok", "term": 1, "success": true, "match": 157}}
+DEBUG:root:received {"id":1794,"src":"n2","dest":"n0","body":{"msg_id":783,"type":"append_entries","term":1,"prev_log_index":157,"prev_log_term":1,"entries":[],"leader_commit":157}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 435, "in_reply_to": 783, "type": "append_entries_ok", "term": 1, "success": true, "match": 157}}
+DEBUG:root:received {"id":1798,"src":"n2","dest":"n0","body":{"msg_id":785,"type":"append_entries","term":1,"prev_log_index":157,"prev_log_term":1,"entries":[],"leader_commit":157}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 436, "in_reply_to": 785, "type": "append_entries_ok", "term": 1, "success": true, "match": 157}}
+DEBUG:root:received {"id":1803,"src":"n2","dest":"n0","body":{"msg_id":787,"type":"append_entries","term":1,"prev_log_index":157,"prev_log_term":1,"entries":[[1,["n2.51",[["r",17,null],["append",18,5],["r",20,null]]]]],"leader_commit":157}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 437, "in_reply_to": 787, "type": "append_entries_ok", "term": 1, "success": true, "match": 158}}
+DEBUG:root:received {"id":1808,"src":"n2","dest":"n0","body":{"msg_id":790,"type":"append_entries","term":1,"prev_log_index":158,"prev_log_term":1,"entries":[],"leader_commit":158}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 438, "in_reply_to": 790, "type": "append_entries_ok", "term": 1, "success": true, "match": 158}}
+DEBUG:root:received {"id":1812,"src":"c9","dest":"n0","body":{"txn":[["append",20,7]],"type":"txn","msg_id":24}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 439, "type": "submit", "entry": ["n0.63", [["append", 20, 7]]]}}
+DEBUG:root:received {"id":1815,"src":"n2","dest":"n0","body":{"msg_id":792,"type":"append_entries","term":1,"prev_log_index":158,"prev_log_term":1,"entries":[],"leader_commit":158}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 440, "in_reply_to": 792, "type": "append_entries_ok", "term": 1, "success": true, "match": 158}}
+DEBUG:root:received {"id":1820,"src":"n2","dest":"n0","body":{"msg_id":794,"in_reply_to":439,"type":"submit_ok"}}
+DEBUG:root:received {"id":1823,"src":"n2","dest":"n0","body":{"msg_id":796,"type":"append_entries","term":1,"prev_log_index":158,"prev_log_term":1,"entries":[[1,["n0.63",[["append",20,7]]]],[1,["n1.52",[["r",20,null],["r",19,null],["append",20,8],["r",20,null]]]],[1,["n2.52",[["r",17,null],["append",17,7],["r",20,null],["r",18,null]]]]],"leader_commit":158}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 441, "in_reply_to": 796, "type": "append_entries_ok", "term": 1, "success": true, "match": 161}}
+DEBUG:root:received {"id":1828,"src":"n2","dest":"n0","body":{"msg_id":799,"type":"append_entries","term":1,"prev_log_index":161,"prev_log_term":1,"entries":[],"leader_commit":161}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 442, "in_reply_to": 24, "type": "txn_ok", "txn": [["append", 20, 7]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 443, "in_reply_to": 799, "type": "append_entries_ok", "term": 1, "success": true, "match": 161}}
+DEBUG:root:received {"id":1834,"src":"c6","dest":"n0","body":{"txn":[["append",20,9],["r",18,null],["r",20,null]],"type":"txn","msg_id":40}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 444, "type": "submit", "entry": ["n0.64", [["append", 20, 9], ["r", 18, null], ["r", 20, null]]]}}
+DEBUG:root:received {"id":1836,"src":"n2","dest":"n0","body":{"msg_id":801,"in_reply_to":444,"type":"submit_ok"}}
+DEBUG:root:received {"id":1837,"src":"n2","dest":"n0","body":{"msg_id":802,"type":"append_entries","term":1,"prev_log_index":161,"prev_log_term":1,"entries":[[1,["n0.64",[["append",20,9],["r",18,null],["r",20,null]]]]],"leader_commit":161}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 445, "in_reply_to": 802, "type": "append_entries_ok", "term": 1, "success": true, "match": 162}}
+DEBUG:root:received {"id":1844,"src":"n2","dest":"n0","body":{"msg_id":805,"type":"append_entries","term":1,"prev_log_index":162,"prev_log_term":1,"entries":[[1,["n1.53",[["append",20,10],["append",17,8]]]]],"leader_commit":162}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 446, "in_reply_to": 40, "type": "txn_ok", "txn": [["append", 20, 9], ["r", 18, [1, 2, 3, 4, 5]], ["r", 20, [1, 2, 3, 4, 5, 6, 7, 8, 9]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 447, "in_reply_to": 805, "type": "append_entries_ok", "term": 1, "success": true, "match": 163}}
+DEBUG:root:received {"id":1850,"src":"n2","dest":"n0","body":{"msg_id":807,"type":"append_entries","term":1,"prev_log_index":163,"prev_log_term":1,"entries":[[1,["n2.53",[["append",5,9],["append",19,3],["append",20,11]]]]],"leader_commit":163}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 448, "in_reply_to": 807, "type": "append_entries_ok", "term": 1, "success": true, "match": 164}}
+DEBUG:root:received {"id":1857,"src":"c9","dest":"n0","body":{"txn":[["append",20,12],["append",20,13]],"type":"txn","msg_id":25}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 449, "type": "submit", "entry": ["n0.65", [["append", 20, 12], ["append", 20, 13]]]}}
+DEBUG:root:received {"id":1859,"src":"n2","dest":"n0","body":{"msg_id":810,"in_reply_to":449,"type":"submit_ok"}}
+DEBUG:root:received {"id":1860,"src":"n2","dest":"n0","body":{"msg_id":811,"type":"append_entries","term":1,"prev_log_index":164,"prev_log_term":1,"entries":[[1,["n2.54",[["r",20,null]]]],[1,["n0.65",[["append",20,12],["append",20,13]]]]],"leader_commit":164}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 450, "in_reply_to": 811, "type": "append_entries_ok", "term": 1, "success": true, "match": 166}}
+DEBUG:root:received {"id":1868,"src":"n2","dest":"n0","body":{"msg_id":815,"type":"append_entries","term":1,"prev_log_index":166,"prev_log_term":1,"entries":[[1,["n1.54",[["r",20,null],["r",17,null],["append",18,6],["append",18,7]]]]],"leader_commit":166}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 451, "in_reply_to": 25, "type": "txn_ok", "txn": [["append", 20, 12], ["append", 20, 13]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 452, "in_reply_to": 815, "type": "append_entries_ok", "term": 1, "success": true, "match": 167}}
+DEBUG:root:received {"id":1873,"src":"n2","dest":"n0","body":{"msg_id":817,"type":"append_entries","term":1,"prev_log_index":167,"prev_log_term":1,"entries":[],"leader_commit":167}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 453, "in_reply_to": 817, "type": "append_entries_ok", "term": 1, "success": true, "match": 167}}
+DEBUG:root:received {"id":1878,"src":"n2","dest":"n0","body":{"msg_id":819,"type":"append_entries","term":1,"prev_log_index":167,"prev_log_term":1,"entries":[],"leader_commit":167}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 454, "in_reply_to": 819, "type": "append_entries_ok", "term": 1, "success": true, "match": 167}}
+DEBUG:root:received {"id":1883,"src":"n2","dest":"n0","body":{"msg_id":821,"type":"append_entries","term":1,"prev_log_index":167,"prev_log_term":1,"entries":[[1,["n2.55",[["append",18,8],["r",20,null],["append",20,14],["append",19,4]]]]],"leader_commit":167}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 455, "in_reply_to": 821, "type": "append_entries_ok", "term": 1, "success": true, "match": 168}}
+DEBUG:root:received {"id":1888,"src":"n2","dest":"n0","body":{"msg_id":824,"type":"append_entries","term":1,"prev_log_index":168,"prev_log_term":1,"entries":[],"leader_commit":168}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 456, "in_reply_to": 824, "type": "append_entries_ok", "term": 1, "success": true, "match": 168}}
+DEBUG:root:received {"id":1892,"src":"c6","dest":"n0","body":{"txn":[["r",17,null],["r",20,null],["r",20,null],["append",20,15]],"type":"txn","msg_id":41}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 457, "type": "submit", "entry": ["n0.66", [["r", 17, null], ["r", 20, null], ["r", 20, null], ["append", 20, 15]]]}}
+DEBUG:root:received {"id":1894,"src":"n2","dest":"n0","body":{"msg_id":826,"in_reply_to":457,"type":"submit_ok"}}
+DEBUG:root:received {"id":1895,"src":"n2","dest":"n0","body":{"msg_id":827,"type":"append_entries","term":1,"prev_log_index":168,"prev_log_term":1,"entries":[[1,["n0.66",[["r",17,null],["r",20,null],["r",20,null],["append",20,15]]]]],"leader_commit":168}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 458, "in_reply_to": 827, "type": "append_entries_ok", "term": 1, "success": true, "match": 169}}
+DEBUG:root:received {"id":1899,"src":"n2","dest":"n0","body":{"msg_id":829,"type":"append_entries","term":1,"prev_log_index":169,"prev_log_term":1,"entries":[],"leader_commit":169}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 459, "in_reply_to": 41, "type": "txn_ok", "txn": [["r", 17, [1, 2, 3, 4, 5, 6, 7, 8]], ["r", 20, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]], ["r", 20, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]], ["append", 20, 15]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 460, "in_reply_to": 829, "type": "append_entries_ok", "term": 1, "success": true, "match": 169}}
+DEBUG:root:received {"id":1904,"src":"n2","dest":"n0","body":{"msg_id":831,"type":"append_entries","term":1,"prev_log_index":169,"prev_log_term":1,"entries":[],"leader_commit":169}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 461, "in_reply_to": 831, "type": "append_entries_ok", "term": 1, "success": true, "match": 169}}
+DEBUG:root:received {"id":1908,"src":"c6","dest":"n0","body":{"txn":[["r",17,null],["r",17,null],["append",20,16],["append",21,1]],"type":"txn","msg_id":42}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 462, "type": "submit", "entry": ["n0.67", [["r", 17, null], ["r", 17, null], ["append", 20, 16], ["append", 21, 1]]]}}
+DEBUG:root:received {"id":1910,"src":"n2","dest":"n0","body":{"msg_id":833,"in_reply_to":462,"type":"submit_ok"}}
+DEBUG:root:received {"id":1911,"src":"n2","dest":"n0","body":{"msg_id":834,"type":"append_entries","term":1,"prev_log_index":169,"prev_log_term":1,"entries":[[1,["n0.67",[["r",17,null],["r",17,null],["append",20,16],["append",21,1]]]]],"leader_commit":169}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 463, "in_reply_to": 834, "type": "append_entries_ok", "term": 1, "success": true, "match": 170}}
+DEBUG:root:received {"id":1915,"src":"n2","dest":"n0","body":{"msg_id":836,"type":"append_entries","term":1,"prev_log_index":170,"prev_log_term":1,"entries":[],"leader_commit":170}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 464, "in_reply_to": 42, "type": "txn_ok", "txn": [["r", 17, [1, 2, 3, 4, 5, 6, 7, 8]], ["r", 17, [1, 2, 3, 4, 5, 6, 7, 8]], ["append", 20, 16], ["append", 21, 1]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 465, "in_reply_to": 836, "type": "append_entries_ok", "term": 1, "success": true, "match": 170}}
+DEBUG:root:received {"id":1920,"src":"n2","dest":"n0","body":{"msg_id":838,"type":"append_entries","term":1,"prev_log_index":170,"prev_log_term":1,"entries":[],"leader_commit":170}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 466, "in_reply_to": 838, "type": "append_entries_ok", "term": 1, "success": true, "match": 170}}
+DEBUG:root:received {"id":1924,"src":"n2","dest":"n0","body":{"msg_id":840,"type":"append_entries","term":1,"prev_log_index":170,"prev_log_term":1,"entries":[],"leader_commit":170}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 467, "in_reply_to": 840, "type": "append_entries_ok", "term": 1, "success": true, "match": 170}}
+DEBUG:root:received {"id":1931,"src":"n2","dest":"n0","body":{"msg_id":843,"type":"append_entries","term":1,"prev_log_index":170,"prev_log_term":1,"entries":[[1,["n1.55",[["r",21,null],["r",21,null],["append",21,2],["append",17,9]]]]],"leader_commit":170}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 468, "in_reply_to": 843, "type": "append_entries_ok", "term": 1, "success": true, "match": 171}}
+DEBUG:root:received {"id":1935,"src":"n2","dest":"n0","body":{"msg_id":845,"type":"append_entries","term":1,"prev_log_index":171,"prev_log_term":1,"entries":[],"leader_commit":171}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 469, "in_reply_to": 845, "type": "append_entries_ok", "term": 1, "success": true, "match": 171}}
+DEBUG:root:received {"id":1941,"src":"n2","dest":"n0","body":{"msg_id":847,"type":"append_entries","term":1,"prev_log_index":171,"prev_log_term":1,"entries":[[1,["n2.56",[["append",21,3]]]]],"leader_commit":171}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 470, "in_reply_to": 847, "type": "append_entries_ok", "term": 1, "success": true, "match": 172}}
+DEBUG:root:received {"id":1946,"src":"n2","dest":"n0","body":{"msg_id":850,"type":"append_entries","term":1,"prev_log_index":172,"prev_log_term":1,"entries":[],"leader_commit":172}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 471, "in_reply_to": 850, "type": "append_entries_ok", "term": 1, "success": true, "match": 172}}
+DEBUG:root:received {"id":1950,"src":"c9","dest":"n0","body":{"txn":[["append",17,10],["r",21,null]],"type":"txn","msg_id":26}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 472, "type": "submit", "entry": ["n0.68", [["append", 17, 10], ["r", 21, null]]]}}
+DEBUG:root:received {"id":1952,"src":"n2","dest":"n0","body":{"msg_id":852,"in_reply_to":472,"type":"submit_ok"}}
+DEBUG:root:received {"id":1953,"src":"n2","dest":"n0","body":{"msg_id":853,"type":"append_entries","term":1,"prev_log_index":172,"prev_log_term":1,"entries":[[1,["n0.68",[["append",17,10],["r",21,null]]]]],"leader_commit":172}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 473, "in_reply_to": 853, "type": "append_entries_ok", "term": 1, "success": true, "match": 173}}
+DEBUG:root:received {"id":1957,"src":"n2","dest":"n0","body":{"msg_id":855,"type":"append_entries","term":1,"prev_log_index":173,"prev_log_term":1,"entries":[],"leader_commit":173}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 474, "in_reply_to": 26, "type": "txn_ok", "txn": [["append", 17, 10], ["r", 21, [1, 2, 3]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 475, "in_reply_to": 855, "type": "append_entries_ok", "term": 1, "success": true, "match": 173}}
+DEBUG:root:received {"id":1962,"src":"n2","dest":"n0","body":{"msg_id":857,"type":"append_entries","term":1,"prev_log_index":173,"prev_log_term":1,"entries":[],"leader_commit":173}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 476, "in_reply_to": 857, "type": "append_entries_ok", "term": 1, "success": true, "match": 173}}
+DEBUG:root:received {"id":1970,"src":"n2","dest":"n0","body":{"msg_id":860,"type":"append_entries","term":1,"prev_log_index":173,"prev_log_term":1,"entries":[[1,["n1.56",[["append",19,5]]]],[1,["n2.57",[["append",21,4],["r",21,null],["r",21,null]]]]],"leader_commit":173}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 477, "in_reply_to": 860, "type": "append_entries_ok", "term": 1, "success": true, "match": 175}}
+DEBUG:root:received {"id":1975,"src":"n2","dest":"n0","body":{"msg_id":863,"type":"append_entries","term":1,"prev_log_index":175,"prev_log_term":1,"entries":[],"leader_commit":175}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 478, "in_reply_to": 863, "type": "append_entries_ok", "term": 1, "success": true, "match": 175}}
+DEBUG:root:received {"id":1980,"src":"n2","dest":"n0","body":{"msg_id":865,"type":"append_entries","term":1,"prev_log_index":175,"prev_log_term":1,"entries":[],"leader_commit":175}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 479, "in_reply_to": 865, "type": "append_entries_ok", "term": 1, "success": true, "match": 175}}
+DEBUG:root:received {"id":1984,"src":"n2","dest":"n0","body":{"msg_id":867,"type":"append_entries","term":1,"prev_log_index":175,"prev_log_term":1,"entries":[],"leader_commit":175}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 480, "in_reply_to": 867, "type": "append_entries_ok", "term": 1, "success": true, "match": 175}}
+DEBUG:root:received {"id":1988,"src":"c6","dest":"n0","body":{"txn":[["r",5,null],["append",5,10],["r",18,null]],"type":"txn","msg_id":43}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 481, "type": "submit", "entry": ["n0.69", [["r", 5, null], ["append", 5, 10], ["r", 18, null]]]}}
+DEBUG:root:received {"id":1990,"src":"n2","dest":"n0","body":{"msg_id":869,"in_reply_to":481,"type":"submit_ok"}}
+DEBUG:root:received {"id":1991,"src":"n2","dest":"n0","body":{"msg_id":870,"type":"append_entries","term":1,"prev_log_index":175,"prev_log_term":1,"entries":[[1,["n0.69",[["r",5,null],["append",5,10],["r",18,null]]]]],"leader_commit":175}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 482, "in_reply_to": 870, "type": "append_entries_ok", "term": 1, "success": true, "match": 176}}
+DEBUG:root:received {"id":1998,"src":"n2","dest":"n0","body":{"msg_id":873,"type":"append_entries","term":1,"prev_log_index":176,"prev_log_term":1,"entries":[[1,["n1.57",[["r",18,null],["r",21,null],["r",19,null],["append",17,11]]]]],"leader_commit":176}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 483, "in_reply_to": 43, "type": "txn_ok", "txn": [["r", 5, [1, 2, 3, 4, 5, 6, 7, 8, 9]], ["append", 5, 10], ["r", 18, [1, 2, 3, 4, 5, 6, 7, 8]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 484, "in_reply_to": 873, "type": "append_entries_ok", "term": 1, "success": true, "match": 177}}
+DEBUG:root:received {"id":2003,"src":"n2","dest":"n0","body":{"msg_id":875,"type":"append_entries","term":1,"prev_log_index":177,"prev_log_term":1,"entries":[],"leader_commit":177}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 485, "in_reply_to": 875, "type": "append_entries_ok", "term": 1, "success": true, "match": 177}}
+DEBUG:root:received {"id":2008,"src":"n2","dest":"n0","body":{"msg_id":877,"type":"append_entries","term":1,"prev_log_index":177,"prev_log_term":1,"entries":[],"leader_commit":177}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 486, "in_reply_to": 877, "type": "append_entries_ok", "term": 1, "success": true, "match": 177}}
+DEBUG:root:received {"id":2012,"src":"n2","dest":"n0","body":{"msg_id":879,"type":"append_entries","term":1,"prev_log_index":177,"prev_log_term":1,"entries":[],"leader_commit":177}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 487, "in_reply_to": 879, "type": "append_entries_ok", "term": 1, "success": true, "match": 177}}
+DEBUG:root:received {"id":2019,"src":"n2","dest":"n0","body":{"msg_id":882,"type":"append_entries","term":1,"prev_log_index":177,"prev_log_term":1,"entries":[[1,["n1.58",[["r",21,null]]]]],"leader_commit":177}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 488, "in_reply_to": 882, "type": "append_entries_ok", "term": 1, "success": true, "match": 178}}
+DEBUG:root:received {"id":2024,"src":"n2","dest":"n0","body":{"msg_id":884,"type":"append_entries","term":1,"prev_log_index":178,"prev_log_term":1,"entries":[[1,["n2.58",[["r",21,null],["append",21,5],["r",21,null]]]]],"leader_commit":178}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 489, "in_reply_to": 884, "type": "append_entries_ok", "term": 1, "success": true, "match": 179}}
+DEBUG:root:received {"id":2030,"src":"c9","dest":"n0","body":{"txn":[["r",17,null],["r",21,null],["append",17,12]],"type":"txn","msg_id":27}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 490, "type": "submit", "entry": ["n0.70", [["r", 17, null], ["r", 21, null], ["append", 17, 12]]]}}
+DEBUG:root:received {"id":2032,"src":"n2","dest":"n0","body":{"msg_id":887,"in_reply_to":490,"type":"submit_ok"}}
+DEBUG:root:received {"id":2033,"src":"n2","dest":"n0","body":{"msg_id":888,"type":"append_entries","term":1,"prev_log_index":179,"prev_log_term":1,"entries":[[1,["n0.70",[["r",17,null],["r",21,null],["append",17,12]]]]],"leader_commit":179}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 491, "in_reply_to": 888, "type": "append_entries_ok", "term": 1, "success": true, "match": 180}}
+DEBUG:root:received {"id":2040,"src":"n2","dest":"n0","body":{"msg_id":891,"type":"append_entries","term":1,"prev_log_index":180,"prev_log_term":1,"entries":[[1,["n1.59",[["r",21,null],["append",21,6],["r",21,null],["r",17,null]]]]],"leader_commit":180}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 492, "in_reply_to": 27, "type": "txn_ok", "txn": [["r", 17, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]], ["r", 21, [1, 2, 3, 4, 5]], ["append", 17, 12]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 493, "in_reply_to": 891, "type": "append_entries_ok", "term": 1, "success": true, "match": 181}}
+DEBUG:root:received {"id":2045,"src":"n2","dest":"n0","body":{"msg_id":893,"type":"append_entries","term":1,"prev_log_index":181,"prev_log_term":1,"entries":[],"leader_commit":181}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 494, "in_reply_to": 893, "type": "append_entries_ok", "term": 1, "success": true, "match": 181}}
+DEBUG:root:received {"id":2051,"src":"n2","dest":"n0","body":{"msg_id":895,"type":"append_entries","term":1,"prev_log_index":181,"prev_log_term":1,"entries":[],"leader_commit":181}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 495, "in_reply_to": 895, "type": "append_entries_ok", "term": 1, "success": true, "match": 181}}
+DEBUG:root:received {"id":2055,"src":"n2","dest":"n0","body":{"msg_id":897,"type":"append_entries","term":1,"prev_log_index":181,"prev_log_term":1,"entries":[[1,["n2.59",[["append",21,7],["r",4,null],["append",1,1]]]]],"leader_commit":181}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 496, "in_reply_to": 897, "type": "append_entries_ok", "term": 1, "success": true, "match": 182}}
+DEBUG:root:received {"id":2060,"src":"n2","dest":"n0","body":{"msg_id":900,"type":"append_entries","term":1,"prev_log_index":182,"prev_log_term":1,"entries":[],"leader_commit":182}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 497, "in_reply_to": 900, "type": "append_entries_ok", "term": 1, "success": true, "match": 182}}
+DEBUG:root:received {"id":2064,"src":"c6","dest":"n0","body":{"txn":[["r",17,null],["r",17,null]],"type":"txn","msg_id":44}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 498, "type": "submit", "entry": ["n0.71", [["r", 17, null], ["r", 17, null]]]}}
+DEBUG:root:received {"id":2066,"src":"n2","dest":"n0","body":{"msg_id":902,"in_reply_to":498,"type":"submit_ok"}}
+DEBUG:root:received {"id":2067,"src":"n2","dest":"n0","body":{"msg_id":903,"type":"append_entries","term":1,"prev_log_index":182,"prev_log_term":1,"entries":[[1,["n0.71",[["r",17,null],["r",17,null]]]]],"leader_commit":182}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 499, "in_reply_to": 903, "type": "append_entries_ok", "term": 1, "success": true, "match": 183}}
+DEBUG:root:received {"id":2071,"src":"n2","dest":"n0","body":{"msg_id":905,"type":"append_entries","term":1,"prev_log_index":183,"prev_log_term":1,"entries":[],"leader_commit":183}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 500, "in_reply_to": 44, "type": "txn_ok", "txn": [["r", 17, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]], ["r", 17, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 501, "in_reply_to": 905, "type": "append_entries_ok", "term": 1, "success": true, "match": 183}}
+DEBUG:root:received {"id":2076,"src":"c6","dest":"n0","body":{"txn":[["r",21,null],["append",17,13]],"type":"txn","msg_id":45}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 502, "type": "submit", "entry": ["n0.72", [["r", 21, null], ["append", 17, 13]]]}}
+DEBUG:root:received {"id":2078,"src":"n2","dest":"n0","body":{"msg_id":907,"in_reply_to":502,"type":"submit_ok"}}
+DEBUG:root:received {"id":2079,"src":"n2","dest":"n0","body":{"msg_id":908,"type":"append_entries","term":1,"prev_log_index":183,"prev_log_term":1,"entries":[[1,["n0.72",[["r",21,null],["append",17,13]]]]],"leader_commit":183}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 503, "in_reply_to": 908, "type": "append_entries_ok", "term": 1, "success": true, "match": 184}}
+DEBUG:root:received {"id":2083,"src":"n2","dest":"n0","body":{"msg_id":910,"type":"append_entries","term":1,"prev_log_index":184,"prev_log_term":1,"entries":[],"leader_commit":184}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 504, "in_reply_to": 45, "type": "txn_ok", "txn": [["r", 21, [1, 2, 3, 4, 5, 6, 7]], ["append", 17, 13]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 505, "in_reply_to": 910, "type": "append_entries_ok", "term": 1, "success": true, "match": 184}}
+DEBUG:root:received {"id":2088,"src":"n2","dest":"n0","body":{"msg_id":912,"type":"append_entries","term":1,"prev_log_index":184,"prev_log_term":1,"entries":[],"leader_commit":184}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 506, "in_reply_to": 912, "type": "append_entries_ok", "term": 1, "success": true, "match": 184}}
+DEBUG:root:received {"id":2092,"src":"n2","dest":"n0","body":{"msg_id":914,"type":"append_entries","term":1,"prev_log_index":184,"prev_log_term":1,"entries":[],"leader_commit":184}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 507, "in_reply_to": 914, "type": "append_entries_ok", "term": 1, "success": true, "match": 184}}
+DEBUG:root:received {"id":2099,"src":"n2","dest":"n0","body":{"msg_id":917,"type":"append_entries","term":1,"prev_log_index":184,"prev_log_term":1,"entries":[[1,["n1.60",[["append",21,8],["r",17,null],["r",21,null]]]]],"leader_commit":184}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 508, "in_reply_to": 917, "type": "append_entries_ok", "term": 1, "success": true, "match": 185}}
+DEBUG:root:received {"id":2104,"src":"n2","dest":"n0","body":{"msg_id":919,"type":"append_entries","term":1,"prev_log_index":185,"prev_log_term":1,"entries":[[1,["n2.60",[["r",18,null],["r",17,null]]]]],"leader_commit":185}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 509, "in_reply_to": 919, "type": "append_entries_ok", "term": 1, "success": true, "match": 186}}
+DEBUG:root:received {"id":2110,"src":"c9","dest":"n0","body":{"txn":[["r",17,null]],"type":"txn","msg_id":28}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 510, "type": "submit", "entry": ["n0.73", [["r", 17, null]]]}}
+DEBUG:root:received {"id":2112,"src":"n2","dest":"n0","body":{"msg_id":922,"in_reply_to":510,"type":"submit_ok"}}
+DEBUG:root:received {"id":2113,"src":"n2","dest":"n0","body":{"msg_id":923,"type":"append_entries","term":1,"prev_log_index":186,"prev_log_term":1,"entries":[[1,["n0.73",[["r",17,null]]]]],"leader_commit":186}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 511, "in_reply_to": 923, "type": "append_entries_ok", "term": 1, "success": true, "match": 187}}
+DEBUG:root:received {"id":2117,"src":"n2","dest":"n0","body":{"msg_id":925,"type":"append_entries","term":1,"prev_log_index":187,"prev_log_term":1,"entries":[],"leader_commit":187}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 512, "in_reply_to": 28, "type": "txn_ok", "txn": [["r", 17, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 513, "in_reply_to": 925, "type": "append_entries_ok", "term": 1, "success": true, "match": 187}}
+DEBUG:root:received {"id":2122,"src":"n2","dest":"n0","body":{"msg_id":927,"type":"append_entries","term":1,"prev_log_index":187,"prev_log_term":1,"entries":[],"leader_commit":187}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 514, "in_reply_to": 927, "type": "append_entries_ok", "term": 1, "success": true, "match": 187}}
+DEBUG:root:received {"id":2126,"src":"n2","dest":"n0","body":{"msg_id":929,"type":"append_entries","term":1,"prev_log_index":187,"prev_log_term":1,"entries":[],"leader_commit":187}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 515, "in_reply_to": 929, "type": "append_entries_ok", "term": 1, "success": true, "match": 187}}
+DEBUG:root:received {"id":2133,"src":"n2","dest":"n0","body":{"msg_id":932,"type":"append_entries","term":1,"prev_log_index":187,"prev_log_term":1,"entries":[[1,["n1.61",[["append",18,9]]]]],"leader_commit":187}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 516, "in_reply_to": 932, "type": "append_entries_ok", "term": 1, "success": true, "match": 188}}
+DEBUG:root:received {"id":2137,"src":"n2","dest":"n0","body":{"msg_id":934,"type":"append_entries","term":1,"prev_log_index":188,"prev_log_term":1,"entries":[],"leader_commit":188}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 517, "in_reply_to": 934, "type": "append_entries_ok", "term": 1, "success": true, "match": 188}}
+DEBUG:root:received {"id":2142,"src":"n2","dest":"n0","body":{"msg_id":936,"type":"append_entries","term":1,"prev_log_index":188,"prev_log_term":1,"entries":[],"leader_commit":188}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 518, "in_reply_to": 936, "type": "append_entries_ok", "term": 1, "success": true, "match": 188}}
+DEBUG:root:received {"id":2147,"src":"n2","dest":"n0","body":{"msg_id":938,"type":"append_entries","term":1,"prev_log_index":188,"prev_log_term":1,"entries":[[1,["n2.61",[["append",21,9],["r",17,null],["r",21,null]]]]],"leader_commit":188}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 519, "in_reply_to": 938, "type": "append_entries_ok", "term": 1, "success": true, "match": 189}}
+DEBUG:root:received {"id":2152,"src":"n2","dest":"n0","body":{"msg_id":941,"type":"append_entries","term":1,"prev_log_index":189,"prev_log_term":1,"entries":[],"leader_commit":189}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 520, "in_reply_to": 941, "type": "append_entries_ok", "term": 1, "success": true, "match": 189}}
+DEBUG:root:received {"id":2156,"src":"c6","dest":"n0","body":{"txn":[["r",17,null],["r",17,null]],"type":"txn","msg_id":46}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 521, "type": "submit", "entry": ["n0.74", [["r", 17, null], ["r", 17, null]]]}}
+DEBUG:root:received {"id":2158,"src":"n2","dest":"n0","body":{"msg_id":943,"in_reply_to":521,"type":"submit_ok"}}
+DEBUG:root:received {"id":2159,"src":"n2","dest":"n0","body":{"msg_id":944,"type":"append_entries","term":1,"prev_log_index":189,"prev_log_term":1,"entries":[[1,["n0.74",[["r",17,null],["r",17,null]]]]],"leader_commit":189}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 522, "in_reply_to": 944, "type": "append_entries_ok", "term": 1, "success": true, "match": 190}}
+DEBUG:root:received {"id":2166,"src":"n2","dest":"n0","body":{"msg_id":947,"type":"append_entries","term":1,"prev_log_index":190,"prev_log_term":1,"entries":[[1,["n1.62",[["append",21,10],["r",18,null]]]]],"leader_commit":190}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 523, "in_reply_to": 46, "type": "txn_ok", "txn": [["r", 17, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]], ["r", 17, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 524, "in_reply_to": 947, "type": "append_entries_ok", "term": 1, "success": true, "match": 191}}
+DEBUG:root:received {"id":2172,"src":"n2","dest":"n0","body":{"msg_id":949,"type":"append_entries","term":1,"prev_log_index":191,"prev_log_term":1,"entries":[[1,["n2.62",[["append",17,14],["append",21,11],["append",21,12]]]]],"leader_commit":191}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 525, "in_reply_to": 949, "type": "append_entries_ok", "term": 1, "success": true, "match": 192}}
+DEBUG:root:received {"id":2178,"src":"n2","dest":"n0","body":{"msg_id":952,"type":"append_entries","term":1,"prev_log_index":192,"prev_log_term":1,"entries":[],"leader_commit":192}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 526, "in_reply_to": 952, "type": "append_entries_ok", "term": 1, "success": true, "match": 192}}
+DEBUG:root:received {"id":2183,"src":"n2","dest":"n0","body":{"msg_id":954,"type":"append_entries","term":1,"prev_log_index":192,"prev_log_term":1,"entries":[[1,["n2.63",[["r",21,null]]]]],"leader_commit":192}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 527, "in_reply_to": 954, "type": "append_entries_ok", "term": 1, "success": true, "match": 193}}
+DEBUG:root:received {"id":2188,"src":"c9","dest":"n0","body":{"txn":[["append",19,6],["r",21,null]],"type":"txn","msg_id":29}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 528, "type": "submit", "entry": ["n0.75", [["append", 19, 6], ["r", 21, null]]]}}
+DEBUG:root:received {"id":2190,"src":"n2","dest":"n0","body":{"msg_id":957,"in_reply_to":528,"type":"submit_ok"}}
+DEBUG:root:received {"id":2194,"src":"n2","dest":"n0","body":{"msg_id":959,"type":"append_entries","term":1,"prev_log_index":193,"prev_log_term":1,"entries":[[1,["n0.75",[["append",19,6],["r",21,null]]]],[1,["n1.63",[["r",21,null],["append",21,13],["append",18,10]]]]],"leader_commit":193}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 529, "in_reply_to": 959, "type": "append_entries_ok", "term": 1, "success": true, "match": 195}}
+DEBUG:root:received {"id":2198,"src":"n2","dest":"n0","body":{"msg_id":961,"type":"append_entries","term":1,"prev_log_index":195,"prev_log_term":1,"entries":[],"leader_commit":195}}
+DEBUG:root:sending {"dest": "c9", "src": "n0", "body": {"msg_id": 530, "in_reply_to": 29, "type": "txn_ok", "txn": [["append", 19, 6], ["r", 21, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 531, "in_reply_to": 961, "type": "append_entries_ok", "term": 1, "success": true, "match": 195}}
+DEBUG:root:received {"id":2204,"src":"n2","dest":"n0","body":{"msg_id":963,"type":"append_entries","term":1,"prev_log_index":195,"prev_log_term":1,"entries":[],"leader_commit":195}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 532, "in_reply_to": 963, "type": "append_entries_ok", "term": 1, "success": true, "match": 195}}
+DEBUG:root:received {"id":2209,"src":"n2","dest":"n0","body":{"msg_id":965,"type":"append_entries","term":1,"prev_log_index":195,"prev_log_term":1,"entries":[[1,["n2.64",[["r",21,null],["append",21,14],["append",21,15]]]]],"leader_commit":195}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 533, "in_reply_to": 965, "type": "append_entries_ok", "term": 1, "success": true, "match": 196}}
+DEBUG:root:received {"id":2214,"src":"c6","dest":"n0","body":{"txn":[["append",21,16],["r",21,null]],"type":"txn","msg_id":47}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 534, "type": "submit", "entry": ["n0.76", [["append", 21, 16], ["r", 21, null]]]}}
+DEBUG:root:received {"id":2216,"src":"n2","dest":"n0","body":{"msg_id":968,"in_reply_to":534,"type":"submit_ok"}}
+DEBUG:root:received {"id":2217,"src":"n2","dest":"n0","body":{"msg_id":969,"type":"append_entries","term":1,"prev_log_index":196,"prev_log_term":1,"entries":[[1,["n0.76",[["append",21,16],["r",21,null]]]]],"leader_commit":196}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 535, "in_reply_to": 969, "type": "append_entries_ok", "term": 1, "success": true, "match": 197}}
+DEBUG:root:received {"id":2224,"src":"n2","dest":"n0","body":{"msg_id":972,"type":"append_entries","term":1,"prev_log_index":197,"prev_log_term":1,"entries":[[1,["n1.64",[["r",19,null],["r",21,null]]]]],"leader_commit":197}}
+DEBUG:root:sending {"dest": "c6", "src": "n0", "body": {"msg_id": 536, "in_reply_to": 47, "type": "txn_ok", "txn": [["append", 21, 16], ["r", 21, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]]]}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 537, "in_reply_to": 972, "type": "append_entries_ok", "term": 1, "success": true, "match": 198}}
+DEBUG:root:received {"id":2230,"src":"n2","dest":"n0","body":{"msg_id":974,"type":"append_entries","term":1,"prev_log_index":198,"prev_log_term":1,"entries":[[1,["n2.65",[["append",17,15],["r",21,null]]]]],"leader_commit":198}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 538, "in_reply_to": 974, "type": "append_entries_ok", "term": 1, "success": true, "match": 199}}
+DEBUG:root:received {"id":2236,"src":"n2","dest":"n0","body":{"msg_id":977,"type":"append_entries","term":1,"prev_log_index":199,"prev_log_term":1,"entries":[],"leader_commit":199}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 539, "in_reply_to": 977, "type": "append_entries_ok", "term": 1, "success": true, "match": 199}}
+DEBUG:root:received {"id":2240,"src":"n2","dest":"n0","body":{"msg_id":979,"type":"append_entries","term":1,"prev_log_index":199,"prev_log_term":1,"entries":[],"leader_commit":199}}
+DEBUG:root:sending {"dest": "n2", "src": "n0", "body": {"msg_id": 540, "in_reply_to": 979, "type": "append_entries_ok", "term": 1, "success": true, "match": 199}}

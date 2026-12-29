@@ -1,0 +1,16 @@
+G1c-realtime #0
+Let:
+  T1 = {:index 224, :time 10677151484, :type :ok, :process 4, :f :txn, :value [[:r 12 [1 2 3 4 5 6 7 8 9 10 11 12 13 14]] [:append 6 4] [:append 14 8]]}
+  T2 = {:index 229, :time 10830849694, :type :ok, :process 2, :f :txn, :value [[:r 6 [1 2 3 4]]]}
+  T3 = {:index 231, :time 10934668377, :type :ok, :process 3, :f :txn, :value [[:r 12 [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15]] [:r 4 [2]]]}
+  T4 = {:index 233, :time 11036142321, :type :ok, :process 4, :f :txn, :value [[:r 12 [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15]] [:r 14 [1 2 3 4 5 6 7 10]] [:r 14 [1 2 3 4 5 6 7 10]] [:append 14 12]]}
+  T5 = {:index 237, :time 11139700854, :type :ok, :process 0, :f :txn, :value [[:append 4 3] [:append 15 1] [:append 14 14] [:append 15 2]]}
+  T6 = {:index 239, :time 11192099029, :type :ok, :process 0, :f :txn, :value [[:r 15 [1 2]] [:append 14 15]]}
+
+Then:
+  - T1 < T2, because T2 observed T1's append of 4 to key 6.
+  - T2 < T3, because T2 completed at index 229, 0.081 seconds before the invocation of T3, at index 230.
+  - T3 < T4, because T3 completed at index 231, 0.018 seconds before the invocation of T4, at index 232.
+  - T4 < T5, because T4 completed at index 233, 0.059 seconds before the invocation of T5, at index 235.
+  - T5 < T6, because T6 appended 15 after T5 appended 14 to 14.
+  - However, T6 < T1, because T1 appended 8 after T6 appended 15 to 14: a contradiction!

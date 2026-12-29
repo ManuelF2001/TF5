@@ -1,0 +1,8 @@
+G2-item #0
+Let:
+  T1 = {:index 21, :time 1062970241, :type :ok, :process 2, :f :txn, :value [[:r 9 [5 6 7 8 10]] [:r 8 [2]] [:append 9 11]]}
+  T2 = {:index 17, :time 961585994, :type :ok, :process 1, :f :txn, :value [[:append 8 3] [:r 8 [2 3]] [:r 9 [5 6 7 8 10]]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 3 to 8.
+  - However, T2 < T1, because T2 did not observe T1's append of 11 to 9: a contradiction!

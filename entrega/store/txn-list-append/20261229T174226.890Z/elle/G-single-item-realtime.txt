@@ -1,0 +1,28 @@
+G-single-item-realtime #0
+Let:
+  T1 = {:index 175, :time 8423619028, :type :ok, :process 2, :f :txn, :value [[:r 13 [1 2 3 4 5 6 7]] [:append 12 4] [:r 13 [1 2 3 4 5 6 7]] [:r 13 [1 2 3 4 5 6 7]]]}
+  T2 = {:index 169, :time 8271246798, :type :ok, :process 1, :f :txn, :value [[:append 13 8] [:append 7 12] [:r 13 [1 2 3 4 5 6 7 8]] [:append 13 9]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 8 to 13.
+  - However, T2 < T1, because T2 completed at index 169, 0.047 seconds before the invocation of T1, at index 171: a contradiction!
+
+
+G-single-item-realtime #1
+Let:
+  T1 = {:index 244, :time 12259380263, :type :ok, :process 2, :f :txn, :value [[:r 14 [1 2 3 4 5 6 9 10 11 12 13 14]]]}
+  T2 = {:index 241, :time 12107800392, :type :ok, :process 1, :f :txn, :value [[:r 14 [1 2 3 4 5 6 9 10 11 12 13 14]] [:append 14 16]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 16 to 14.
+  - However, T2 < T1, because T2 completed at index 241, 0.046 seconds before the invocation of T1, at index 242: a contradiction!
+
+
+G-single-item-realtime #2
+Let:
+  T1 = {:index 25, :time 1164600342, :type :ok, :process 5, :f :txn, :value [[:r 9 [5 6 7 8 10 11]]]}
+  T2 = {:index 23, :time 1064596756, :type :ok, :process 4, :f :txn, :value [[:append 9 12]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 12 to 9.
+  - However, T2 < T1, because T2 completed at index 23, 0.011 seconds before the invocation of T1, at index 24: a contradiction!

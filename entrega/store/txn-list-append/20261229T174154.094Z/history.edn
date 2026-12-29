@@ -1,0 +1,390 @@
+{:index 0, :time 16687662, :type :invoke, :process 0, :f :txn, :value [[:append 9 1] [:r 8 nil] [:append 7 1]]}
+{:index 1, :time 47944348, :type :fail, :process 0, :f :txn, :value [[:append 9 1] [:r 8 nil] [:append 7 1]], :error [:temporarily-unavailable "no leader"]}
+{:index 2, :time 171417664, :type :invoke, :process 1, :f :txn, :value [[:r 9 nil] [:r 9 nil] [:r 9 nil] [:append 9 2]]}
+{:index 3, :time 177837074, :type :fail, :process 1, :f :txn, :value [[:r 9 nil] [:r 9 nil] [:r 9 nil] [:append 9 2]], :error [:temporarily-unavailable "no leader"]}
+{:index 4, :time 243347019, :type :invoke, :process 2, :f :txn, :value [[:append 8 1] [:append 9 3] [:append 7 2]]}
+{:index 5, :time 249555405, :type :fail, :process 2, :f :txn, :value [[:append 8 1] [:append 9 3] [:append 7 2]], :error [:temporarily-unavailable "no leader"]}
+{:index 6, :time 388843366, :type :invoke, :process 3, :f :txn, :value [[:append 9 4] [:append 9 5] [:r 5 nil]]}
+{:index 7, :time 396443781, :type :fail, :process 3, :f :txn, :value [[:append 9 4] [:append 9 5] [:r 5 nil]], :error [:temporarily-unavailable "no leader"]}
+{:index 8, :time 439473363, :type :invoke, :process 4, :f :txn, :value [[:append 8 2] [:r 9 nil] [:append 9 6] [:r 9 nil]]}
+{:index 9, :time 445371678, :type :fail, :process 4, :f :txn, :value [[:append 8 2] [:r 9 nil] [:append 9 6] [:r 9 nil]], :error [:temporarily-unavailable "no leader"]}
+{:index 10, :time 592835721, :type :invoke, :process 5, :f :txn, :value [[:r 9 nil] [:r 7 nil] [:append 9 7]]}
+{:index 11, :time 597975477, :type :fail, :process 5, :f :txn, :value [[:r 9 nil] [:r 7 nil] [:append 9 7]], :error [:temporarily-unavailable "no leader"]}
+{:index 12, :time 777672558, :type :invoke, :process 0, :f :txn, :value [[:append 9 8] [:append 8 3] [:r 9 nil]]}
+{:index 13, :time 782225164, :type :fail, :process 0, :f :txn, :value [[:append 9 8] [:append 8 3] [:r 9 nil]], :error [:temporarily-unavailable "no leader"]}
+{:index 14, :time 896878371, :type :invoke, :process 0, :f :txn, :value [[:r 4 nil] [:append 9 9] [:append 9 10] [:r 9 nil]]}
+{:index 15, :time 901566202, :type :fail, :process 0, :f :txn, :value [[:r 4 nil] [:append 9 9] [:append 9 10] [:r 9 nil]], :error [:temporarily-unavailable "no leader"]}
+{:index 16, :time 1093758199, :type :invoke, :process 1, :f :txn, :value [[:r 9 nil] [:r 8 nil]]}
+{:index 17, :time 1160155818, :type :ok, :process 1, :f :txn, :value [[:r 9 nil] [:r 8 nil]]}
+{:index 18, :time 1204835244, :type :invoke, :process 2, :f :txn, :value [[:append 9 11] [:r 9 nil] [:append 9 12] [:append 6 1]]}
+{:index 19, :time 1313270141, :type :ok, :process 2, :f :txn, :value [[:append 9 11] [:r 9 [11]] [:append 9 12] [:append 6 1]]}
+{:index 20, :time 1379081550, :type :invoke, :process 3, :f :txn, :value [[:append 9 13] [:r 9 nil]]}
+{:index 21, :time 1418684100, :type :ok, :process 3, :f :txn, :value [[:append 9 13] [:r 9 [11 12 13]]]}
+{:index 22, :time 1505124665, :type :invoke, :process 4, :f :txn, :value [[:append 8 4] [:append 9 14]]}
+{:index 23, :time 1569022031, :type :ok, :process 4, :f :txn, :value [[:append 8 4] [:append 9 14]]}
+{:index 24, :time 1631925655, :type :invoke, :process 5, :f :txn, :value [[:r 9 nil] [:append 6 2]]}
+{:index 25, :time 1722926783, :type :ok, :process 5, :f :txn, :value [[:r 9 [11 12 13 14]] [:append 6 2]]}
+{:index 26, :time 1766487023, :type :invoke, :process 0, :f :txn, :value [[:append 9 15] [:r 7 nil] [:r 9 nil]]}
+{:index 27, :time 1774848750, :type :ok, :process 0, :f :txn, :value [[:append 9 15] [:r 7 nil] [:r 9 [11 12 13 14 15]]]}
+{:index 28, :time 1835598267, :type :invoke, :process 0, :f :txn, :value [[:append 9 16]]}
+{:index 29, :time 1878081308, :type :ok, :process 0, :f :txn, :value [[:append 9 16]]}
+{:index 30, :time 1892910055, :type :invoke, :process 1, :f :txn, :value [[:append 8 5] [:r 8 nil] [:r 8 nil] [:append 6 3]]}
+{:index 31, :time 1978403769, :type :ok, :process 1, :f :txn, :value [[:append 8 5] [:r 8 [4 5]] [:r 8 [4 5]] [:append 6 3]]}
+{:index 32, :time 2037753189, :type :invoke, :process 2, :f :txn, :value [[:r 9 nil] [:r 4 nil] [:append 6 4]]}
+{:index 33, :time 2045408893, :type :invoke, :process 3, :f :txn, :value [[:r 9 nil] [:append 7 3] [:r 10 nil]]}
+{:index 34, :time 2082865042, :type :ok, :process 3, :f :txn, :value [[:r 9 [11 12 13 14 15 16]] [:append 7 3] [:r 10 nil]]}
+{:index 35, :time 2133848726, :type :ok, :process 2, :f :txn, :value [[:r 9 [11 12 13 14 15 16]] [:r 4 nil] [:append 6 4]]}
+{:index 36, :time 2244291134, :type :invoke, :process 4, :f :txn, :value [[:append 10 1]]}
+{:index 37, :time 2270131697, :type :invoke, :process 5, :f :txn, :value [[:append 8 6] [:r 10 nil] [:append 7 4] [:r 7 nil]]}
+{:index 38, :time 2336887604, :type :ok, :process 4, :f :txn, :value [[:append 10 1]]}
+{:index 39, :time 2337294540, :type :ok, :process 5, :f :txn, :value [[:append 8 6] [:r 10 nil] [:append 7 4] [:r 7 [3 4]]]}
+{:index 40, :time 2386362637, :type :invoke, :process 0, :f :txn, :value [[:append 8 7]]}
+{:index 41, :time 2440889572, :type :ok, :process 0, :f :txn, :value [[:append 8 7]]}
+{:index 42, :time 2535005818, :type :invoke, :process 0, :f :txn, :value [[:append 7 5] [:append 10 2]]}
+{:index 43, :time 2543387688, :type :ok, :process 0, :f :txn, :value [[:append 7 5] [:append 10 2]]}
+{:index 44, :time 2700105808, :type :invoke, :process 1, :f :txn, :value [[:append 8 8] [:append 4 1]]}
+{:index 45, :time 2766949079, :type :invoke, :process 2, :f :txn, :value [[:append 7 6] [:r 6 nil] [:r 10 nil] [:r 10 nil]]}
+{:index 46, :time 2797971598, :type :ok, :process 1, :f :txn, :value [[:append 8 8] [:append 4 1]]}
+{:index 47, :time 2821720854, :type :invoke, :process 3, :f :txn, :value [[:r 10 nil] [:append 10 3] [:r 10 nil] [:append 7 7]]}
+{:index 48, :time 2849122932, :type :ok, :process 2, :f :txn, :value [[:append 7 6] [:r 6 [1 2 3 4]] [:r 10 [1 2]] [:r 10 [1 2]]]}
+{:index 49, :time 2850463320, :type :ok, :process 3, :f :txn, :value [[:r 10 [1 2]] [:append 10 3] [:r 10 [1 2 3]] [:append 7 7]]}
+{:index 50, :time 2928402681, :type :invoke, :process 4, :f :txn, :value [[:r 8 nil] [:r 5 nil] [:append 10 4] [:r 8 nil]]}
+{:index 51, :time 3001533343, :type :invoke, :process 5, :f :txn, :value [[:r 7 nil] [:r 10 nil] [:r 10 nil]]}
+{:index 52, :time 3002101738, :type :invoke, :process 0, :f :txn, :value [[:append 10 5] [:append 10 6] [:r 8 nil] [:r 10 nil]]}
+{:index 53, :time 3002632007, :type :ok, :process 4, :f :txn, :value [[:r 8 [4 5 6 7 8]] [:r 5 nil] [:append 10 4] [:r 8 [4 5 6 7 8]]]}
+{:index 54, :time 3040454222, :type :invoke, :process 1, :f :txn, :value [[:append 10 7] [:append 10 8] [:r 7 nil]]}
+{:index 55, :time 3054863945, :type :ok, :process 0, :f :txn, :value [[:append 10 5] [:append 10 6] [:r 8 [4 5 6 7 8]] [:r 10 [1 2 3 4 5 6]]]}
+{:index 56, :time 3069549343, :type :invoke, :process 2, :f :txn, :value [[:r 10 nil] [:append 10 9]]}
+{:index 57, :time 3073748398, :type :invoke, :process 3, :f :txn, :value [[:append 7 8]]}
+{:index 58, :time 3105546737, :type :ok, :process 5, :f :txn, :value [[:r 7 [3 4 5 6 7]] [:r 10 [1 2 3 4]] [:r 10 [1 2 3 4]]]}
+{:index 59, :time 3106043723, :type :fail, :process 1, :f :txn, :value [[:append 10 7] [:append 10 8] [:r 7 nil]], :error [:txn-conflict "txn-conflict"]}
+{:index 60, :time 3106837367, :type :ok, :process 3, :f :txn, :value [[:append 7 8]]}
+{:index 61, :time 3157076293, :type :fail, :process 2, :f :txn, :value [[:r 10 nil] [:append 10 9]], :error [:txn-conflict "txn-conflict"]}
+{:index 62, :time 3228950676, :type :invoke, :process 3, :f :txn, :value [[:r 7 nil] [:append 8 9]]}
+{:index 63, :time 3260667396, :type :ok, :process 3, :f :txn, :value [[:r 7 [3 4 5 6 7 8]] [:append 8 9]]}
+{:index 64, :time 3343605036, :type :invoke, :process 4, :f :txn, :value [[:append 10 10] [:append 8 10]]}
+{:index 65, :time 3399799595, :type :invoke, :process 5, :f :txn, :value [[:append 7 9]]}
+{:index 66, :time 3412553801, :type :ok, :process 4, :f :txn, :value [[:append 10 10] [:append 8 10]]}
+{:index 67, :time 3415009004, :type :invoke, :process 0, :f :txn, :value [[:r 8 nil] [:append 10 11] [:r 8 nil] [:append 10 12]]}
+{:index 68, :time 3463925272, :type :ok, :process 5, :f :txn, :value [[:append 7 9]]}
+{:index 69, :time 3464998726, :type :ok, :process 0, :f :txn, :value [[:r 8 [4 5 6 7 8 9 10]] [:append 10 11] [:r 8 [4 5 6 7 8 9 10]] [:append 10 12]]}
+{:index 70, :time 3590729063, :type :invoke, :process 0, :f :txn, :value [[:append 10 13]]}
+{:index 71, :time 3618395462, :type :ok, :process 0, :f :txn, :value [[:append 10 13]]}
+{:index 72, :time 3669350827, :type :invoke, :process 1, :f :txn, :value [[:append 10 14] [:r 7 nil]]}
+{:index 73, :time 3770863118, :type :ok, :process 1, :f :txn, :value [[:append 10 14] [:r 7 [3 4 5 6 7 8 9]]]}
+{:index 74, :time 3777296037, :type :invoke, :process 2, :f :txn, :value [[:r 10 nil] [:r 10 nil] [:append 8 11]]}
+{:index 75, :time 3797266901, :type :invoke, :process 3, :f :txn, :value [[:append 10 15]]}
+{:index 76, :time 3822759819, :type :ok, :process 3, :f :txn, :value [[:append 10 15]]}
+{:index 77, :time 3873074792, :type :ok, :process 2, :f :txn, :value [[:r 10 [1 2 3 4 5 6 10 11 12 13 14]] [:r 10 [1 2 3 4 5 6 10 11 12 13 14]] [:append 8 11]]}
+{:index 78, :time 3932105745, :type :invoke, :process 4, :f :txn, :value [[:append 4 2]]}
+{:index 79, :time 3945304622, :type :invoke, :process 5, :f :txn, :value [[:append 4 3] [:append 8 12] [:append 10 16]]}
+{:index 80, :time 4026759069, :type :ok, :process 4, :f :txn, :value [[:append 4 2]]}
+{:index 81, :time 4028449141, :type :fail, :process 5, :f :txn, :value [[:append 4 3] [:append 8 12] [:append 10 16]], :error [:txn-conflict "txn-conflict"]}
+{:index 82, :time 4038540534, :type :invoke, :process 0, :f :txn, :value [[:r 8 nil] [:r 8 nil] [:append 8 13] [:r 8 nil]]}
+{:index 83, :time 4077407591, :type :invoke, :process 1, :f :txn, :value [[:r 11 nil]]}
+{:index 84, :time 4078661094, :type :ok, :process 0, :f :txn, :value [[:r 8 [4 5 6 7 8 9 10 11]] [:r 8 [4 5 6 7 8 9 10 11]] [:append 8 13] [:r 8 [4 5 6 7 8 9 10 11 13]]]}
+{:index 85, :time 4179609209, :type :ok, :process 1, :f :txn, :value [[:r 11 nil]]}
+{:index 86, :time 4263717597, :type :invoke, :process 1, :f :txn, :value [[:r 0 nil]]}
+{:index 87, :time 4333506852, :type :ok, :process 1, :f :txn, :value [[:r 0 nil]]}
+{:index 88, :time 4428652650, :type :invoke, :process 2, :f :txn, :value [[:append 11 1]]}
+{:index 89, :time 4487295008, :type :ok, :process 2, :f :txn, :value [[:append 11 1]]}
+{:index 90, :time 4511822164, :type :invoke, :process 3, :f :txn, :value [[:append 11 2] [:append 8 14] [:r 7 nil] [:r 7 nil]]}
+{:index 91, :time 4538941904, :type :ok, :process 3, :f :txn, :value [[:append 11 2] [:append 8 14] [:r 7 [3 4 5 6 7 8 9]] [:r 7 [3 4 5 6 7 8 9]]]}
+{:index 92, :time 4675441011, :type :invoke, :process 4, :f :txn, :value [[:append 11 3]]}
+{:index 93, :time 4742443811, :type :ok, :process 4, :f :txn, :value [[:append 11 3]]}
+{:index 94, :time 4845732383, :type :invoke, :process 5, :f :txn, :value [[:r 8 nil] [:append 11 4]]}
+{:index 95, :time 4908590779, :type :invoke, :process 0, :f :txn, :value [[:r 11 nil] [:append 11 5] [:append 6 5] [:append 7 10]]}
+{:index 96, :time 4927554379, :type :invoke, :process 1, :f :txn, :value [[:r 11 nil] [:r 8 nil] [:r 11 nil] [:append 8 15]]}
+{:index 97, :time 4948432024, :type :ok, :process 5, :f :txn, :value [[:r 8 [4 5 6 7 8 9 10 11 13 14]] [:append 11 4]]}
+{:index 98, :time 4948899304, :type :ok, :process 0, :f :txn, :value [[:r 11 [1 2 3 4]] [:append 11 5] [:append 6 5] [:append 7 10]]}
+{:index 99, :time 4998969596, :type :ok, :process 1, :f :txn, :value [[:r 11 [1 2 3]] [:r 8 [4 5 6 7 8 9 10 11 13 14]] [:r 11 [1 2 3]] [:append 8 15]]}
+{:index 100, :time 5049073619, :type :invoke, :process 1, :f :txn, :value [[:r 11 nil]]}
+{:index 101, :time 5152144929, :type :ok, :process 1, :f :txn, :value [[:r 11 [1 2 3 4 5]]]}
+{:index 102, :time 5206278056, :type :invoke, :process 2, :f :txn, :value [[:append 7 11] [:r 11 nil] [:append 8 16]]}
+{:index 103, :time 5305767959, :type :ok, :process 2, :f :txn, :value [[:append 7 11] [:r 11 [1 2 3 4 5]] [:append 8 16]]}
+{:index 104, :time 5399563567, :type :invoke, :process 3, :f :txn, :value [[:r 11 nil] [:r 11 nil]]}
+{:index 105, :time 5408751188, :type :ok, :process 3, :f :txn, :value [[:r 11 [1 2 3 4 5]] [:r 11 [1 2 3 4 5]]]}
+{:index 106, :time 5577457273, :type :invoke, :process 4, :f :txn, :value [[:append 11 6] [:append 11 7]]}
+{:index 107, :time 5663380979, :type :ok, :process 4, :f :txn, :value [[:append 11 6] [:append 11 7]]}
+{:index 108, :time 5716277250, :type :invoke, :process 5, :f :txn, :value [[:append 11 8]]}
+{:index 109, :time 5722318691, :type :invoke, :process 0, :f :txn, :value [[:append 12 1]]}
+{:index 110, :time 5767435930, :type :ok, :process 0, :f :txn, :value [[:append 12 1]]}
+{:index 111, :time 5816964355, :type :ok, :process 5, :f :txn, :value [[:append 11 8]]}
+{:index 112, :time 5830067289, :type :invoke, :process 0, :f :txn, :value [[:append 11 9] [:r 11 nil] [:append 11 10]]}
+{:index 113, :time 5860637554, :type :invoke, :process 1, :f :txn, :value [[:append 11 11] [:r 11 nil] [:r 11 nil] [:r 11 nil]]}
+{:index 114, :time 5868810600, :type :ok, :process 0, :f :txn, :value [[:append 11 9] [:r 11 [1 2 3 4 5 6 7 8 9]] [:append 11 10]]}
+{:index 115, :time 5911665362, :type :invoke, :process 2, :f :txn, :value [[:r 11 nil] [:append 12 2] [:append 11 12] [:r 12 nil]]}
+{:index 116, :time 5918631421, :type :fail, :process 1, :f :txn, :value [[:append 11 11] [:r 11 nil] [:r 11 nil] [:r 11 nil]], :error [:txn-conflict "txn-conflict"]}
+{:index 117, :time 5970283471, :type :fail, :process 2, :f :txn, :value [[:r 11 nil] [:append 12 2] [:append 11 12] [:r 12 nil]], :error [:txn-conflict "txn-conflict"]}
+{:index 118, :time 5974926503, :type :invoke, :process 3, :f :txn, :value [[:r 11 nil] [:r 12 nil]]}
+{:index 119, :time 6021819605, :type :ok, :process 3, :f :txn, :value [[:r 11 [1 2 3 4 5 6 7 8 9 10]] [:r 12 [1]]]}
+{:index 120, :time 6039314950, :type :invoke, :process 4, :f :txn, :value [[:r 11 nil]]}
+{:index 121, :time 6122912330, :type :ok, :process 4, :f :txn, :value [[:r 11 [1 2 3 4 5 6 7 8 9 10]]]}
+{:index 122, :time 6187573751, :type :invoke, :process 5, :f :txn, :value [[:r 11 nil]]}
+{:index 123, :time 6276639569, :type :ok, :process 5, :f :txn, :value [[:r 11 [1 2 3 4 5 6 7 8 9 10]]]}
+{:index 124, :time 6306397228, :type :invoke, :process 0, :f :txn, :value [[:r 12 nil]]}
+{:index 125, :time 6315302586, :type :invoke, :process 1, :f :txn, :value [[:r 6 nil] [:r 12 nil] [:r 11 nil]]}
+{:index 126, :time 6329268715, :type :ok, :process 0, :f :txn, :value [[:r 12 [1]]]}
+{:index 127, :time 6379415379, :type :ok, :process 1, :f :txn, :value [[:r 6 [1 2 3 4 5]] [:r 12 [1]] [:r 11 [1 2 3 4 5 6 7 8 9 10]]]}
+{:index 128, :time 6420006389, :type :invoke, :process 1, :f :txn, :value [[:append 6 6] [:append 11 13] [:append 12 3] [:r 5 nil]]}
+{:index 129, :time 6481305228, :type :ok, :process 1, :f :txn, :value [[:append 6 6] [:append 11 13] [:append 12 3] [:r 5 nil]]}
+{:index 130, :time 6590951176, :type :invoke, :process 2, :f :txn, :value [[:append 12 4] [:append 7 12] [:append 4 4] [:append 11 14]]}
+{:index 131, :time 6686575166, :type :ok, :process 2, :f :txn, :value [[:append 12 4] [:append 7 12] [:append 4 4] [:append 11 14]]}
+{:index 132, :time 6750418224, :type :invoke, :process 3, :f :txn, :value [[:r 11 nil] [:append 11 15]]}
+{:index 133, :time 6769425249, :type :invoke, :process 4, :f :txn, :value [[:r 7 nil] [:r 11 nil] [:append 6 7] [:r 12 nil]]}
+{:index 134, :time 6791649884, :type :ok, :process 3, :f :txn, :value [[:r 11 [1 2 3 4 5 6 7 8 9 10 13 14]] [:append 11 15]]}
+{:index 135, :time 6841447747, :type :ok, :process 4, :f :txn, :value [[:r 7 [3 4 5 6 7 8 9 10 11 12]] [:r 11 [1 2 3 4 5 6 7 8 9 10 13 14]] [:append 6 7] [:r 12 [1 3 4]]]}
+{:index 136, :time 6841622396, :type :invoke, :process 5, :f :txn, :value [[:append 11 16] [:r 7 nil] [:r 6 nil] [:r 11 nil]]}
+{:index 137, :time 6942822682, :type :ok, :process 5, :f :txn, :value [[:append 11 16] [:r 7 [3 4 5 6 7 8 9 10 11 12]] [:r 6 [1 2 3 4 5 6 7]] [:r 11 [1 2 3 4 5 6 7 8 9 10 13 14 15 16]]]}
+{:index 138, :time 7032007799, :type :invoke, :process 0, :f :txn, :value [[:r 11 nil]]}
+{:index 139, :time 7045899138, :type :ok, :process 0, :f :txn, :value [[:r 11 [1 2 3 4 5 6 7 8 9 10 13 14 15 16]]]}
+{:index 140, :time 7098591826, :type :invoke, :process 0, :f :txn, :value [[:r 11 nil] [:r 12 nil] [:append 5 1] [:r 13 nil]]}
+{:index 141, :time 7148181521, :type :ok, :process 0, :f :txn, :value [[:r 11 [1 2 3 4 5 6 7 8 9 10 13 14 15 16]] [:r 12 [1 3 4]] [:append 5 1] [:r 13 nil]]}
+{:index 142, :time 7229688759, :type :invoke, :process 1, :f :txn, :value [[:r 12 nil] [:append 13 1]]}
+{:index 143, :time 7300188436, :type :ok, :process 1, :f :txn, :value [[:r 12 [1 3 4]] [:append 13 1]]}
+{:index 144, :time 7375411088, :type :invoke, :process 2, :f :txn, :value [[:r 12 nil] [:r 13 nil] [:r 13 nil] [:r 12 nil]]}
+{:index 145, :time 7390372724, :type :invoke, :process 3, :f :txn, :value [[:r 12 nil] [:r 13 nil] [:r 12 nil] [:append 12 5]]}
+{:index 146, :time 7404824121, :type :ok, :process 3, :f :txn, :value [[:r 12 [1 3 4]] [:r 13 [1]] [:r 12 [1 3 4]] [:append 12 5]]}
+{:index 147, :time 7454076056, :type :ok, :process 2, :f :txn, :value [[:r 12 [1 3 4]] [:r 13 [1]] [:r 13 [1]] [:r 12 [1 3 4]]]}
+{:index 148, :time 7501865955, :type :invoke, :process 4, :f :txn, :value [[:append 13 2] [:append 7 13] [:append 6 8]]}
+{:index 149, :time 7504427794, :type :invoke, :process 5, :f :txn, :value [[:append 13 3] [:append 13 4] [:append 4 5] [:append 13 5]]}
+{:index 150, :time 7558998092, :type :invoke, :process 0, :f :txn, :value [[:append 0 1] [:append 13 6] [:append 13 7]]}
+{:index 151, :time 7606878644, :type :ok, :process 4, :f :txn, :value [[:append 13 2] [:append 7 13] [:append 6 8]]}
+{:index 152, :time 7607325896, :type :fail, :process 5, :f :txn, :value [[:append 13 3] [:append 13 4] [:append 4 5] [:append 13 5]], :error [:txn-conflict "txn-conflict"]}
+{:index 153, :time 7608217390, :type :ok, :process 0, :f :txn, :value [[:append 0 1] [:append 13 6] [:append 13 7]]}
+{:index 154, :time 7743011547, :type :invoke, :process 0, :f :txn, :value [[:r 13 nil]]}
+{:index 155, :time 7761811797, :type :ok, :process 0, :f :txn, :value [[:r 13 [1 2 6 7]]]}
+{:index 156, :time 7905070478, :type :invoke, :process 1, :f :txn, :value [[:append 13 8] [:r 13 nil] [:r 12 nil]]}
+{:index 157, :time 7965080361, :type :ok, :process 1, :f :txn, :value [[:append 13 8] [:r 13 [1 2 6 7 8]] [:r 12 [1 3 4 5]]]}
+{:index 158, :time 8033101845, :type :invoke, :process 2, :f :txn, :value [[:r 7 nil] [:append 13 9]]}
+{:index 159, :time 8117760992, :type :ok, :process 2, :f :txn, :value [[:r 7 [3 4 5 6 7 8 9 10 11 12 13]] [:append 13 9]]}
+{:index 160, :time 8213088751, :type :invoke, :process 3, :f :txn, :value [[:r 12 nil] [:r 2 nil]]}
+{:index 161, :time 8221054961, :type :ok, :process 3, :f :txn, :value [[:r 12 [1 3 4 5]] [:r 2 nil]]}
+{:index 162, :time 8348294873, :type :invoke, :process 4, :f :txn, :value [[:append 13 10] [:append 12 6] [:r 13 nil]]}
+{:index 163, :time 8403675070, :type :invoke, :process 5, :f :txn, :value [[:append 7 14] [:r 13 nil]]}
+{:index 164, :time 8424025476, :type :ok, :process 4, :f :txn, :value [[:append 13 10] [:append 12 6] [:r 13 [1 2 6 7 8 9 10]]]}
+{:index 165, :time 8475002673, :type :ok, :process 5, :f :txn, :value [[:append 7 14] [:r 13 [1 2 6 7 8 9]]]}
+{:index 166, :time 8503258670, :type :invoke, :process 0, :f :txn, :value [[:append 13 11] [:append 13 12]]}
+{:index 167, :time 8515370756, :type :invoke, :process 1, :f :txn, :value [[:append 12 7]]}
+{:index 168, :time 8527723908, :type :ok, :process 0, :f :txn, :value [[:append 13 11] [:append 13 12]]}
+{:index 169, :time 8577287722, :type :ok, :process 1, :f :txn, :value [[:append 12 7]]}
+{:index 170, :time 8650177104, :type :invoke, :process 1, :f :txn, :value [[:r 12 nil] [:r 5 nil] [:r 7 nil]]}
+{:index 171, :time 8730847453, :type :ok, :process 1, :f :txn, :value [[:r 12 [1 3 4 5 6 7]] [:r 5 [1]] [:r 7 [3 4 5 6 7 8 9 10 11 12 13 14]]]}
+{:index 172, :time 8748397580, :type :invoke, :process 2, :f :txn, :value [[:r 12 nil] [:r 13 nil] [:r 7 nil] [:append 13 13]]}
+{:index 173, :time 8833236720, :type :ok, :process 2, :f :txn, :value [[:r 12 [1 3 4 5 6 7]] [:r 13 [1 2 6 7 8 9 10 11 12]] [:r 7 [3 4 5 6 7 8 9 10 11 12 13 14]] [:append 13 13]]}
+{:index 174, :time 8866456620, :type :invoke, :process 3, :f :txn, :value [[:r 13 nil] [:append 13 14] [:r 6 nil] [:r 12 nil]]}
+{:index 175, :time 8885260766, :type :ok, :process 3, :f :txn, :value [[:r 13 [1 2 6 7 8 9 10 11 12 13]] [:append 13 14] [:r 6 [1 2 3 4 5 6 7 8]] [:r 12 [1 3 4 5 6 7]]]}
+{:index 176, :time 8999925921, :type :invoke, :process 4, :f :txn, :value [[:r 7 nil] [:r 13 nil] [:r 13 nil]]}
+{:index 177, :time 9012871397, :type :invoke, :process 5, :f :txn, :value [[:r 3 nil] [:append 13 15]]}
+{:index 178, :time 9088548148, :type :ok, :process 5, :f :txn, :value [[:r 3 nil] [:append 13 15]]}
+{:index 179, :time 9088692991, :type :ok, :process 4, :f :txn, :value [[:r 7 [3 4 5 6 7 8 9 10 11 12 13 14]] [:r 13 [1 2 6 7 8 9 10 11 12 13 14]] [:r 13 [1 2 6 7 8 9 10 11 12 13 14]]]}
+{:index 180, :time 9093124340, :type :invoke, :process 0, :f :txn, :value [[:append 6 9] [:append 6 10] [:r 7 nil] [:r 7 nil]]}
+{:index 181, :time 9140598390, :type :ok, :process 0, :f :txn, :value [[:append 6 9] [:append 6 10] [:r 7 [3 4 5 6 7 8 9 10 11 12 13 14]] [:r 7 [3 4 5 6 7 8 9 10 11 12 13 14]]]}
+{:index 182, :time 9272459969, :type :invoke, :process 0, :f :txn, :value [[:r 6 nil] [:append 13 16] [:r 4 nil] [:r 12 nil]]}
+{:index 183, :time 9282464898, :type :invoke, :process 1, :f :txn, :value [[:r 6 nil] [:r 12 nil]]}
+{:index 184, :time 9293855757, :type :ok, :process 0, :f :txn, :value [[:r 6 [1 2 3 4 5 6 7 8 9 10]] [:append 13 16] [:r 4 [1 2 4]] [:r 12 [1 3 4 5 6 7]]]}
+{:index 185, :time 9343988338, :type :ok, :process 1, :f :txn, :value [[:r 6 [1 2 3 4 5 6 7 8 9 10]] [:r 12 [1 3 4 5 6 7]]]}
+{:index 186, :time 9442680196, :type :invoke, :process 2, :f :txn, :value [[:r 5 nil]]}
+{:index 187, :time 9496680734, :type :invoke, :process 3, :f :txn, :value [[:r 6 nil]]}
+{:index 188, :time 9507531261, :type :invoke, :process 4, :f :txn, :value [[:append 7 15]]}
+{:index 189, :time 9545163592, :type :invoke, :process 5, :f :txn, :value [[:r 7 nil] [:append 14 1] [:r 14 nil] [:r 14 nil]]}
+{:index 190, :time 9548431727, :type :ok, :process 2, :f :txn, :value [[:r 5 [1]]]}
+{:index 191, :time 9549858263, :type :ok, :process 3, :f :txn, :value [[:r 6 [1 2 3 4 5 6 7 8 9 10]]]}
+{:index 192, :time 9600294164, :type :ok, :process 4, :f :txn, :value [[:append 7 15]]}
+{:index 193, :time 9651131767, :type :ok, :process 5, :f :txn, :value [[:r 7 [3 4 5 6 7 8 9 10 11 12 13 14]] [:append 14 1] [:r 14 [1]] [:r 14 [1]]]}
+{:index 194, :time 9741079090, :type :invoke, :process 0, :f :txn, :value [[:append 14 2] [:append 12 8] [:append 12 9]]}
+{:index 195, :time 9754677110, :type :ok, :process 0, :f :txn, :value [[:append 14 2] [:append 12 8] [:append 12 9]]}
+{:index 196, :time 9883118774, :type :invoke, :process 0, :f :txn, :value [[:append 7 16] [:r 12 nil]]}
+{:index 197, :time 9908800964, :type :ok, :process 0, :f :txn, :value [[:append 7 16] [:r 12 [1 3 4 5 6 7 8 9]]]}
+{:index 198, :time 10069899038, :type :invoke, :process 1, :f :txn, :value [[:r 5 nil]]}
+{:index 199, :time 10137231280, :type :invoke, :process 2, :f :txn, :value [[:append 12 10] [:r 6 nil] [:r 5 nil] [:append 14 3]]}
+{:index 200, :time 10163600771, :type :ok, :process 1, :f :txn, :value [[:r 5 [1]]]}
+{:index 201, :time 10214937286, :type :ok, :process 2, :f :txn, :value [[:append 12 10] [:r 6 [1 2 3 4 5 6 7 8 9 10]] [:r 5 [1]] [:append 14 3]]}
+{:index 202, :time 10293528925, :type :invoke, :process 3, :f :txn, :value [[:r 12 nil] [:append 15 1] [:r 14 nil]]}
+{:index 203, :time 10318424707, :type :ok, :process 3, :f :txn, :value [[:r 12 [1 3 4 5 6 7 8 9 10]] [:append 15 1] [:r 14 [1 2 3]]]}
+{:index 204, :time 10442719058, :type :invoke, :process 4, :f :txn, :value [[:append 14 4] [:append 14 5]]}
+{:index 205, :time 10521436433, :type :ok, :process 4, :f :txn, :value [[:append 14 4] [:append 14 5]]}
+{:index 206, :time 10603514818, :type :invoke, :process 5, :f :txn, :value [[:r 14 nil] [:r 14 nil]]}
+{:index 207, :time 10675046739, :type :ok, :process 5, :f :txn, :value [[:r 14 [1 2 3 4 5]] [:r 14 [1 2 3 4 5]]]}
+{:index 208, :time 10713713953, :type :invoke, :process 0, :f :txn, :value [[:append 14 6]]}
+{:index 209, :time 10726770850, :type :ok, :process 0, :f :txn, :value [[:append 14 6]]}
+{:index 210, :time 10867552654, :type :invoke, :process 0, :f :txn, :value [[:r 12 nil]]}
+{:index 211, :time 10881091077, :type :ok, :process 0, :f :txn, :value [[:r 12 [1 3 4 5 6 7 8 9 10]]]}
+{:index 212, :time 10964711844, :type :invoke, :process 1, :f :txn, :value [[:r 12 nil] [:r 14 nil] [:r 12 nil] [:r 12 nil]]}
+{:index 213, :time 11033367171, :type :ok, :process 1, :f :txn, :value [[:r 12 [1 3 4 5 6 7 8 9 10]] [:r 14 [1 2 3 4 5 6]] [:r 12 [1 3 4 5 6 7 8 9 10]] [:r 12 [1 3 4 5 6 7 8 9 10]]]}
+{:index 214, :time 11054221525, :type :invoke, :process 2, :f :txn, :value [[:r 5 nil] [:r 12 nil] [:r 15 nil] [:append 6 11]]}
+{:index 215, :time 11136130023, :type :ok, :process 2, :f :txn, :value [[:r 5 [1]] [:r 12 [1 3 4 5 6 7 8 9 10]] [:r 15 [1]] [:append 6 11]]}
+{:index 216, :time 11147600124, :type :invoke, :process 3, :f :txn, :value [[:append 15 2] [:append 14 7] [:append 12 11]]}
+{:index 217, :time 11188998174, :type :ok, :process 3, :f :txn, :value [[:append 15 2] [:append 14 7] [:append 12 11]]}
+{:index 218, :time 11291198735, :type :invoke, :process 4, :f :txn, :value [[:append 12 12] [:append 14 8] [:r 6 nil] [:append 14 9]]}
+{:index 219, :time 11332341544, :type :invoke, :process 5, :f :txn, :value [[:r 15 nil] [:append 14 10] [:r 15 nil]]}
+{:index 220, :time 11392164755, :type :ok, :process 4, :f :txn, :value [[:append 12 12] [:append 14 8] [:r 6 [1 2 3 4 5 6 7 8 9 10 11]] [:append 14 9]]}
+{:index 221, :time 11392515987, :type :fail, :process 5, :f :txn, :value [[:r 15 nil] [:append 14 10] [:r 15 nil]], :error [:txn-conflict "txn-conflict"]}
+{:index 222, :time 11428302124, :type :invoke, :process 0, :f :txn, :value [[:append 14 11] [:append 14 12] [:r 6 nil] [:append 12 13]]}
+{:index 223, :time 11444331793, :type :ok, :process 0, :f :txn, :value [[:append 14 11] [:append 14 12] [:r 6 [1 2 3 4 5 6 7 8 9 10 11]] [:append 12 13]]}
+{:index 224, :time 11458183691, :type :invoke, :process 0, :f :txn, :value [[:r 14 nil] [:append 14 13]]}
+{:index 225, :time 11495366757, :type :ok, :process 0, :f :txn, :value [[:r 14 [1 2 3 4 5 6 7 8 9 11 12]] [:append 14 13]]}
+{:index 226, :time 11542106595, :type :invoke, :process 1, :f :txn, :value [[:append 5 2] [:append 15 3] [:r 14 nil]]}
+{:index 227, :time 11634500032, :type :invoke, :process 2, :f :txn, :value [[:append 14 14] [:r 15 nil] [:append 14 15] [:r 1 nil]]}
+{:index 228, :time 11648251806, :type :ok, :process 1, :f :txn, :value [[:append 5 2] [:append 15 3] [:r 14 [1 2 3 4 5 6 7 8 9 11 12]]]}
+{:index 229, :time 11699624179, :type :ok, :process 2, :f :txn, :value [[:append 14 14] [:r 15 [1 2]] [:append 14 15] [:r 1 nil]]}
+{:index 230, :time 11808867753, :type :invoke, :process 3, :f :txn, :value [[:r 15 nil] [:r 15 nil] [:append 15 4] [:append 14 16]]}
+{:index 231, :time 11854943267, :type :ok, :process 3, :f :txn, :value [[:r 15 [1 2 3]] [:r 15 [1 2 3]] [:append 15 4] [:append 14 16]]}
+{:index 232, :time 11889166469, :type :invoke, :process 4, :f :txn, :value [[:r 6 nil] [:r 12 nil] [:r 12 nil] [:append 15 5]]}
+{:index 233, :time 11955318295, :type :fail, :process 4, :f :txn, :value [[:r 6 nil] [:r 12 nil] [:r 12 nil] [:append 15 5]], :error [:txn-conflict "txn-conflict"]}
+{:index 234, :time 12022412693, :type :invoke, :process 5, :f :txn, :value [[:r 12 nil] [:r 14 nil]]}
+{:index 235, :time 12108555812, :type :ok, :process 5, :f :txn, :value [[:r 12 [1 3 4 5 6 7 8 9 10 11 12 13]] [:r 14 [1 2 3 4 5 6 7 8 9 11 12 13 14 15 16]]]}
+{:index 236, :time 12123753743, :type :invoke, :process 0, :f :txn, :value [[:r 16 nil] [:append 16 1] [:append 15 6]]}
+{:index 237, :time 12160504374, :type :ok, :process 0, :f :txn, :value [[:r 16 nil] [:append 16 1] [:append 15 6]]}
+{:index 238, :time 12311284938, :type :invoke, :process 0, :f :txn, :value [[:append 15 7] [:r 15 nil] [:append 5 3]]}
+{:index 239, :time 12365599015, :type :ok, :process 0, :f :txn, :value [[:append 15 7] [:r 15 [1 2 3 4 6 7]] [:append 5 3]]}
+{:index 240, :time 12425214231, :type :invoke, :process 1, :f :txn, :value [[:r 16 nil] [:append 16 2] [:append 16 3]]}
+{:index 241, :time 12517639592, :type :ok, :process 1, :f :txn, :value [[:r 16 [1]] [:append 16 2] [:append 16 3]]}
+{:index 242, :time 12522401609, :type :invoke, :process 2, :f :txn, :value [[:r 16 nil]]}
+{:index 243, :time 12605959556, :type :invoke, :process 3, :f :txn, :value [[:append 16 4]]}
+{:index 244, :time 12620021646, :type :ok, :process 2, :f :txn, :value [[:r 16 [1 2 3]]]}
+{:index 245, :time 12621054442, :type :ok, :process 3, :f :txn, :value [[:append 16 4]]}
+{:index 246, :time 12769576216, :type :invoke, :process 4, :f :txn, :value [[:append 15 8] [:r 16 nil]]}
+{:index 247, :time 12815722748, :type :invoke, :process 5, :f :txn, :value [[:append 12 14] [:r 16 nil]]}
+{:index 248, :time 12875560734, :type :ok, :process 4, :f :txn, :value [[:append 15 8] [:r 16 [1 2 3 4]]]}
+{:index 249, :time 12875804874, :type :ok, :process 5, :f :txn, :value [[:append 12 14] [:r 16 [1 2 3 4]]]}
+{:index 250, :time 12969733991, :type :invoke, :process 0, :f :txn, :value [[:append 16 5] [:r 16 nil] [:r 4 nil]]}
+{:index 251, :time 12978830415, :type :ok, :process 0, :f :txn, :value [[:append 16 5] [:r 16 [1 2 3 4 5]] [:r 4 [1 2 4]]]}
+{:index 252, :time 13083135158, :type :invoke, :process 0, :f :txn, :value [[:append 16 6] [:r 16 nil] [:r 16 nil] [:append 16 7]]}
+{:index 253, :time 13132652303, :type :ok, :process 0, :f :txn, :value [[:append 16 6] [:r 16 [1 2 3 4 5 6]] [:r 16 [1 2 3 4 5 6]] [:append 16 7]]}
+{:index 254, :time 13180714728, :type :invoke, :process 1, :f :txn, :value [[:append 16 8] [:append 12 15] [:append 16 9]]}
+{:index 255, :time 13276122288, :type :invoke, :process 2, :f :txn, :value [[:r 16 nil] [:append 12 16] [:r 17 nil] [:r 17 nil]]}
+{:index 256, :time 13284782881, :type :ok, :process 1, :f :txn, :value [[:append 16 8] [:append 12 15] [:append 16 9]]}
+{:index 257, :time 13336917801, :type :fail, :process 2, :f :txn, :value [[:r 16 nil] [:append 12 16] [:r 17 nil] [:r 17 nil]], :error [:txn-conflict "txn-conflict"]}
+{:index 258, :time 13428762566, :type :invoke, :process 3, :f :txn, :value [[:append 15 9] [:append 17 1] [:append 17 2]]}
+{:index 259, :time 13439696588, :type :ok, :process 3, :f :txn, :value [[:append 15 9] [:append 17 1] [:append 17 2]]}
+{:index 260, :time 13482184329, :type :invoke, :process 4, :f :txn, :value [[:r 16 nil]]}
+{:index 261, :time 13540676767, :type :ok, :process 4, :f :txn, :value [[:r 16 [1 2 3 4 5 6 7 8 9]]]}
+{:index 262, :time 13645604362, :type :invoke, :process 5, :f :txn, :value [[:r 4 nil] [:append 17 3] [:r 17 nil] [:r 16 nil]]}
+{:index 263, :time 13705878873, :type :invoke, :process 0, :f :txn, :value [[:r 16 nil] [:r 16 nil] [:r 17 nil] [:r 16 nil]]}
+{:index 264, :time 13745273608, :type :ok, :process 5, :f :txn, :value [[:r 4 [1 2 4]] [:append 17 3] [:r 17 [1 2 3]] [:r 16 [1 2 3 4 5 6 7 8 9]]]}
+{:index 265, :time 13746075379, :type :ok, :process 0, :f :txn, :value [[:r 16 [1 2 3 4 5 6 7 8 9]] [:r 16 [1 2 3 4 5 6 7 8 9]] [:r 17 [1 2 3]] [:r 16 [1 2 3 4 5 6 7 8 9]]]}
+{:index 266, :time 13778231696, :type :invoke, :process 0, :f :txn, :value [[:r 4 nil]]}
+{:index 267, :time 13797186029, :type :ok, :process 0, :f :txn, :value [[:r 4 [1 2 4]]]}
+{:index 268, :time 13925730766, :type :invoke, :process 1, :f :txn, :value [[:append 16 10] [:r 16 nil] [:append 16 11]]}
+{:index 269, :time 13999871147, :type :ok, :process 1, :f :txn, :value [[:append 16 10] [:r 16 [1 2 3 4 5 6 7 8 9 10]] [:append 16 11]]}
+{:index 270, :time 14122971988, :type :invoke, :process 2, :f :txn, :value [[:r 17 nil] [:append 16 12] [:r 17 nil] [:r 16 nil]]}
+{:index 271, :time 14193000296, :type :invoke, :process 3, :f :txn, :value [[:append 16 13]]}
+{:index 272, :time 14204762173, :type :ok, :process 2, :f :txn, :value [[:r 17 [1 2 3]] [:append 16 12] [:r 17 [1 2 3]] [:r 16 [1 2 3 4 5 6 7 8 9 10 11 12]]]}
+{:index 273, :time 14206034735, :type :ok, :process 3, :f :txn, :value [[:append 16 13]]}
+{:index 274, :time 14380282399, :type :invoke, :process 4, :f :txn, :value [[:r 17 nil] [:r 17 nil] [:append 2 1]]}
+{:index 275, :time 14458234993, :type :ok, :process 4, :f :txn, :value [[:r 17 [1 2 3]] [:r 17 [1 2 3]] [:append 2 1]]}
+{:index 276, :time 14462396133, :type :invoke, :process 5, :f :txn, :value [[:append 17 4]]}
+{:index 277, :time 14560453220, :type :ok, :process 5, :f :txn, :value [[:append 17 4]]}
+{:index 278, :time 14652158973, :type :invoke, :process 0, :f :txn, :value [[:r 16 nil] [:append 6 12] [:append 16 14] [:append 16 15]]}
+{:index 279, :time 14663119784, :type :ok, :process 0, :f :txn, :value [[:r 16 [1 2 3 4 5 6 7 8 9 10 11 12 13]] [:append 6 12] [:append 16 14] [:append 16 15]]}
+{:index 280, :time 14731413958, :type :invoke, :process 0, :f :txn, :value [[:r 17 nil]]}
+{:index 281, :time 14734982171, :type :invoke, :process 1, :f :txn, :value [[:r 16 nil] [:r 17 nil] [:append 16 16]]}
+{:index 282, :time 14765747813, :type :ok, :process 0, :f :txn, :value [[:r 17 [1 2 3 4]]]}
+{:index 283, :time 14815812546, :type :ok, :process 1, :f :txn, :value [[:r 16 [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15]] [:r 17 [1 2 3 4]] [:append 16 16]]}
+{:index 284, :time 14918870242, :type :invoke, :process 2, :f :txn, :value [[:r 15 nil]]}
+{:index 285, :time 15020408219, :type :ok, :process 2, :f :txn, :value [[:r 15 [1 2 3 4 6 7 8 9]]]}
+{:index 286, :time 15106590718, :type :invoke, :process 3, :f :txn, :value [[:append 17 5] [:append 6 13]]}
+{:index 287, :time 15123931585, :type :ok, :process 3, :f :txn, :value [[:append 17 5] [:append 6 13]]}
+{:index 288, :time 15293930868, :type :invoke, :process 4, :f :txn, :value [[:r 17 nil] [:append 17 6]]}
+{:index 289, :time 15378804784, :type :ok, :process 4, :f :txn, :value [[:r 17 [1 2 3 4 5]] [:append 17 6]]}
+{:index 290, :time 15468811295, :type :invoke, :process 5, :f :txn, :value [[:append 17 7]]}
+{:index 291, :time 15531869175, :type :ok, :process 5, :f :txn, :value [[:append 17 7]]}
+{:index 292, :time 15636657799, :type :invoke, :process 0, :f :txn, :value [[:r 18 nil] [:append 18 1]]}
+{:index 293, :time 15653614798, :type :invoke, :process 1, :f :txn, :value [[:append 18 2] [:r 18 nil] [:append 3 1]]}
+{:index 294, :time 15655716057, :type :invoke, :process 2, :f :txn, :value [[:r 17 nil] [:append 6 14]]}
+{:index 295, :time 15685680804, :type :ok, :process 0, :f :txn, :value [[:r 18 nil] [:append 18 1]]}
+{:index 296, :time 15736478854, :type :fail, :process 1, :f :txn, :value [[:append 18 2] [:r 18 nil] [:append 3 1]], :error [:txn-conflict "txn-conflict"]}
+{:index 297, :time 15736690913, :type :ok, :process 2, :f :txn, :value [[:r 17 [1 2 3 4 5 6 7]] [:append 6 14]]}
+{:index 298, :time 15782474374, :type :invoke, :process 2, :f :txn, :value [[:r 17 nil]]}
+{:index 299, :time 15889268409, :type :ok, :process 2, :f :txn, :value [[:r 17 [1 2 3 4 5 6 7]]]}
+{:index 300, :time 15980593806, :type :invoke, :process 3, :f :txn, :value [[:append 17 8]]}
+{:index 301, :time 15992201894, :type :ok, :process 3, :f :txn, :value [[:append 17 8]]}
+{:index 302, :time 16162656620, :type :invoke, :process 4, :f :txn, :value [[:r 18 nil] [:r 17 nil] [:r 15 nil]]}
+{:index 303, :time 16196065822, :type :invoke, :process 5, :f :txn, :value [[:r 18 nil] [:r 18 nil] [:append 18 3]]}
+{:index 304, :time 16247860815, :type :ok, :process 4, :f :txn, :value [[:r 18 [1]] [:r 17 [1 2 3 4 5 6 7 8]] [:r 15 [1 2 3 4 6 7 8 9]]]}
+{:index 305, :time 16298547594, :type :ok, :process 5, :f :txn, :value [[:r 18 [1]] [:r 18 [1]] [:append 18 3]]}
+{:index 306, :time 16302117290, :type :invoke, :process 0, :f :txn, :value [[:append 18 4] [:append 6 15] [:append 6 16] [:r 1 nil]]}
+{:index 307, :time 16350453241, :type :ok, :process 0, :f :txn, :value [[:append 18 4] [:append 6 15] [:append 6 16] [:r 1 nil]]}
+{:index 308, :time 16499143749, :type :invoke, :process 0, :f :txn, :value [[:append 18 5]]}
+{:index 309, :time 16503273874, :type :ok, :process 0, :f :txn, :value [[:append 18 5]]}
+{:index 310, :time 16587603984, :type :invoke, :process 1, :f :txn, :value [[:r 5 nil]]}
+{:index 311, :time 16616846340, :type :invoke, :process 2, :f :txn, :value [[:r 17 nil] [:r 18 nil] [:append 17 9] [:r 18 nil]]}
+{:index 312, :time 16655627648, :type :ok, :process 1, :f :txn, :value [[:r 5 [1 2 3]]]}
+{:index 313, :time 16706817563, :type :ok, :process 2, :f :txn, :value [[:r 17 [1 2 3 4 5 6 7 8]] [:r 18 [1 3 4 5]] [:append 17 9] [:r 18 [1 3 4 5]]]}
+{:index 314, :time 16754621539, :type :invoke, :process 3, :f :txn, :value [[:append 17 10] [:r 17 nil] [:append 18 6] [:r 18 nil]]}
+{:index 315, :time 16811063340, :type :ok, :process 3, :f :txn, :value [[:append 17 10] [:r 17 [1 2 3 4 5 6 7 8 9 10]] [:append 18 6] [:r 18 [1 3 4 5 6]]]}
+{:index 316, :time 16881146735, :type :invoke, :process 4, :f :txn, :value [[:append 18 7] [:append 18 8] [:r 17 nil] [:r 6 nil]]}
+{:index 317, :time 16934410719, :type :invoke, :process 5, :f :txn, :value [[:r 17 nil] [:r 2 nil]]}
+{:index 318, :time 16962728846, :type :invoke, :process 0, :f :txn, :value [[:r 18 nil]]}
+{:index 319, :time 16963112408, :type :ok, :process 4, :f :txn, :value [[:append 18 7] [:append 18 8] [:r 17 [1 2 3 4 5 6 7 8 9 10]] [:r 6 [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]]]}
+{:index 320, :time 16968964519, :type :invoke, :process 1, :f :txn, :value [[:r 15 nil]]}
+{:index 321, :time 16973181097, :type :invoke, :process 2, :f :txn, :value [[:r 18 nil]]}
+{:index 322, :time 17014018519, :type :ok, :process 5, :f :txn, :value [[:r 17 [1 2 3 4 5 6 7 8 9 10]] [:r 2 [1]]]}
+{:index 323, :time 17014770905, :type :ok, :process 0, :f :txn, :value [[:r 18 [1 3 4 5 6 7 8]]]}
+{:index 324, :time 17065337898, :type :ok, :process 2, :f :txn, :value [[:r 18 [1 3 4 5 6 7 8]]]}
+{:index 325, :time 17065478483, :type :ok, :process 1, :f :txn, :value [[:r 15 [1 2 3 4 6 7 8 9]]]}
+{:index 326, :time 17082107865, :type :invoke, :process 2, :f :txn, :value [[:append 17 11] [:append 18 9] [:r 15 nil]]}
+{:index 327, :time 17113214671, :type :invoke, :process 3, :f :txn, :value [[:r 18 nil] [:r 18 nil] [:r 17 nil]]}
+{:index 328, :time 17168402627, :type :ok, :process 2, :f :txn, :value [[:append 17 11] [:append 18 9] [:r 15 [1 2 3 4 6 7 8 9]]]}
+{:index 329, :time 17169451191, :type :ok, :process 3, :f :txn, :value [[:r 18 [1 3 4 5 6 7 8]] [:r 18 [1 3 4 5 6 7 8]] [:r 17 [1 2 3 4 5 6 7 8 9 10]]]}
+{:index 330, :time 17186239374, :type :invoke, :process 4, :f :txn, :value [[:r 18 nil]]}
+{:index 331, :time 17247604802, :type :invoke, :process 5, :f :txn, :value [[:r 15 nil] [:r 17 nil] [:r 18 nil]]}
+{:index 332, :time 17270443020, :type :ok, :process 4, :f :txn, :value [[:r 18 [1 3 4 5 6 7 8 9]]]}
+{:index 333, :time 17318612689, :type :invoke, :process 0, :f :txn, :value [[:r 15 nil] [:append 18 10]]}
+{:index 334, :time 17321743899, :type :ok, :process 5, :f :txn, :value [[:r 15 [1 2 3 4 6 7 8 9]] [:r 17 [1 2 3 4 5 6 7 8 9 10 11]] [:r 18 [1 3 4 5 6 7 8 9]]]}
+{:index 335, :time 17344022485, :type :invoke, :process 1, :f :txn, :value [[:append 17 12]]}
+{:index 336, :time 17358668490, :type :invoke, :process 2, :f :txn, :value [[:append 17 13] [:append 18 11]]}
+{:index 337, :time 17374234857, :type :ok, :process 0, :f :txn, :value [[:r 15 [1 2 3 4 6 7 8 9]] [:append 18 10]]}
+{:index 338, :time 17424290602, :type :ok, :process 1, :f :txn, :value [[:append 17 12]]}
+{:index 339, :time 17424611015, :type :fail, :process 2, :f :txn, :value [[:append 17 13] [:append 18 11]], :error [:txn-conflict "txn-conflict"]}
+{:index 340, :time 17506611697, :type :invoke, :process 2, :f :txn, :value [[:append 17 14] [:r 4 nil] [:append 15 10] [:append 18 12]]}
+{:index 341, :time 17572791022, :type :invoke, :process 3, :f :txn, :value [[:append 18 13] [:append 17 15]]}
+{:index 342, :time 17578934252, :type :ok, :process 2, :f :txn, :value [[:append 17 14] [:r 4 [1 2 4]] [:append 15 10] [:append 18 12]]}
+{:index 343, :time 17579480229, :type :ok, :process 3, :f :txn, :value [[:append 18 13] [:append 17 15]]}
+{:index 344, :time 17681915001, :type :invoke, :process 4, :f :txn, :value [[:append 18 14] [:r 18 nil]]}
+{:index 345, :time 17777891286, :type :invoke, :process 5, :f :txn, :value [[:append 18 15] [:r 17 nil] [:r 15 nil] [:append 18 16]]}
+{:index 346, :time 17782938983, :type :ok, :process 4, :f :txn, :value [[:append 18 14] [:r 18 [1 3 4 5 6 7 8 9 10 12 13 14]]]}
+{:index 347, :time 17834936228, :type :fail, :process 5, :f :txn, :value [[:append 18 15] [:r 17 nil] [:r 15 nil] [:append 18 16]], :error [:txn-conflict "txn-conflict"]}
+{:index 348, :time 17885245273, :type :invoke, :process 0, :f :txn, :value [[:append 17 16]]}
+{:index 349, :time 17937506940, :type :ok, :process 0, :f :txn, :value [[:append 17 16]]}
+{:index 350, :time 17962473392, :type :invoke, :process 0, :f :txn, :value [[:r 17 nil] [:r 18 nil] [:r 15 nil] [:r 15 nil]]}
+{:index 351, :time 17988452825, :type :ok, :process 0, :f :txn, :value [[:r 17 [1 2 3 4 5 6 7 8 9 10 11 12 14 15 16]] [:r 18 [1 3 4 5 6 7 8 9 10 12 13 14]] [:r 15 [1 2 3 4 6 7 8 9 10]] [:r 15 [1 2 3 4 6 7 8 9 10]]]}
+{:index 352, :time 18004147629, :type :invoke, :process 1, :f :txn, :value [[:append 19 1]]}
+{:index 353, :time 18089638837, :type :ok, :process 1, :f :txn, :value [[:append 19 1]]}
+{:index 354, :time 18190503123, :type :invoke, :process 2, :f :txn, :value [[:r 20 nil] [:append 20 1] [:append 2 2]]}
+{:index 355, :time 18211771920, :type :invoke, :process 3, :f :txn, :value [[:append 20 2]]}
+{:index 356, :time 18244943539, :type :fail, :process 3, :f :txn, :value [[:append 20 2]], :error [:txn-conflict "txn-conflict"]}
+{:index 357, :time 18294196495, :type :ok, :process 2, :f :txn, :value [[:r 20 nil] [:append 20 1] [:append 2 2]]}
+{:index 358, :time 18379880976, :type :invoke, :process 4, :f :txn, :value [[:append 20 3] [:append 20 4]]}
+{:index 359, :time 18407035667, :type :invoke, :process 5, :f :txn, :value [[:append 20 5] [:append 20 6]]}
+{:index 360, :time 18447629887, :type :ok, :process 4, :f :txn, :value [[:append 20 3] [:append 20 4]]}
+{:index 361, :time 18499387940, :type :fail, :process 5, :f :txn, :value [[:append 20 5] [:append 20 6]], :error [:txn-conflict "txn-conflict"]}
+{:index 362, :time 18545097978, :type :invoke, :process 0, :f :txn, :value [[:r 20 nil] [:append 20 7] [:append 20 8] [:r 20 nil]]}
+{:index 363, :time 18550546043, :type :ok, :process 0, :f :txn, :value [[:r 20 [1 3 4]] [:append 20 7] [:append 20 8] [:r 20 [1 3 4 7 8]]]}
+{:index 364, :time 18566520584, :type :invoke, :process 0, :f :txn, :value [[:append 20 9] [:append 15 11] [:r 5 nil]]}
+{:index 365, :time 18601908648, :type :ok, :process 0, :f :txn, :value [[:append 20 9] [:append 15 11] [:r 5 [1 2 3]]]}
+{:index 366, :time 18677611570, :type :invoke, :process 1, :f :txn, :value [[:append 20 10] [:r 15 nil]]}
+{:index 367, :time 18747034229, :type :invoke, :process 2, :f :txn, :value [[:r 4 nil] [:append 20 11]]}
+{:index 368, :time 18753963158, :type :ok, :process 1, :f :txn, :value [[:append 20 10] [:r 15 [1 2 3 4 6 7 8 9 10 11]]]}
+{:index 369, :time 18805630279, :type :fail, :process 2, :f :txn, :value [[:r 4 nil] [:append 20 11]], :error [:txn-conflict "txn-conflict"]}
+{:index 370, :time 18910952827, :type :invoke, :process 3, :f :txn, :value [[:r 15 nil] [:append 21 1]]}
+{:index 371, :time 18959264246, :type :ok, :process 3, :f :txn, :value [[:r 15 [1 2 3 4 6 7 8 9 10 11]] [:append 21 1]]}
+{:index 372, :time 19085917946, :type :invoke, :process 4, :f :txn, :value [[:append 20 12] [:append 21 2] [:r 4 nil]]}
+{:index 373, :time 19163167754, :type :ok, :process 4, :f :txn, :value [[:append 20 12] [:append 21 2] [:r 4 [1 2 4]]]}
+{:index 374, :time 19188653192, :type :invoke, :process 5, :f :txn, :value [[:r 15 nil] [:r 21 nil] [:r 20 nil]]}
+{:index 375, :time 19265298055, :type :ok, :process 5, :f :txn, :value [[:r 15 [1 2 3 4 6 7 8 9 10 11]] [:r 21 [1 2]] [:r 20 [1 3 4 7 8 9 10 12]]]}
+{:index 376, :time 19377593178, :type :invoke, :process 0, :f :txn, :value [[:r 21 nil] [:append 4 6] [:r 20 nil]]}
+{:index 377, :time 19410432854, :type :invoke, :process 1, :f :txn, :value [[:append 15 12] [:append 21 3] [:r 20 nil]]}
+{:index 378, :time 19419135787, :type :ok, :process 0, :f :txn, :value [[:r 21 [1 2]] [:append 4 6] [:r 20 [1 3 4 7 8 9 10 12]]]}
+{:index 379, :time 19470159969, :type :ok, :process 1, :f :txn, :value [[:append 15 12] [:append 21 3] [:r 20 [1 3 4 7 8 9 10 12]]]}
+{:index 380, :time 19559537384, :type :invoke, :process 1, :f :txn, :value [[:r 20 nil]]}
+{:index 381, :time 19623155928, :type :ok, :process 1, :f :txn, :value [[:r 20 [1 3 4 7 8 9 10 12]]]}
+{:index 382, :time 19723877376, :type :invoke, :process 2, :f :txn, :value [[:r 20 nil] [:r 20 nil] [:r 20 nil]]}
+{:index 383, :time 19744661705, :type :invoke, :process 3, :f :txn, :value [[:append 15 13]]}
+{:index 384, :time 19777855887, :type :ok, :process 3, :f :txn, :value [[:append 15 13]]}
+{:index 385, :time 19800885920, :type :invoke, :process 4, :f :txn, :value [[:append 21 4] [:append 21 5] [:append 20 13]]}
+{:index 386, :time 19828741117, :type :ok, :process 2, :f :txn, :value [[:r 20 [1 3 4 7 8 9 10 12]] [:r 20 [1 3 4 7 8 9 10 12]] [:r 20 [1 3 4 7 8 9 10 12]]]}
+{:index 387, :time 19879755508, :type :ok, :process 4, :f :txn, :value [[:append 21 4] [:append 21 5] [:append 20 13]]}
+{:index 388, :time 19944805544, :type :invoke, :process 5, :f :txn, :value [[:r 19 nil] [:append 4 7]]}
+{:index 389, :time 20032705236, :type :ok, :process 5, :f :txn, :value [[:r 19 [1]] [:append 4 7]]}

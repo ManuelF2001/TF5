@@ -1,0 +1,36 @@
+G-single-item-realtime #0
+Let:
+  T1 = {:index 141, :time 6847783179, :type :ok, :process 0, :f :txn, :value [[:r 11 [1 2 4 5]] [:r 12 nil]]}
+  T2 = {:index 135, :time 6745336378, :type :ok, :process 4, :f :txn, :value [[:append 11 6] [:append 10 14]]}
+  T3 = {:index 138, :time 6797146030, :type :ok, :process 0, :f :txn, :value [[:r 7 [1 2 3 4 5 6 7]] [:append 10 16]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 6 to 11.
+  - T2 < T3, because T2 completed at index 135, 0.037 seconds before the invocation of T3, at index 137.
+  - However, T3 < T1, because T3 completed at index 138, 0.037 seconds before the invocation of T1, at index 139: a contradiction!
+
+
+G-single-item-realtime #1
+Let:
+  T1 = {:index 36, :time 1936159589, :type :ok, :process 3, :f :txn, :value [[:r 9 [2 3 4 5 6]] [:append 7 2]]}
+  T2 = {:index 33, :time 1832069154, :type :ok, :process 2, :f :txn, :value [[:r 8 [4 5]] [:r 9 [2 3 5 6]] [:append 9 7]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 7 to 9.
+  - However, T2 < T1, because T2 completed at index 33, 0.064 seconds before the invocation of T1, at index 34: a contradiction!
+
+
+G-single-item-realtime #2
+Let:
+  T1 = {:index 393, :time 19324947341, :type :ok, :process 0, :f :txn, :value [[:append 22 6]]}
+  T2 = {:index 395, :time 19528509775, :type :ok, :process 1, :f :txn, :value [[:append 5 10] [:append 22 7]]}
+  T3 = {:index 397, :time 19681934710, :type :ok, :process 2, :f :txn, :value [[:append 22 8] [:append 18 2] [:r 5 [1 2 3 4 5 6 7 9 10]]]}
+  T4 = {:index 399, :time 19734149865, :type :ok, :process 3, :f :txn, :value [[:append 22 9] [:append 20 11]]}
+  T5 = {:index 403, :time 20090604899, :type :ok, :process 5, :f :txn, :value [[:r 20 [1 2 3 4 5 6 7 8 9 10 11]] [:r 22 [1 2 3 4 5 7 8 9 10]]]}
+
+Then:
+  - T1 < T2, because T1 completed at index 393, 0.111 seconds before the invocation of T2, at index 394.
+  - T2 < T3, because T3 appended 8 after T2 appended 7 to 22.
+  - T3 < T4, because T4 appended 9 after T3 appended 8 to 22.
+  - T4 < T5, because T5 observed T4's append of 11 to key 20.
+  - However, T5 < T1, because T5 did not observe T1's append of 6 to 22: a contradiction!

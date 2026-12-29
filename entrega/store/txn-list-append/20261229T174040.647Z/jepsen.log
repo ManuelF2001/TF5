@@ -1,0 +1,1184 @@
+2026-12-29 17:40:40,688{GMT}	INFO	[jepsen test runner] jepsen.core: Command line:
+lein run test -w txn-list-append --bin cert.py --node-count 3 --time-limit 20 --rate 10 --concurrency 2n
+2026-12-29 17:40:40,819{GMT}	INFO	[jepsen test runner] jepsen.core: Running test:
+{:args []
+ :remote
+ #jepsen.control.retry.Remote{:remote #jepsen.control.scp.Remote{:cmd-remote #jepsen.control.sshj.SSHJRemote{:concurrency-limit 6,
+                                                                                                             :conn-spec nil,
+                                                                                                             :client nil,
+                                                                                                             :semaphore nil},
+                                                                 :conn-spec nil},
+                              :conn nil}
+ :log-net-send false
+ :node-count 3
+ :availability nil
+ :max-txn-length 4
+ :concurrency 6
+ :db
+ #object[maelstrom.db$db$reify__16612
+         "0x4a9e6ea7"
+         "maelstrom.db$db$reify__16612@4a9e6ea7"]
+ :max-writes-per-key 16
+ :leave-db-running? false
+ :name "txn-list-append"
+ :logging-json? false
+ :start-time
+ #object[org.joda.time.DateTime "0x1acd660d" "2026-12-29T17:40:40.647Z"]
+ :nemesis-interval 10
+ :net
+ #object[maelstrom.net$jepsen_net$reify__15721
+         "0x22f3b213"
+         "maelstrom.net$jepsen_net$reify__15721@22f3b213"]
+ :client
+ #object[maelstrom.workload.txn_list_append$client$reify__21019
+         "0xe18848d"
+         "maelstrom.workload.txn_list_append$client$reify__21019@e18848d"]
+ :barrier
+ #object[java.util.concurrent.CyclicBarrier
+         "0x53a65166"
+         "java.util.concurrent.CyclicBarrier@53a65166"]
+ :log-stderr false
+ :pure-generators true
+ :ssh {:dummy? true}
+ :rate 10.0
+ :checker
+ #object[jepsen.checker$compose$reify__11089
+         "0x22aaa811"
+         "jepsen.checker$compose$reify__11089@22aaa811"]
+ :argv
+ ("test"
+  "-w"
+  "txn-list-append"
+  "--bin"
+  "cert.py"
+  "--node-count"
+  "3"
+  "--time-limit"
+  "20"
+  "--rate"
+  "10"
+  "--concurrency"
+  "2n")
+ :nemesis
+ (jepsen.nemesis.ReflCompose
+  {:fm {:start-partition 0,
+        :stop-partition 0,
+        :kill 1,
+        :start 1,
+        :pause 1,
+        :resume 1},
+   :nemeses [#unprintable "jepsen.nemesis.combined$partition_nemesis$reify__16905@1df6f57d"
+             #unprintable "jepsen.nemesis.combined$db_nemesis$reify__16886@578036a2"]})
+ :nodes ["n0" "n1" "n2"]
+ :test-count 1
+ :latency {:mean 0, :dist :constant}
+ :bin "cert.py"
+ :generator
+ #object[jepsen.util.Forgettable
+         "0x6a7c1725"
+         (jepsen.generator.TimeLimit
+          {:limit 20000000000,
+           :cutoff nil,
+           :gen (jepsen.generator.Any
+                 {:gens [(jepsen.generator.OnThreads
+                          {:f #{:nemesis},
+                           :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                   "0x28446b06"
+                                                   "jepsen.generator.context$make_thread_filter$lazy_filter__12077@28446b06"],
+                           :gen nil})
+                         (jepsen.generator.OnThreads
+                          {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                           :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                   "0x2cf7860e"
+                                                   "jepsen.generator.context$make_thread_filter$lazy_filter__12077@2cf7860e"],
+                           :gen (jepsen.generator.Stagger
+                                 {:dt 200000000,
+                                  :next-time nil,
+                                  :gen ({:type :invoke,
+                                         :f :txn,
+                                         :value [[:r 9 nil]
+                                                 [:r 5 nil]
+                                                 [:r 9 nil]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:append 8 1]
+                                                 [:r 9 nil]
+                                                 [:append 8 2]
+                                                 [:r 9 nil]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:r 7 nil]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:append 8 3]
+                                                 [:r 9 nil]
+                                                 [:append 6 1]
+                                                 [:append 9 1]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:r 9 nil]
+                                                 [:append 9 2]
+                                                 [:r 9 nil]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:append 9 3]
+                                                 [:append 9 4]
+                                                 [:append 9 5]
+                                                 [:r 9 nil]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:r 8 nil] [:r 8 nil]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:append 7 1]
+                                                 [:append 7 2]
+                                                 [:r 9 nil]]}
+                                        ...)})})]})})]
+ :log-net-recv false
+ :os
+ #object[maelstrom.net$jepsen_os$reify__15724
+         "0x21304869"
+         "maelstrom.net$jepsen_os$reify__15724@21304869"]
+ :time-limit 20
+ :workload :txn-list-append
+ :consistency-models [:strict-serializable]
+ :topology :grid}
+
+2026-12-29 17:40:43,677{GMT}	INFO	[jepsen node n0] maelstrom.net: Starting Maelstrom network
+2026-12-29 17:40:43,679{GMT}	INFO	[jepsen test runner] jepsen.db: Tearing down DB
+2026-12-29 17:40:43,683{GMT}	INFO	[jepsen test runner] jepsen.db: Setting up DB
+2026-12-29 17:40:43,685{GMT}	INFO	[jepsen node n1] maelstrom.db: Setting up n1
+2026-12-29 17:40:43,686{GMT}	INFO	[jepsen node n1] maelstrom.process: launching cert.py []
+2026-12-29 17:40:43,686{GMT}	INFO	[jepsen node n2] maelstrom.db: Setting up n2
+2026-12-29 17:40:43,686{GMT}	INFO	[jepsen node n2] maelstrom.process: launching cert.py []
+2026-12-29 17:40:43,688{GMT}	INFO	[jepsen node n0] maelstrom.service: Starting services: (lin-kv lin-tso lww-kv seq-kv)
+2026-12-29 17:40:43,691{GMT}	INFO	[jepsen node n0] maelstrom.db: Setting up n0
+2026-12-29 17:40:43,692{GMT}	INFO	[jepsen node n0] maelstrom.process: launching cert.py []
+2026-12-29 17:40:43,777{GMT}	INFO	[jepsen test runner] jepsen.core: Relative time begins now
+2026-12-29 17:40:43,799{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 9 nil] [:r 5 nil] [:r 9 nil]]
+2026-12-29 17:40:43,816{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:txn	[[:r 9 nil] [:r 5 nil] [:r 9 nil]]	[:temporarily-unavailable "no leader"]
+2026-12-29 17:40:43,929{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 8 1] [:r 9 nil] [:append 8 2] [:r 9 nil]]
+2026-12-29 17:40:43,936{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:txn	[[:append 8 1] [:r 9 nil] [:append 8 2] [:r 9 nil]]	[:temporarily-unavailable "no leader"]
+2026-12-29 17:40:43,938{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 7 nil]]
+2026-12-29 17:40:43,943{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:txn	[[:r 7 nil]]	[:temporarily-unavailable "no leader"]
+2026-12-29 17:40:44,087{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 8 3] [:r 9 nil] [:append 6 1] [:append 9 1]]
+2026-12-29 17:40:44,091{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:txn	[[:append 8 3] [:r 9 nil] [:append 6 1] [:append 9 1]]	[:temporarily-unavailable "no leader"]
+2026-12-29 17:40:44,209{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 9 nil] [:append 9 2] [:r 9 nil]]
+2026-12-29 17:40:44,213{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 9 3] [:append 9 4] [:append 9 5] [:r 9 nil]]
+2026-12-29 17:40:44,231{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 9 nil] [:append 9 2] [:r 9 [2]]]
+2026-12-29 17:40:44,279{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:fail	:txn	[[:append 9 3] [:append 9 4] [:append 9 5] [:r 9 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:44,289{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 8 nil] [:r 8 nil]]
+2026-12-29 17:40:44,381{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 8 nil] [:r 8 nil]]
+2026-12-29 17:40:44,427{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 7 1] [:append 7 2] [:r 9 nil]]
+2026-12-29 17:40:44,479{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 8 4] [:r 9 nil] [:append 8 5]]
+2026-12-29 17:40:44,535{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 7 1] [:append 7 2] [:r 9 [2]]]
+2026-12-29 17:40:44,537{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 8 4] [:r 9 [2]] [:append 8 5]]
+2026-12-29 17:40:44,547{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 8 6]]
+2026-12-29 17:40:44,637{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 8 6]]
+2026-12-29 17:40:44,681{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 7 3] [:r 9 nil] [:r 9 nil] [:append 9 6]]
+2026-12-29 17:40:44,790{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 7 3] [:r 9 [2]] [:r 9 [2]] [:append 9 6]]
+2026-12-29 17:40:44,848{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 9 7]]
+2026-12-29 17:40:44,867{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 6 nil] [:append 8 7]]
+2026-12-29 17:40:44,894{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 9 7]]
+2026-12-29 17:40:44,898{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 9 nil] [:r 9 nil]]
+2026-12-29 17:40:44,944{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 6 nil] [:append 8 7]]
+2026-12-29 17:40:44,994{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:txn	[[:r 9 nil] [:r 9 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:45,056{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 8 nil] [:append 8 8]]
+2026-12-29 17:40:45,148{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 8 [6 7]] [:append 8 8]]
+2026-12-29 17:40:45,164{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 6 2] [:r 9 nil]]
+2026-12-29 17:40:45,200{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 6 2] [:r 9 [2 6 7]]]
+2026-12-29 17:40:45,336{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 8 nil] [:r 5 nil] [:append 4 1]]
+2026-12-29 17:40:45,354{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 9 8] [:r 9 nil] [:append 4 2]]
+2026-12-29 17:40:45,403{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 8 [6 7 8]] [:r 5 nil] [:append 4 1]]
+2026-12-29 17:40:45,454{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 9 8] [:r 9 [2 6 7 8]] [:append 4 2]]
+2026-12-29 17:40:45,461{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 8 nil] [:append 9 9]]
+2026-12-29 17:40:45,506{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 8 [6 7 8]] [:append 9 9]]
+2026-12-29 17:40:45,658{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 9 nil] [:append 9 10] [:r 6 nil] [:append 8 9]]
+2026-12-29 17:40:45,761{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 9 [2 6 7 8 9]] [:append 9 10] [:r 6 [2]] [:append 8 9]]
+2026-12-29 17:40:45,803{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 6 nil]]
+2026-12-29 17:40:45,862{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 6 [2]]]
+2026-12-29 17:40:45,889{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 8 nil] [:r 6 nil] [:r 9 nil]]
+2026-12-29 17:40:45,950{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 6 nil] [:append 9 11] [:append 9 12]]
+2026-12-29 17:40:45,964{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 8 [6 7 8 9]] [:r 6 [2]] [:r 9 [2 6 7 8 9 10]]]
+2026-12-29 17:40:45,966{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 6 [2]] [:append 9 11] [:append 9 12]]
+2026-12-29 17:40:46,031{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 7 4]]
+2026-12-29 17:40:46,118{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 7 4]]
+2026-12-29 17:40:46,202{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 9 nil]]
+2026-12-29 17:40:46,215{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 9 13]]
+2026-12-29 17:40:46,221{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 8 nil] [:append 9 14]]
+2026-12-29 17:40:46,222{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 9 13]]
+2026-12-29 17:40:46,271{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 9 [2 6 7 8 9 10 11 12]]]
+2026-12-29 17:40:46,322{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 8 [6 7 8 9]] [:append 9 14]]
+2026-12-29 17:40:46,372{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 6 3] [:r 8 nil]]
+2026-12-29 17:40:46,420{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 8 nil] [:append 8 10]]
+2026-12-29 17:40:46,426{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 8 [6 7 8 9]] [:append 8 10]]
+2026-12-29 17:40:46,448{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 9 nil] [:r 8 nil]]
+2026-12-29 17:40:46,476{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 6 3] [:r 8 [6 7 8 9]]]
+2026-12-29 17:40:46,478{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 9 [2 6 7 8 9 10 11 12 14]] [:r 8 [6 7 8 9 10]]]
+2026-12-29 17:40:46,597{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 9 nil] [:r 9 nil] [:r 6 nil]]
+2026-12-29 17:40:46,680{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 9 [2 6 7 8 9 10 11 12 14]] [:r 9 [2 6 7 8 9 10 11 12 14]] [:r 6 [2 3]]]
+2026-12-29 17:40:46,713{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 8 nil]]
+2026-12-29 17:40:46,782{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 8 [6 7 8 9 10]]]
+2026-12-29 17:40:46,902{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 7 nil]]
+2026-12-29 17:40:46,914{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 9 nil]]
+2026-12-29 17:40:46,936{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 7 [1 2 3 4]]]
+2026-12-29 17:40:46,941{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 8 nil] [:r 8 nil] [:append 9 15] [:r 8 nil]]
+2026-12-29 17:40:46,986{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 9 [2 6 7 8 9 10 11 12 14]]]
+2026-12-29 17:40:47,037{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 8 [6 7 8 9 10]] [:r 8 [6 7 8 9 10]] [:append 9 15] [:r 8 [6 7 8 9 10]]]
+2026-12-29 17:40:47,039{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 8 11]]
+2026-12-29 17:40:47,126{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 8 nil] [:append 7 5]]
+2026-12-29 17:40:47,140{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 8 11]]
+2026-12-29 17:40:47,142{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 8 [6 7 8 9 10 11]] [:append 7 5]]
+2026-12-29 17:40:47,153{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 8 12]]
+2026-12-29 17:40:47,204{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 8 13]]
+2026-12-29 17:40:47,242{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 8 12]]
+2026-12-29 17:40:47,259{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 9 16] [:append 6 4] [:r 9 nil] [:r 9 nil]]
+2026-12-29 17:40:47,293{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 8 13]]
+2026-12-29 17:40:47,295{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 9 16] [:append 6 4] [:r 9 [2 6 7 8 9 10 11 12 14 15 16]] [:r 9 [2 6 7 8 9 10 11 12 14 15 16]]]
+2026-12-29 17:40:47,456{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 8 nil] [:r 9 nil] [:append 8 14]]
+2026-12-29 17:40:47,493{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 8 15] [:r 9 nil] [:r 9 nil]]
+2026-12-29 17:40:47,549{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 8 [6 7 8 9 10 11 13]] [:r 9 [2 6 7 8 9 10 11 12 14 15 16]] [:append 8 14]]
+2026-12-29 17:40:47,568{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 8 16]]
+2026-12-29 17:40:47,587{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 10 1] [:r 10 nil]]
+2026-12-29 17:40:47,600{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 8 15] [:r 9 [2 6 7 8 9 10 11 12 14 15 16]] [:r 9 [2 6 7 8 9 10 11 12 14 15 16]]]
+2026-12-29 17:40:47,602{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 8 16]]
+2026-12-29 17:40:47,652{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 10 1] [:r 10 [1]]]
+2026-12-29 17:40:47,692{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 6 nil] [:append 7 6] [:r 11 nil] [:append 11 1]]
+2026-12-29 17:40:47,754{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 6 [2 3 4]] [:append 7 6] [:r 11 nil] [:append 11 1]]
+2026-12-29 17:40:47,767{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 10 nil] [:append 10 2] [:append 10 3]]
+2026-12-29 17:40:47,856{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 10 [1]] [:append 10 2] [:append 10 3]]
+2026-12-29 17:40:47,961{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 11 nil]]
+2026-12-29 17:40:48,012{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 11 [1]]]
+2026-12-29 17:40:48,107{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 10 4] [:append 10 5] [:r 5 nil] [:r 7 nil]]
+2026-12-29 17:40:48,146{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 10 nil]]
+2026-12-29 17:40:48,167{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:append 10 4] [:append 10 5] [:r 5 nil] [:r 7 [1 2 3 4 5 6]]]
+2026-12-29 17:40:48,218{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:txn	[[:r 10 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:48,271{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 4 3] [:r 6 nil]]
+2026-12-29 17:40:48,322{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 10 nil] [:append 10 6] [:append 7 7] [:r 11 nil]]
+2026-12-29 17:40:48,371{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 4 3] [:r 6 [2 3 4]]]
+2026-12-29 17:40:48,372{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 10 [1 2 3 4 5]] [:append 10 6] [:append 7 7] [:r 11 [1]]]
+2026-12-29 17:40:48,418{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 4 nil] [:append 10 7] [:r 10 nil] [:append 3 1]]
+2026-12-29 17:40:48,525{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:txn	[[:r 4 nil] [:append 10 7] [:r 10 nil] [:append 3 1]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:48,552{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 7 nil] [:r 10 nil]]
+2026-12-29 17:40:48,627{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 7 [1 2 3 4 5 6 7]] [:r 10 [1 2 3 4 5 6]]]
+2026-12-29 17:40:48,702{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 11 nil] [:append 11 2] [:r 10 nil]]
+2026-12-29 17:40:48,730{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 11 [1]] [:append 11 2] [:r 10 [1 2 3 4 5 6]]]
+2026-12-29 17:40:48,795{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 10 nil] [:r 10 nil]]
+2026-12-29 17:40:48,883{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 10 [1 2 3 4 5 6]] [:r 10 [1 2 3 4 5 6]]]
+2026-12-29 17:40:48,966{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 10 nil] [:append 10 8] [:append 4 4] [:append 10 9]]
+2026-12-29 17:40:49,027{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 11 3] [:r 10 nil] [:r 6 nil] [:r 10 nil]]
+2026-12-29 17:40:49,035{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 10 [1 2 3 4 5 6]] [:append 10 8] [:append 4 4] [:append 10 9]]
+2026-12-29 17:40:49,037{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 11 3] [:r 10 [1 2 3 4 5 6 8 9]] [:r 6 [2 3 4]] [:r 10 [1 2 3 4 5 6 8 9]]]
+2026-12-29 17:40:49,213{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 10 nil] [:r 7 nil] [:append 10 10] [:append 10 11]]
+2026-12-29 17:40:49,241{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 10 [1 2 3 4 5 6 8 9]] [:r 7 [1 2 3 4 5 6 7]] [:append 10 10] [:append 10 11]]
+2026-12-29 17:40:49,315{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 7 8]]
+2026-12-29 17:40:49,410{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 7 8]]
+2026-12-29 17:40:49,471{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 10 12] [:append 10 13] [:r 10 nil] [:r 10 nil]]
+2026-12-29 17:40:49,498{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 4 5]]
+2026-12-29 17:40:49,537{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 5 nil]]
+2026-12-29 17:40:49,543{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 4 5]]
+2026-12-29 17:40:49,586{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 10 12] [:append 10 13] [:r 10 [1 2 3 4 5 6 8 9 10 11 12 13]] [:r 10 [1 2 3 4 5 6 8 9 10 11 12 13]]]
+2026-12-29 17:40:49,645{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 10 nil] [:append 10 14]]
+2026-12-29 17:40:49,650{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 5 nil]]
+2026-12-29 17:40:49,757{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 10 nil] [:r 7 nil] [:r 10 nil]]
+2026-12-29 17:40:49,765{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 10 [1 2 3 4 5 6 8 9 10 11 12 13]] [:append 10 14]]
+2026-12-29 17:40:49,825{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 10 [1 2 3 4 5 6 8 9 10 11 12 13 14]] [:r 7 [1 2 3 4 5 6 7 8]] [:r 10 [1 2 3 4 5 6 8 9 10 11 12 13 14]]]
+2026-12-29 17:40:49,829{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 7 nil] [:r 11 nil] [:r 5 nil]]
+2026-12-29 17:40:49,887{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 7 [1 2 3 4 5 6 7 8]] [:r 11 [1 2 3]] [:r 5 nil]]
+2026-12-29 17:40:49,955{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 10 15] [:r 11 nil] [:r 10 nil] [:r 10 nil]]
+2026-12-29 17:40:50,120{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 10 15] [:r 11 [1 2 3]] [:r 10 [1 2 3 4 5 6 8 9 10 11 12 13 14 15]] [:r 10 [1 2 3 4 5 6 8 9 10 11 12 13 14 15]]]
+2026-12-29 17:40:50,128{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 10 nil] [:append 10 16] [:r 12 nil] [:append 6 5]]
+2026-12-29 17:40:50,178{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 11 nil]]
+2026-12-29 17:40:50,237{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 10 [1 2 3 4 5 6 8 9 10 11 12 13 14 15]] [:append 10 16] [:r 12 nil] [:append 6 5]]
+2026-12-29 17:40:50,238{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 11 [1 2 3]]]
+2026-12-29 17:40:50,243{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 11 4] [:append 11 5] [:append 11 6] [:r 12 nil]]
+2026-12-29 17:40:50,315{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 7 nil] [:r 11 nil] [:append 11 7] [:r 11 nil]]
+2026-12-29 17:40:50,348{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:append 11 4] [:append 11 5] [:append 11 6] [:r 12 nil]]
+2026-12-29 17:40:50,396{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:txn	[[:r 7 nil] [:r 11 nil] [:append 11 7] [:r 11 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:50,498{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 6 6] [:append 12 1] [:r 12 nil] [:append 12 2]]
+2026-12-29 17:40:50,596{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 11 8] [:r 12 nil]]
+2026-12-29 17:40:50,615{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 6 6] [:append 12 1] [:r 12 [1]] [:append 12 2]]
+2026-12-29 17:40:50,619{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 11 9] [:r 12 nil] [:append 12 3]]
+2026-12-29 17:40:50,628{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 11 8] [:r 12 [1 2]]]
+2026-12-29 17:40:50,691{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 7 9] [:r 11 nil] [:append 11 10] [:append 11 11]]
+2026-12-29 17:40:50,795{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 11 9] [:r 12 [1 2]] [:append 12 3]]
+2026-12-29 17:40:50,801{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 11 12] [:append 12 4] [:append 12 5] [:append 3 2]]
+2026-12-29 17:40:50,842{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:txn	[[:append 7 9] [:r 11 nil] [:append 11 10] [:append 11 11]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:50,842{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 11 12] [:append 12 4] [:append 12 5] [:append 3 2]]
+2026-12-29 17:40:50,873{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 11 13] [:r 4 nil] [:r 12 nil]]
+2026-12-29 17:40:50,956{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:fail	:txn	[[:append 11 13] [:r 4 nil] [:r 12 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:51,019{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 12 nil] [:r 12 nil] [:append 12 6]]
+2026-12-29 17:40:51,082{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 5 nil] [:append 12 7] [:r 12 nil]]
+2026-12-29 17:40:51,111{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 6 nil] [:r 6 nil] [:r 11 nil]]
+2026-12-29 17:40:51,112{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 12 [1 2 3 4 5]] [:r 12 [1 2 3 4 5]] [:append 12 6]]
+2026-12-29 17:40:51,114{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 5 nil] [:append 12 7] [:r 12 [1 2 3 4 5 6 7]]]
+2026-12-29 17:40:51,124{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 12 nil]]
+2026-12-29 17:40:51,160{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 12 8] [:r 12 nil] [:r 11 nil]]
+2026-12-29 17:40:51,218{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 6 [2 3 4 5 6]] [:r 6 [2 3 4 5 6]] [:r 11 [1 2 3 4 5 6 9 12]]]
+2026-12-29 17:40:51,219{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:txn	[[:r 12 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:51,219{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 12 8] [:r 12 [1 2 3 4 5 6 7 8]] [:r 11 [1 2 3 4 5 6 9 12]]]
+2026-12-29 17:40:51,287{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 11 nil]]
+2026-12-29 17:40:51,344{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 11 [1 2 3 4 5 6 9 12]]]
+2026-12-29 17:40:51,460{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 11 nil] [:append 12 9]]
+2026-12-29 17:40:51,564{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 11 [1 2 3 4 5 6 9 12]] [:append 12 9]]
+2026-12-29 17:40:51,570{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 12 nil] [:append 12 10]]
+2026-12-29 17:40:51,691{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 12 nil] [:append 12 11] [:r 7 nil]]
+2026-12-29 17:40:51,695{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 12 [1 2 3 4 5 6 7 8 9]] [:append 12 10]]
+2026-12-29 17:40:51,730{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 12 [1 2 3 4 5 6 7 8 9 10]] [:append 12 11] [:r 7 [1 2 3 4 5 6 7 8]]]
+2026-12-29 17:40:51,750{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 11 nil]]
+2026-12-29 17:40:51,757{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 11 nil] [:r 6 nil]]
+2026-12-29 17:40:51,780{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 11 [1 2 3 4 5 6 9 12]]]
+2026-12-29 17:40:51,830{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 11 [1 2 3 4 5 6 9 12]] [:r 6 [2 3 4 5 6]]]
+2026-12-29 17:40:51,833{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 7 10] [:append 12 12] [:r 11 nil] [:r 7 nil]]
+2026-12-29 17:40:51,916{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 6 7]]
+2026-12-29 17:40:51,933{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 7 10] [:append 12 12] [:r 11 [1 2 3 4 5 6 9 12]] [:r 7 [1 2 3 4 5 6 7 8 10]]]
+2026-12-29 17:40:51,934{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 6 7]]
+2026-12-29 17:40:52,070{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 12 nil] [:append 5 1] [:append 12 13]]
+2026-12-29 17:40:52,085{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 11 nil] [:append 7 11]]
+2026-12-29 17:40:52,112{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 11 14] [:append 5 2] [:append 12 14] [:append 11 15]]
+2026-12-29 17:40:52,137{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 7 nil]]
+2026-12-29 17:40:52,138{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 12 [1 2 3 4 5 6 7 8 9 10 11 12]] [:append 5 1] [:append 12 13]]
+2026-12-29 17:40:52,139{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 11 14] [:append 5 2] [:append 12 14] [:append 11 15]]
+2026-12-29 17:40:52,189{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 11 [1 2 3 4 5 6 9 12]] [:append 7 11]]
+2026-12-29 17:40:52,242{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:txn	[[:r 7 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:52,308{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 12 15] [:append 12 16]]
+2026-12-29 17:40:52,394{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 12 15] [:append 12 16]]
+2026-12-29 17:40:52,474{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 11 nil]]
+2026-12-29 17:40:52,548{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 11 [1 2 3 4 5 6 9 12 14 15]]]
+2026-12-29 17:40:52,601{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 11 nil]]
+2026-12-29 17:40:52,652{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 11 [1 2 3 4 5 6 9 12 14 15]]]
+2026-12-29 17:40:52,754{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 11 16] [:r 12 nil] [:r 7 nil] [:r 12 nil]]
+2026-12-29 17:40:52,806{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 12 nil] [:r 5 nil] [:r 11 nil] [:r 13 nil]]
+2026-12-29 17:40:52,856{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:append 11 16] [:r 12 [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]] [:r 7 [1 2 3 4 5 6 7 8 10 11]] [:r 12 [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]]]
+2026-12-29 17:40:52,907{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:txn	[[:r 12 nil] [:r 5 nil] [:r 11 nil] [:r 13 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:52,910{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 7 12]]
+2026-12-29 17:40:53,009{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 7 12]]
+2026-12-29 17:40:53,072{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 11 nil] [:r 13 nil] [:r 7 nil]]
+2026-12-29 17:40:53,079{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 13 nil] [:r 13 nil]]
+2026-12-29 17:40:53,088{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 13 1] [:r 13 nil]]
+2026-12-29 17:40:53,114{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 11 [1 2 3 4 5 6 9 12 14 15 16]] [:r 13 nil] [:r 7 [1 2 3 4 5 6 7 8 10 11 12]]]
+2026-12-29 17:40:53,121{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 13 nil] [:r 7 nil]]
+2026-12-29 17:40:53,131{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 13 2] [:r 13 nil] [:r 13 nil]]
+2026-12-29 17:40:53,163{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 13 nil] [:r 13 nil]]
+2026-12-29 17:40:53,163{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 13 1] [:r 13 [1]]]
+2026-12-29 17:40:53,164{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 13 [1]] [:r 7 [1 2 3 4 5 6 7 8 10 11 12]]]
+2026-12-29 17:40:53,212{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 11 nil] [:append 13 3] [:append 13 4] [:r 6 nil]]
+2026-12-29 17:40:53,215{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:fail	:txn	[[:append 13 2] [:r 13 nil] [:r 13 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:53,315{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 7 nil] [:append 13 5]]
+2026-12-29 17:40:53,317{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 11 [1 2 3 4 5 6 9 12 14 15 16]] [:append 13 3] [:append 13 4] [:r 6 [2 3 4 5 6 7]]]
+2026-12-29 17:40:53,370{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 7 [1 2 3 4 5 6 7 8 10 11 12]] [:append 13 5]]
+2026-12-29 17:40:53,467{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 7 13] [:r 11 nil] [:r 3 nil] [:r 11 nil]]
+2026-12-29 17:40:53,472{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 7 13] [:r 11 [1 2 3 4 5 6 9 12 14 15 16]] [:r 3 [2]] [:r 11 [1 2 3 4 5 6 9 12 14 15 16]]]
+2026-12-29 17:40:53,480{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 5 nil] [:r 13 nil] [:append 7 14] [:r 6 nil]]
+2026-12-29 17:40:53,574{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 5 [1 2]] [:r 13 [1 3 4 5]] [:append 7 14] [:r 6 [2 3 4 5 6 7]]]
+2026-12-29 17:40:53,621{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 13 6] [:r 14 nil] [:append 13 7] [:r 13 nil]]
+2026-12-29 17:40:53,712{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 13 nil]]
+2026-12-29 17:40:53,728{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 13 6] [:r 14 nil] [:append 13 7] [:r 13 [1 3 4 5 6 7]]]
+2026-12-29 17:40:53,729{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 13 [1 3 4 5 6 7]]]
+2026-12-29 17:40:53,811{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 13 8]]
+2026-12-29 17:40:53,882{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:append 13 8]]
+2026-12-29 17:40:53,925{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 13 nil]]
+2026-12-29 17:40:53,984{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 13 [1 3 4 5 6 7 8]]]
+2026-12-29 17:40:54,026{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 14 1] [:r 13 nil] [:r 13 nil] [:append 14 2]]
+2026-12-29 17:40:54,086{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 14 1] [:r 13 [1 3 4 5 6 7 8]] [:r 13 [1 3 4 5 6 7 8]] [:append 14 2]]
+2026-12-29 17:40:54,151{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 13 9]]
+2026-12-29 17:40:54,161{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 13 10] [:append 13 11]]
+2026-12-29 17:40:54,190{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 13 9]]
+2026-12-29 17:40:54,194{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 13 12] [:r 14 nil]]
+2026-12-29 17:40:54,241{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 13 10] [:append 13 11]]
+2026-12-29 17:40:54,293{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 13 12] [:r 14 [1 2]]]
+2026-12-29 17:40:54,306{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 5 3] [:append 13 13] [:r 7 nil] [:r 13 nil]]
+2026-12-29 17:40:54,345{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 5 3] [:append 13 13] [:r 7 [1 2 3 4 5 6 7 8 10 11 12 14]] [:r 13 [1 3 4 5 6 7 8 12 13]]]
+2026-12-29 17:40:54,371{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 13 14]]
+2026-12-29 17:40:54,445{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:append 13 14]]
+2026-12-29 17:40:54,445{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 7 15] [:r 14 nil]]
+2026-12-29 17:40:54,484{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 13 nil] [:append 13 15]]
+2026-12-29 17:40:54,499{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 13 [1 3 4 5 6 7 8 12 14]] [:append 13 15]]
+2026-12-29 17:40:54,548{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 7 15] [:r 14 [1 2]]]
+2026-12-29 17:40:54,569{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 14 nil] [:append 13 16]]
+2026-12-29 17:40:54,600{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 14 [1 2]] [:append 13 16]]
+2026-12-29 17:40:54,605{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 13 nil]]
+2026-12-29 17:40:54,702{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:txn	[[:r 13 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:54,783{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 7 16] [:r 14 nil] [:r 14 nil] [:append 16 1]]
+2026-12-29 17:40:54,824{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 6 8] [:append 16 2]]
+2026-12-29 17:40:54,855{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 7 16] [:r 14 [1 2]] [:r 14 [1 2]] [:append 16 1]]
+2026-12-29 17:40:54,856{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 6 8] [:append 16 2]]
+2026-12-29 17:40:54,861{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 16 3] [:append 3 3]]
+2026-12-29 17:40:54,901{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 16 4] [:append 14 3]]
+2026-12-29 17:40:54,957{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:append 16 3] [:append 3 3]]
+2026-12-29 17:40:55,008{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 16 4] [:append 14 3]]
+2026-12-29 17:40:55,019{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 6 nil] [:append 16 5]]
+2026-12-29 17:40:55,111{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 6 [2 3 4 5 6 7 8]] [:append 16 5]]
+2026-12-29 17:40:55,175{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 15 1]]
+2026-12-29 17:40:55,214{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 15 1]]
+2026-12-29 17:40:55,354{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 15 2] [:append 16 6] [:append 6 9] [:append 16 7]]
+2026-12-29 17:40:55,396{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 16 8] [:r 16 nil] [:append 16 9]]
+2026-12-29 17:40:55,408{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 6 10] [:append 14 4]]
+2026-12-29 17:40:55,418{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 15 2] [:append 16 6] [:append 6 9] [:append 16 7]]
+2026-12-29 17:40:55,419{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 6 10] [:append 14 4]]
+2026-12-29 17:40:55,460{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 14 5] [:r 16 nil] [:r 14 nil]]
+2026-12-29 17:40:55,469{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:txn	[[:append 16 8] [:r 16 nil] [:append 16 9]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:55,493{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 6 nil] [:append 6 11]]
+2026-12-29 17:40:55,520{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:fail	:txn	[[:append 14 5] [:r 16 nil] [:r 14 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:55,570{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 6 [2 3 4 5 6 7 8 9 10]] [:append 6 11]]
+2026-12-29 17:40:55,579{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 14 nil] [:append 6 12] [:r 15 nil]]
+2026-12-29 17:40:55,621{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 16 nil] [:append 16 10]]
+2026-12-29 17:40:55,660{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 16 nil]]
+2026-12-29 17:40:55,674{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 14 [1 2 3 4]] [:append 6 12] [:r 15 [1 2]]]
+2026-12-29 17:40:55,676{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 16 [1 4 5 6 7]] [:append 16 10]]
+2026-12-29 17:40:55,725{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:txn	[[:r 16 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:55,731{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 16 11] [:r 14 nil] [:r 14 nil]]
+2026-12-29 17:40:55,826{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 16 11] [:r 14 [1 2 3 4]] [:r 14 [1 2 3 4]]]
+2026-12-29 17:40:55,838{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 16 nil]]
+2026-12-29 17:40:55,876{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 16 nil] [:r 16 nil]]
+2026-12-29 17:40:55,879{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 16 [1 4 5 6 7 10 11]]]
+2026-12-29 17:40:55,901{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 15 3]]
+2026-12-29 17:40:55,958{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 16 nil]]
+2026-12-29 17:40:55,980{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 15 3]]
+2026-12-29 17:40:55,980{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 16 [1 4 5 6 7 10 11]] [:r 16 [1 4 5 6 7 10 11]]]
+2026-12-29 17:40:55,981{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 16 [1 4 5 6 7 10 11]]]
+2026-12-29 17:40:56,134{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 14 nil] [:r 16 nil] [:r 14 nil]]
+2026-12-29 17:40:56,185{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 14 [1 2 3 4]] [:r 16 [1 4 5 6 7 10 11]] [:r 14 [1 2 3 4]]]
+2026-12-29 17:40:56,209{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 16 12] [:r 14 nil]]
+2026-12-29 17:40:56,286{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 16 12] [:r 14 [1 2 3 4]]]
+2026-12-29 17:40:56,325{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 14 nil]]
+2026-12-29 17:40:56,388{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 14 [1 2 3 4]]]
+2026-12-29 17:40:56,496{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 16 nil] [:append 16 13] [:append 14 6] [:r 14 nil]]
+2026-12-29 17:40:56,543{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 16 [1 4 5 6 7 10 11 12]] [:append 16 13] [:append 14 6] [:r 14 [1 2 3 4 6]]]
+2026-12-29 17:40:56,655{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 16 14]]
+2026-12-29 17:40:56,746{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:append 16 14]]
+2026-12-29 17:40:56,820{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 5 nil]]
+2026-12-29 17:40:56,841{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 16 nil] [:r 14 nil]]
+2026-12-29 17:40:56,850{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 16 [1 4 5 6 7 10 11 12 13 14]] [:r 14 [1 2 3 4 6]]]
+2026-12-29 17:40:56,857{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 16 nil] [:r 5 nil]]
+2026-12-29 17:40:56,899{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 5 [1 2 3]]]
+2026-12-29 17:40:56,900{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 16 [1 4 5 6 7 10 11 12 13 14]] [:r 5 [1 2 3]]]
+2026-12-29 17:40:57,014{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 16 nil] [:r 14 nil] [:r 16 nil] [:append 14 7]]
+2026-12-29 17:40:57,029{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 4 6] [:append 14 8]]
+2026-12-29 17:40:57,068{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 14 nil]]
+2026-12-29 17:40:57,104{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 16 [1 4 5 6 7 10 11 12 13 14]] [:r 14 [1 2 3 4 6]] [:r 16 [1 4 5 6 7 10 11 12 13 14]] [:append 14 7]]
+2026-12-29 17:40:57,104{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 4 6] [:append 14 8]]
+2026-12-29 17:40:57,106{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 14 [1 2 3 4 6 8]]]
+2026-12-29 17:40:57,136{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 16 15] [:append 16 16]]
+2026-12-29 17:40:57,157{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 14 9] [:r 6 nil]]
+2026-12-29 17:40:57,207{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:append 16 15] [:append 16 16]]
+2026-12-29 17:40:57,226{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 14 10] [:r 15 nil] [:append 17 1]]
+2026-12-29 17:40:57,257{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 14 9] [:r 6 [2 3 4 5 6 7 8 9 10 11 12]]]
+2026-12-29 17:40:57,258{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 14 10] [:r 15 [1 2 3]] [:append 17 1]]
+2026-12-29 17:40:57,333{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 15 4] [:r 17 nil] [:append 6 13] [:append 17 2]]
+2026-12-29 17:40:57,361{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 15 4] [:r 17 [1]] [:append 6 13] [:append 17 2]]
+2026-12-29 17:40:57,371{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 15 5] [:r 17 nil] [:append 17 3]]
+2026-12-29 17:40:57,426{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 17 nil] [:append 17 4]]
+2026-12-29 17:40:57,463{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:txn	[[:append 15 5] [:r 17 nil] [:append 17 3]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:57,513{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 17 [1 2]] [:append 17 4]]
+2026-12-29 17:40:57,560{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 15 nil] [:r 17 nil]]
+2026-12-29 17:40:57,565{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 15 [1 2 3 4]] [:r 17 [1 2 4]]]
+2026-12-29 17:40:57,638{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 17 nil] [:append 15 6] [:append 15 7] [:r 17 nil]]
+2026-12-29 17:40:57,701{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 17 5]]
+2026-12-29 17:40:57,717{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 17 [1 2 4]] [:append 15 6] [:append 15 7] [:r 17 [1 2 4]]]
+2026-12-29 17:40:57,725{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 14 11] [:r 17 nil] [:append 14 12]]
+2026-12-29 17:40:57,769{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 17 5]]
+2026-12-29 17:40:57,770{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 14 11] [:r 17 [1 2 4 5]] [:append 14 12]]
+2026-12-29 17:40:57,786{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 14 13]]
+2026-12-29 17:40:57,796{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 14 14] [:append 15 8] [:append 17 6] [:append 17 7]]
+2026-12-29 17:40:57,821{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 14 13]]
+2026-12-29 17:40:57,871{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 14 14] [:append 15 8] [:append 17 6] [:append 17 7]]
+2026-12-29 17:40:57,879{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 17 nil] [:append 17 8]]
+2026-12-29 17:40:57,914{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 15 9] [:r 17 nil] [:append 17 9]]
+2026-12-29 17:40:57,923{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:fail	:txn	[[:append 15 9] [:r 17 nil] [:append 17 9]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:40:57,972{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 17 [1 2 4 5 6 7]] [:append 17 8]]
+2026-12-29 17:40:58,058{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 17 10] [:r 17 nil]]
+2026-12-29 17:40:58,127{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:append 17 10] [:r 17 [1 2 4 5 6 7 8 10]]]
+2026-12-29 17:40:58,209{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 17 nil] [:append 17 11] [:r 17 nil]]
+2026-12-29 17:40:58,280{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 17 [1 2 4 5 6 7 8 10]] [:append 17 11] [:r 17 [1 2 4 5 6 7 8 10 11]]]
+2026-12-29 17:40:58,316{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 15 nil] [:append 17 12] [:r 17 nil]]
+2026-12-29 17:40:58,383{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 15 [1 2 3 4 6 7 8]] [:append 17 12] [:r 17 [1 2 4 5 6 7 8 10 11 12]]]
+2026-12-29 17:40:58,402{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 17 nil] [:append 17 13] [:r 14 nil] [:append 17 14]]
+2026-12-29 17:40:58,435{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 17 [1 2 4 5 6 7 8 10 11 12]] [:append 17 13] [:r 14 [1 2 3 4 6 8 9 10 14]] [:append 17 14]]
+2026-12-29 17:40:58,505{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 17 nil]]
+2026-12-29 17:40:58,543{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 17 15] [:append 17 16]]
+2026-12-29 17:40:58,587{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 17 [1 2 4 5 6 7 8 10 11 12 13 14]]]
+2026-12-29 17:40:58,638{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 17 15] [:append 17 16]]
+2026-12-29 17:40:58,691{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 18 1]]
+2026-12-29 17:40:58,741{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 18 1]]
+2026-12-29 17:40:58,792{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 18 2] [:append 14 15] [:r 14 nil] [:append 18 3]]
+2026-12-29 17:40:58,894{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:append 18 2] [:append 14 15] [:r 14 [1 2 3 4 6 8 9 10 14 15]] [:append 18 3]]
+2026-12-29 17:40:58,896{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 18 nil]]
+2026-12-29 17:40:58,996{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 18 [1 2 3]]]
+2026-12-29 17:40:59,075{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 18 4] [:r 18 nil]]
+2026-12-29 17:40:59,147{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 18 nil] [:append 14 16] [:r 6 nil]]
+2026-12-29 17:40:59,150{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 18 4] [:r 18 [1 2 3 4]]]
+2026-12-29 17:40:59,203{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 18 [1 2 3 4]] [:append 14 16] [:r 6 [2 3 4 5 6 7 8 9 10 11 12 13]]]
+2026-12-29 17:40:59,238{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 19 nil]]
+2026-12-29 17:40:59,303{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 19 nil]]
+2026-12-29 17:40:59,380{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 19 1] [:append 19 2] [:r 19 nil] [:append 15 10]]
+2026-12-29 17:40:59,452{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 18 5] [:append 18 6] [:append 18 7]]
+2026-12-29 17:40:59,457{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 19 1] [:append 19 2] [:r 19 [1 2]] [:append 15 10]]
+2026-12-29 17:40:59,458{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 18 5] [:append 18 6] [:append 18 7]]
+2026-12-29 17:40:59,633{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 19 nil] [:append 18 8] [:r 15 nil]]
+2026-12-29 17:40:59,713{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 19 nil] [:append 19 3] [:r 18 nil]]
+2026-12-29 17:40:59,713{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 19 [1 2]] [:append 18 8] [:r 15 [1 2 3 4 6 7 8 10]]]
+2026-12-29 17:40:59,774{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 15 nil] [:append 19 4] [:append 18 9]]
+2026-12-29 17:40:59,815{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 19 [1 2]] [:append 19 3] [:r 18 [1 2 3 4 5 6 7 8]]]
+2026-12-29 17:40:59,817{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 15 [1 2 3 4 6 7 8 10]] [:append 19 4] [:append 18 9]]
+2026-12-29 17:40:59,941{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 4 7]]
+2026-12-29 17:40:59,970{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 4 7]]
+2026-12-29 17:41:00,134{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 18 10] [:r 5 nil] [:r 5 nil] [:r 19 nil]]
+2026-12-29 17:41:00,203{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 19 nil] [:append 19 5]]
+2026-12-29 17:41:00,225{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 18 10] [:r 5 [1 2 3]] [:r 5 [1 2 3]] [:r 19 [1 2 3 4]]]
+2026-12-29 17:41:00,276{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 19 [1 2 3 4]] [:append 19 5]]
+2026-12-29 17:41:00,393{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 6 nil] [:append 18 11] [:r 5 nil] [:append 18 12]]
+2026-12-29 17:41:00,431{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 6 [2 3 4 5 6 7 8 9 10 11 12 13]] [:append 18 11] [:r 5 [1 2 3]] [:append 18 12]]
+2026-12-29 17:41:00,443{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 18 nil] [:r 18 nil] [:append 18 13]]
+2026-12-29 17:41:00,533{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:fail	:txn	[[:r 18 nil] [:r 18 nil] [:append 18 13]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:41:00,569{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 6 14] [:r 15 nil]]
+2026-12-29 17:41:00,587{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 18 14]]
+2026-12-29 17:41:00,635{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 6 14] [:r 15 [1 2 3 4 6 7 8 10]]]
+2026-12-29 17:41:00,636{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 18 14]]
+2026-12-29 17:41:00,685{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 18 nil] [:append 15 11]]
+2026-12-29 17:41:00,706{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 15 nil] [:append 18 15] [:append 18 16]]
+2026-12-29 17:41:00,738{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 18 [1 2 3 4 5 6 7 8 9 10 11 12 14]] [:append 15 11]]
+2026-12-29 17:41:00,787{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:r 4 nil] [:r 5 nil] [:append 6 15]]
+2026-12-29 17:41:00,789{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:txn	[[:r 15 nil] [:append 18 15] [:append 18 16]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:41:00,878{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 18 nil] [:r 19 nil]]
+2026-12-29 17:41:00,891{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:r 4 [2 3 4 5 6 7]] [:r 5 [1 2 3]] [:append 6 15]]
+2026-12-29 17:41:00,892{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 18 [1 2 3 4 5 6 7 8 9 10 11 12 14]] [:r 19 [1 2 3 4 5]]]
+2026-12-29 17:41:00,996{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 20 nil]]
+2026-12-29 17:41:01,095{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 20 nil]]
+2026-12-29 17:41:01,140{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 19 nil]]
+2026-12-29 17:41:01,197{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 19 [1 2 3 4 5]]]
+2026-12-29 17:41:01,254{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 20 1]]
+2026-12-29 17:41:01,350{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 20 1]]
+2026-12-29 17:41:01,430{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:append 20 2] [:r 20 nil]]
+2026-12-29 17:41:01,454{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:append 20 2] [:r 20 [1 2]]]
+2026-12-29 17:41:01,516{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 15 12] [:r 4 nil] [:append 20 3]]
+2026-12-29 17:41:01,606{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 15 12] [:r 4 [2 3 4 5 6 7]] [:append 20 3]]
+2026-12-29 17:41:01,682{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 19 6] [:append 4 8] [:append 20 4]]
+2026-12-29 17:41:01,722{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 20 5] [:r 20 nil] [:r 20 nil] [:r 20 nil]]
+2026-12-29 17:41:01,759{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 19 6] [:append 4 8] [:append 20 4]]
+2026-12-29 17:41:01,760{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 20 5] [:r 20 [1 2 3 4 5]] [:r 20 [1 2 3 4 5]] [:r 20 [1 2 3 4 5]]]
+2026-12-29 17:41:01,802{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 15 nil]]
+2026-12-29 17:41:01,861{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 15 [1 2 3 4 6 7 8 10 11 12]]]
+2026-12-29 17:41:01,921{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 20 nil] [:r 20 nil] [:append 20 6]]
+2026-12-29 17:41:01,931{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 20 nil] [:r 20 nil] [:append 20 7]]
+2026-12-29 17:41:01,965{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:txn	[[:r 20 nil] [:r 20 nil] [:append 20 7]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:41:02,015{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 20 [1 2 3 4 5]] [:r 20 [1 2 3 4 5]] [:append 20 6]]
+2026-12-29 17:41:02,019{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 20 nil] [:r 1 nil] [:r 6 nil]]
+2026-12-29 17:41:02,028{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:append 19 7]]
+2026-12-29 17:41:02,067{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 20 [1 2 3 4 5 6]] [:r 1 nil] [:r 6 [2 3 4 5 6 7 8 9 10 11 12 13 14 15]]]
+2026-12-29 17:41:02,117{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:append 19 7]]
+2026-12-29 17:41:02,193{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 20 8] [:r 19 nil] [:r 20 nil] [:append 19 8]]
+2026-12-29 17:41:02,270{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 20 8] [:r 19 [1 2 3 4 5 6 7]] [:r 20 [1 2 3 4 5 6 8]] [:append 19 8]]
+2026-12-29 17:41:02,386{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:r 15 nil] [:append 15 13] [:append 20 9] [:append 20 10]]
+2026-12-29 17:41:02,424{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:r 15 [1 2 3 4 6 7 8 10 11 12]] [:append 15 13] [:append 20 9] [:append 20 10]]
+2026-12-29 17:41:02,532{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:r 15 nil] [:r 20 nil] [:r 19 nil] [:r 20 nil]]
+2026-12-29 17:41:02,628{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:txn	[[:r 15 [1 2 3 4 6 7 8 10 11 12 13]] [:r 20 [1 2 3 4 5 6 8 9 10]] [:r 19 [1 2 3 4 5 6 7 8]] [:r 20 [1 2 3 4 5 6 8 9 10]]]
+2026-12-29 17:41:02,660{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 15 14] [:append 15 15]]
+2026-12-29 17:41:02,729{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 15 14] [:append 15 15]]
+2026-12-29 17:41:02,812{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:append 20 11] [:append 19 9]]
+2026-12-29 17:41:02,873{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 15 nil] [:append 6 16] [:append 20 12]]
+2026-12-29 17:41:02,883{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:append 20 11] [:append 19 9]]
+2026-12-29 17:41:02,884{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 15 [1 2 3 4 6 7 8 10 11 12 13 14 15]] [:append 6 16] [:append 20 12]]
+2026-12-29 17:41:02,939{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:txn	[[:r 20 nil] [:append 15 16]]
+2026-12-29 17:41:03,037{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:txn	[[:r 20 [1 2 3 4 5 6 8 9 10 11 12]] [:append 15 16]]
+2026-12-29 17:41:03,124{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:txn	[[:append 19 10]]
+2026-12-29 17:41:03,156{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:txn	[[:append 20 13] [:r 20 nil] [:r 20 nil]]
+2026-12-29 17:41:03,190{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:txn	[[:append 19 10]]
+2026-12-29 17:41:03,191{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:ok	:txn	[[:append 20 13] [:r 20 [1 2 3 4 5 6 8 9 10 11 12 13]] [:r 20 [1 2 3 4 5 6 8 9 10 11 12 13]]]
+2026-12-29 17:41:03,234{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:txn	[[:append 19 11] [:append 20 14] [:r 20 nil] [:r 20 nil]]
+2026-12-29 17:41:03,293{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:fail	:txn	[[:append 19 11] [:append 20 14] [:r 20 nil] [:r 20 nil]]	[:txn-conflict "txn-conflict"]
+2026-12-29 17:41:03,335{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 19 nil] [:append 19 12] [:append 20 15]]
+2026-12-29 17:41:03,394{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 19 [1 2 3 4 5 6 7 8 9 10]] [:append 19 12] [:append 20 15]]
+2026-12-29 17:41:03,486{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:txn	[[:r 20 nil] [:r 19 nil] [:r 20 nil] [:r 5 nil]]
+2026-12-29 17:41:03,548{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:txn	[[:r 20 [1 2 3 4 5 6 8 9 10 11 12 13 15]] [:r 19 [1 2 3 4 5 6 7 8 9 10 12]] [:r 20 [1 2 3 4 5 6 8 9 10 11 12 13 15]] [:r 5 [1 2 3]]]
+2026-12-29 17:41:03,677{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:txn	[[:r 20 nil] [:append 20 16]]
+2026-12-29 17:41:03,702{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:txn	[[:r 20 [1 2 3 4 5 6 8 9 10 11 12 13 15]] [:append 20 16]]
+2026-12-29 17:41:03,725{GMT}	INFO	[jepsen test runner] jepsen.core: Run complete, writing
+2026-12-29 17:41:03,830{GMT}	INFO	[jepsen node n0] maelstrom.db: Tearing down n0
+2026-12-29 17:41:03,830{GMT}	INFO	[jepsen node n1] maelstrom.db: Tearing down n1
+2026-12-29 17:41:03,831{GMT}	INFO	[jepsen node n2] maelstrom.db: Tearing down n2
+2026-12-29 17:41:05,712{GMT}	INFO	[jepsen node n0] maelstrom.net: Shutting down Maelstrom network
+2026-12-29 17:41:05,714{GMT}	INFO	[jepsen test runner] jepsen.core: Analyzing...
+2026-12-29 17:41:12,012{GMT}	INFO	[clojure-agent-send-off-pool-0] elle.viz: Timing out visualization of SCC no. 0 containing 173 transactions
+2026-12-29 17:41:12,082{GMT}	INFO	[jepsen test runner] jepsen.core: Analysis complete
+2026-12-29 17:41:12,338{GMT}	INFO	[jepsen results] jepsen.store: Wrote /home/kernel/TF5/kit/store/txn-list-append/20261229T174040.647Z/results.edn
+2026-12-29 17:41:12,540{GMT}	INFO	[jepsen test runner] jepsen.core: {:perf {:latency-graph {:valid? true},
+        :rate-graph {:valid? true},
+        :valid? true},
+ :timeline {:valid? true},
+ :exceptions {:valid? true},
+ :stats {:valid? true,
+         :count 219,
+         :ok-count 194,
+         :fail-count 25,
+         :info-count 0,
+         :by-f {:txn {:valid? true,
+                      :count 219,
+                      :ok-count 194,
+                      :fail-count 25,
+                      :info-count 0}}},
+ :availability {:valid? true, :ok-fraction 0.88584477},
+ :net {:all {:send-count 2242,
+             :recv-count 2242,
+             :msg-count 2242,
+             :msgs-per-op 10.237443},
+       :clients {:send-count 444, :recv-count 444, :msg-count 444},
+       :servers {:send-count 1798,
+                 :recv-count 1798,
+                 :msg-count 1798,
+                 :msgs-per-op 8.210046},
+       :valid? true},
+ :workload {:valid? false,
+            :anomaly-types (:G-nonadjacent-item
+                            :G0
+                            :G0-realtime
+                            :cycle-search-timeout
+                            :incompatible-order),
+            :anomalies {:G-nonadjacent-item [{:cycle [#jepsen.history.Op{:index 159,
+                                                                         :time 7441770906,
+                                                                         :type :ok,
+                                                                         :process 2,
+                                                                         :f :txn,
+                                                                         :value [[:r
+                                                                                  6
+                                                                                  [2
+                                                                                   3
+                                                                                   4
+                                                                                   5
+                                                                                   6]]
+                                                                                 [:r
+                                                                                  6
+                                                                                  [2
+                                                                                   3
+                                                                                   4
+                                                                                   5
+                                                                                   6]]
+                                                                                 [:r
+                                                                                  11
+                                                                                  [1
+                                                                                   2
+                                                                                   3
+                                                                                   4
+                                                                                   5
+                                                                                   6
+                                                                                   9
+                                                                                   12]]]}
+                                                      #jepsen.history.Op{:index 183,
+                                                                         :time 8362769638,
+                                                                         :type :ok,
+                                                                         :process 1,
+                                                                         :f :txn,
+                                                                         :value [[:append
+                                                                                  11
+                                                                                  14]
+                                                                                 [:append
+                                                                                  5
+                                                                                  2]
+                                                                                 [:append
+                                                                                  12
+                                                                                  14]
+                                                                                 [:append
+                                                                                  11
+                                                                                  15]]}
+                                                      #jepsen.history.Op{:index 194,
+                                                                         :time 9079272855,
+                                                                         :type :ok,
+                                                                         :process 5,
+                                                                         :f :txn,
+                                                                         :value [[:append
+                                                                                  11
+                                                                                  16]
+                                                                                 [:r
+                                                                                  12
+                                                                                  [1
+                                                                                   2
+                                                                                   3
+                                                                                   4
+                                                                                   5
+                                                                                   6
+                                                                                   7
+                                                                                   8
+                                                                                   9
+                                                                                   10
+                                                                                   11
+                                                                                   12
+                                                                                   13
+                                                                                   14
+                                                                                   15
+                                                                                   16]]
+                                                                                 [:r
+                                                                                  7
+                                                                                  [1
+                                                                                   2
+                                                                                   3
+                                                                                   4
+                                                                                   5
+                                                                                   6
+                                                                                   7
+                                                                                   8
+                                                                                   10
+                                                                                   11]]
+                                                                                 [:r
+                                                                                  12
+                                                                                  [1
+                                                                                   2
+                                                                                   3
+                                                                                   4
+                                                                                   5
+                                                                                   6
+                                                                                   7
+                                                                                   8
+                                                                                   9
+                                                                                   10
+                                                                                   11
+                                                                                   12
+                                                                                   13
+                                                                                   14
+                                                                                   15
+                                                                                   16]]]}
+                                                      #jepsen.history.Op{:index 144,
+                                                                         :time 6851309449,
+                                                                         :type :ok,
+                                                                         :process 1,
+                                                                         :f :txn,
+                                                                         :value [[:append
+                                                                                  11
+                                                                                  8]
+                                                                                 [:r
+                                                                                  12
+                                                                                  [1
+                                                                                   2]]]}
+                                                      #jepsen.history.Op{:index 146,
+                                                                         :time 7019454384,
+                                                                         :type :ok,
+                                                                         :process 2,
+                                                                         :f :txn,
+                                                                         :value [[:append
+                                                                                  11
+                                                                                  9]
+                                                                                 [:r
+                                                                                  12
+                                                                                  [1
+                                                                                   2]]
+                                                                                 [:append
+                                                                                  12
+                                                                                  3]]}
+                                                      #jepsen.history.Op{:index 149,
+                                                                         :time 7065930773,
+                                                                         :type :ok,
+                                                                         :process 4,
+                                                                         :f :txn,
+                                                                         :value [[:append
+                                                                                  11
+                                                                                  12]
+                                                                                 [:append
+                                                                                  12
+                                                                                  4]
+                                                                                 [:append
+                                                                                  12
+                                                                                  5]
+                                                                                 [:append
+                                                                                  3
+                                                                                  2]]}
+                                                      #jepsen.history.Op{:index 159,
+                                                                         :time 7441770906,
+                                                                         :type :ok,
+                                                                         :process 2,
+                                                                         :f :txn,
+                                                                         :value [[:r
+                                                                                  6
+                                                                                  [2
+                                                                                   3
+                                                                                   4
+                                                                                   5
+                                                                                   6]]
+                                                                                 [:r
+                                                                                  6
+                                                                                  [2
+                                                                                   3
+                                                                                   4
+                                                                                   5
+                                                                                   6]]
+                                                                                 [:r
+                                                                                  11
+                                                                                  [1
+                                                                                   2
+                                                                                   3
+                                                                                   4
+                                                                                   5
+                                                                                   6
+                                                                                   9
+                                                                                   12]]]}],
+                                              :steps ({:type :rw,
+                                                       :key 11,
+                                                       :value 12,
+                                                       :value' 14,
+                                                       :a-mop-index 2,
+                                                       :b-mop-index 0}
+                                                      {:type :ww,
+                                                       :key 11,
+                                                       :value 15,
+                                                       :value' 16,
+                                                       :a-mop-index 3,
+                                                       :b-mop-index 0}
+                                                      {:type :ww,
+                                                       :key 11,
+                                                       :value 16,
+                                                       :value' 8,
+                                                       :a-mop-index 0,
+                                                       :b-mop-index 0}
+                                                      {:type :rw,
+                                                       :key 12,
+                                                       :value 2,
+                                                       :value' 3,
+                                                       :a-mop-index 1,
+                                                       :b-mop-index 2}
+                                                      {:type :ww,
+                                                       :key 11,
+                                                       :value 9,
+                                                       :value' 12,
+                                                       :a-mop-index 0,
+                                                       :b-mop-index 0}
+                                                      {:type :wr,
+                                                       :key 11,
+                                                       :value 12,
+                                                       :a-mop-index 0,
+                                                       :b-mop-index 2}),
+                                              :type :G-nonadjacent-item}],
+                        :G0 [{:cycle [#jepsen.history.Op{:index 260,
+                                                         :time 11642407330,
+                                                         :type :ok,
+                                                         :process 4,
+                                                         :f :txn,
+                                                         :value [[:append
+                                                                  6
+                                                                  10]
+                                                                 [:append
+                                                                  14
+                                                                  4]]}
+                                      #jepsen.history.Op{:index 289,
+                                                         :time 12766367472,
+                                                         :type :ok,
+                                                         :process 4,
+                                                         :f :txn,
+                                                         :value [[:r
+                                                                  16
+                                                                  [1
+                                                                   4
+                                                                   5
+                                                                   6
+                                                                   7
+                                                                   10
+                                                                   11
+                                                                   12]]
+                                                                 [:append
+                                                                  16
+                                                                  13]
+                                                                 [:append
+                                                                  14
+                                                                  6]
+                                                                 [:r
+                                                                  14
+                                                                  [1
+                                                                   2
+                                                                   3
+                                                                   4
+                                                                   6]]]}
+                                      #jepsen.history.Op{:index 291,
+                                                         :time 12969498025,
+                                                         :type :ok,
+                                                         :process 5,
+                                                         :f :txn,
+                                                         :value [[:append
+                                                                  16
+                                                                  14]]}
+                                      #jepsen.history.Op{:index 247,
+                                                         :time 11079511662,
+                                                         :type :ok,
+                                                         :process 4,
+                                                         :f :txn,
+                                                         :value [[:append
+                                                                  6
+                                                                  8]
+                                                                 [:append
+                                                                  16
+                                                                  2]]}
+                                      #jepsen.history.Op{:index 259,
+                                                         :time 11641094233,
+                                                         :type :ok,
+                                                         :process 2,
+                                                         :f :txn,
+                                                         :value [[:append
+                                                                  15
+                                                                  2]
+                                                                 [:append
+                                                                  16
+                                                                  6]
+                                                                 [:append
+                                                                  6
+                                                                  9]
+                                                                 [:append
+                                                                  16
+                                                                  7]]}
+                                      #jepsen.history.Op{:index 260,
+                                                         :time 11642407330,
+                                                         :type :ok,
+                                                         :process 4,
+                                                         :f :txn,
+                                                         :value [[:append
+                                                                  6
+                                                                  10]
+                                                                 [:append
+                                                                  14
+                                                                  4]]}],
+                              :steps ({:type :ww,
+                                       :key 14,
+                                       :value 4,
+                                       :value' 6,
+                                       :a-mop-index 1,
+                                       :b-mop-index 2}
+                                      {:type :ww,
+                                       :key 16,
+                                       :value 13,
+                                       :value' 14,
+                                       :a-mop-index 1,
+                                       :b-mop-index 0}
+                                      {:type :ww,
+                                       :key 16,
+                                       :value 14,
+                                       :value' 2,
+                                       :a-mop-index 0,
+                                       :b-mop-index 1}
+                                      {:type :ww,
+                                       :key 6,
+                                       :value 8,
+                                       :value' 9,
+                                       :a-mop-index 0,
+                                       :b-mop-index 2}
+                                      {:type :ww,
+                                       :key 6,
+                                       :value 9,
+                                       :value' 10,
+                                       :a-mop-index 2,
+                                       :b-mop-index 0}),
+                              :type :G0}],
+                        :G0-realtime [{:cycle [#jepsen.history.Op{:index 56,
+                                                                  :time 2649862585,
+                                                                  :type :ok,
+                                                                  :process 1,
+                                                                  :f :txn,
+                                                                  :value [[:r
+                                                                           8
+                                                                           [6
+                                                                            7
+                                                                            8
+                                                                            9]]
+                                                                          [:append
+                                                                           8
+                                                                           10]]}
+                                               #jepsen.history.Op{:index 72,
+                                                                  :time 3363517946,
+                                                                  :type :ok,
+                                                                  :process 0,
+                                                                  :f :txn,
+                                                                  :value [[:append
+                                                                           8
+                                                                           11]]}
+                                               #jepsen.history.Op{:index 78,
+                                                                  :time 3517002228,
+                                                                  :type :ok,
+                                                                  :process 3,
+                                                                  :f :txn,
+                                                                  :value [[:append
+                                                                           8
+                                                                           13]]}
+                                               #jepsen.history.Op{:index 76,
+                                                                  :time 3466083065,
+                                                                  :type :ok,
+                                                                  :process 2,
+                                                                  :f :txn,
+                                                                  :value [[:append
+                                                                           8
+                                                                           12]]}
+                                               #jepsen.history.Op{:index 79,
+                                                                  :time 3518725757,
+                                                                  :type :ok,
+                                                                  :process 4,
+                                                                  :f :txn,
+                                                                  :value [[:append
+                                                                           9
+                                                                           16]
+                                                                          [:append
+                                                                           6
+                                                                           4]
+                                                                          [:r
+                                                                           9
+                                                                           [2
+                                                                            6
+                                                                            7
+                                                                            8
+                                                                            9
+                                                                            10
+                                                                            11
+                                                                            12
+                                                                            14
+                                                                            15
+                                                                            16]]
+                                                                          [:r
+                                                                           9
+                                                                           [2
+                                                                            6
+                                                                            7
+                                                                            8
+                                                                            9
+                                                                            10
+                                                                            11
+                                                                            12
+                                                                            14
+                                                                            15
+                                                                            16]]]}
+                                               #jepsen.history.Op{:index 51,
+                                                                  :time 2445251802,
+                                                                  :type :ok,
+                                                                  :process 4,
+                                                                  :f :txn,
+                                                                  :value [[:append
+                                                                           9
+                                                                           13]]}
+                                               #jepsen.history.Op{:index 56,
+                                                                  :time 2649862585,
+                                                                  :type :ok,
+                                                                  :process 1,
+                                                                  :f :txn,
+                                                                  :value [[:r
+                                                                           8
+                                                                           [6
+                                                                            7
+                                                                            8
+                                                                            9]]
+                                                                          [:append
+                                                                           8
+                                                                           10]]}],
+                                       :steps ({:type :ww,
+                                                :key 8,
+                                                :value 10,
+                                                :value' 11,
+                                                :a-mop-index 1,
+                                                :b-mop-index 0}
+                                               {:type :ww,
+                                                :key 8,
+                                                :value 11,
+                                                :value' 13,
+                                                :a-mop-index 0,
+                                                :b-mop-index 0}
+                                               {:type :ww,
+                                                :key 8,
+                                                :value 13,
+                                                :value' 12,
+                                                :a-mop-index 0,
+                                                :b-mop-index 0}
+                                               {:type :realtime,
+                                                :a' #jepsen.history.Op{:index 76,
+                                                                       :time 3466083065,
+                                                                       :type :ok,
+                                                                       :process 2,
+                                                                       :f :txn,
+                                                                       :value [[:append
+                                                                                8
+                                                                                12]]},
+                                                :b #jepsen.history.Op{:index 77,
+                                                                      :time 3481685232,
+                                                                      :type :invoke,
+                                                                      :process 4,
+                                                                      :f :txn,
+                                                                      :value [[:append
+                                                                               9
+                                                                               16]
+                                                                              [:append
+                                                                               6
+                                                                               4]
+                                                                              [:r
+                                                                               9
+                                                                               nil]
+                                                                              [:r
+                                                                               9
+                                                                               nil]]}}
+                                               {:type :ww,
+                                                :key 9,
+                                                :value 16,
+                                                :value' 13,
+                                                :a-mop-index 0,
+                                                :b-mop-index 0}
+                                               {:type :realtime,
+                                                :a' #jepsen.history.Op{:index 51,
+                                                                       :time 2445251802,
+                                                                       :type :ok,
+                                                                       :process 4,
+                                                                       :f :txn,
+                                                                       :value [[:append
+                                                                                9
+                                                                                13]]},
+                                                :b #jepsen.history.Op{:index 55,
+                                                                      :time 2642299199,
+                                                                      :type :invoke,
+                                                                      :process 1,
+                                                                      :f :txn,
+                                                                      :value [[:r
+                                                                               8
+                                                                               nil]
+                                                                              [:append
+                                                                               8
+                                                                               10]]}}),
+                                       :type :G0-realtime}],
+                        :cycle-search-timeout [{:type :cycle-search-timeout,
+                                                :anomaly-spec-type :G-single-item-process,
+                                                :does-not-contain (:G-single-item),
+                                                :scc-size 173}],
+                        :incompatible-order ({:key 13,
+                                              :values [[1
+                                                        3
+                                                        4
+                                                        5
+                                                        6
+                                                        7
+                                                        8
+                                                        12
+                                                        14]
+                                                       [1
+                                                        3
+                                                        4
+                                                        5
+                                                        6
+                                                        7
+                                                        8
+                                                        12
+                                                        13]]})},
+            :not #{:read-uncommitted},
+            :also-not #{:causal-cerone
+                        :consistent-view
+                        :cursor-stability
+                        :forward-consistent-view
+                        :monotonic-atomic-view
+                        :monotonic-snapshot-read
+                        :monotonic-view
+                        :parallel-snapshot-isolation
+                        :prefix
+                        :read-atomic
+                        :read-committed
+                        :repeatable-read
+                        :serializable
+                        :snapshot-isolation
+                        :strong-read-committed
+                        :strong-read-uncommitted
+                        :strong-serializable
+                        :strong-session-read-committed
+                        :strong-session-read-uncommitted
+                        :strong-session-serializable
+                        :strong-session-snapshot-isolation
+                        :strong-snapshot-isolation
+                        :update-atomic
+                        :update-serializable}},
+ :valid? false}
+
+
+Analysis invalid! (ﾉಥ益ಥ）ﾉ ┻━┻

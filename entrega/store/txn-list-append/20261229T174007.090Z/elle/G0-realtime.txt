@@ -1,0 +1,10 @@
+G0-realtime #0
+Let:
+  T1 = {:index 241, :time 11796498625, :type :ok, :process 1, :f :txn, :value [[:append 7 13] [:r 14 [1 2 3 4 6 7]] [:append 16 6] [:r 14 [1 2 3 4 6 7]]]}
+  T2 = {:index 244, :time 11897005734, :type :ok, :process 2, :f :txn, :value [[:r 14 [1 2 3 4 6 7]] [:append 7 14]]}
+  T3 = {:index 268, :time 13431811344, :type :ok, :process 0, :f :txn, :value [[:r 7 [1 2 3 4 5 6 7 8 9 11 14]] [:append 7 15] [:r 16 [1 2 4 6 7 8 9 12 13 14 15]]]}
+
+Then:
+  - T1 < T2, because T1 completed at index 241, 0.015 seconds before the invocation of T2, at index 242.
+  - T2 < T3, because T3 appended 15 after T2 appended 14 to 7.
+  - However, T3 < T1, because T1 appended 13 after T3 appended 15 to 7: a contradiction!

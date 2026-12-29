@@ -1,0 +1,64 @@
+G-nonadjacent-item #0
+Let:
+  T1 = {:index 995, :time 10324746657, :type :ok, :process 5, :f :txn, :value [[:r 4 [1 2 3 4 5 6 7 8 9 10 11 12 13]] [:r 41 [1 2 3 4 5 6 7 8 11 12 13 14 15]] [:append 42 3] [:r 32 [1 2 3 4 5 6 9 10 11 12]]]}
+  T2 = {:index 1040, :time 10836888621, :type :ok, :process 5, :f :txn, :value [[:r 43 nil] [:append 42 14] [:append 43 1] [:append 32 13]]}
+  T3 = {:index 1042, :time 10888236494, :type :ok, :process 1, :f :txn, :value [[:append 43 2] [:r 42 [1 2 3 5 6 7 8 9 10 11 12 13 14]] [:append 32 14]]}
+  T4 = {:index 698, :time 7462245757, :type :ok, :process 5, :f :txn, :value [[:append 32 1] [:append 32 2] [:r 31 [1 2 3 4 5 6 7 8 9 10 11 12 13 14]]]}
+  T5 = {:index 695, :time 7412991565, :type :ok, :process 0, :f :txn, :value [[:append 30 6] [:append 31 15] [:r 31 [1 2 3 4 7 8 9 10 11 12 13 14 15]] [:append 31 16]]}
+  T6 = {:index 699, :time 7463385759, :type :ok, :process 0, :f :txn, :value [[:append 32 3] [:r 31 [1 2 3 4 7 8 9 10 11 12 13 14 15 16]] [:append 32 4]]}
+  T7 = {:index 755, :time 7922183395, :type :ok, :process 2, :f :txn, :value [[:r 32 [1 2 3 4]] [:append 32 5]]}
+  T8 = {:index 789, :time 8332290748, :type :ok, :process 3, :f :txn, :value [[:r 36 [1 3 5 6 7 8 9]] [:append 32 6]]}
+  T9 = {:index 836, :time 8791061381, :type :ok, :process 4, :f :txn, :value [[:append 36 15] [:r 37 [1 2 3 4 5 6 7 8 9 10 11 12 13]] [:append 4 12] [:r 32 [1 2 3 4 5 6]]]}
+  T10 = {:index 988, :time 10273675033, :type :ok, :process 1, :f :txn, :value [[:append 4 13] [:append 34 13] [:append 42 1]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 13 to 32.
+  - T2 < T3, because T3 appended 2 after T2 appended 1 to 43.
+  - T3 < T4, because T4 appended 1 after T3 appended 14 to 32.
+  - T4 < T5, because T4 did not observe T5's append of 15 to 31.
+  - T5 < T6, because T6 observed T5's append of 16 to key 31.
+  - T6 < T7, because T7 appended 5 after T6 appended 4 to 32.
+  - T7 < T8, because T8 appended 6 after T7 appended 5 to 32.
+  - T8 < T9, because T9 observed T8's append of 6 to key 32.
+  - T9 < T10, because T10 appended 13 after T9 appended 12 to 4.
+  - However, T10 < T1, because T1 appended 3 after T10 appended 1 to 42: a contradiction!
+
+
+G-nonadjacent-item #1
+Let:
+  T1 = {:index 350, :time 3830320262, :type :ok, :process 0, :f :txn, :value [[:r 19 [1 2 3 4 6 8 9 10 11]] [:r 19 [1 2 3 4 6 8 9 10 11]] [:r 21 [1 2 3]]]}
+  T2 = {:index 355, :time 3880623707, :type :ok, :process 2, :f :txn, :value [[:append 19 12]]}
+  T3 = {:index 356, :time 3881106972, :type :ok, :process 3, :f :txn, :value [[:r 19 [1 2 3 4 6 8 9 10 11 12]] [:r 5 [3]] [:append 19 13] [:r 20 [1]]]}
+  T4 = {:index 330, :time 3624861390, :type :ok, :process 4, :f :txn, :value [[:append 20 2] [:r 18 [1 2 3 4 5 6 8 9 10 11 13 14 15]] [:r 18 [1 2 3 4 5 6 8 9 10 11 13 14 15]] [:append 19 7]]}
+  T5 = {:index 332, :time 3625596958, :type :ok, :process 0, :f :txn, :value [[:append 19 8]]}
+  T6 = {:index 336, :time 3677175394, :type :ok, :process 0, :f :txn, :value [[:r 19 [1 2 3 4 6 8]] [:append 19 9]]}
+  T7 = {:index 339, :time 3727303631, :type :ok, :process 2, :f :txn, :value [[:r 5 [2 3]] [:append 19 10]]}
+  T8 = {:index 344, :time 3779324494, :type :ok, :process 3, :f :txn, :value [[:r 17 [1 2 3]] [:r 19 [1 2 3 4 6 8 9 10]] [:append 19 11]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 12 to 19.
+  - T2 < T3, because T3 observed T2's append of 12 to key 19.
+  - T3 < T4, because T3 did not observe T4's append of 2 to 20.
+  - T4 < T5, because T5 appended 8 after T4 appended 7 to 19.
+  - T5 < T6, because T6 appended 9 after T5 appended 8 to 19.
+  - T6 < T7, because T7 appended 10 after T6 appended 9 to 19.
+  - T7 < T8, because T8 appended 11 after T7 appended 10 to 19.
+  - However, T8 < T1, because T1 observed T8's append of 11 to key 19: a contradiction!
+
+
+G-nonadjacent-item #2
+Let:
+  T1 = {:index 1493, :time 15244173353, :type :ok, :process 0, :f :txn, :value [[:r 61 [1 2 3 4 5 8 9 10 11]] [:r 60 [1 2 3 4]] [:r 61 [1 2 3 4 5 8 9 10 11]] [:r 61 [1 2 3 4 5 8 9 10 11]]]}
+  T2 = {:index 1483, :time 15192239182, :type :ok, :process 4, :f :txn, :value [[:r 54 [1 2]] [:append 61 6] [:append 61 7] [:append 60 5]]}
+  T3 = {:index 1484, :time 15192449327, :type :ok, :process 5, :f :txn, :value [[:r 61 [1 2 3 4 5 6 7]]]}
+  T4 = {:index 1486, :time 15193479014, :type :ok, :process 0, :f :txn, :value [[:append 61 8]]}
+  T5 = {:index 1490, :time 15243153647, :type :ok, :process 1, :f :txn, :value [[:r 61 [1 2 3 4 5 6 7 8]] [:r 61 [1 2 3 4 5 6 7 8]] [:append 61 9] [:r 60 [1 2 3 4 5]]]}
+  T6 = {:index 1492, :time 15244111486, :type :ok, :process 3, :f :txn, :value [[:r 55 [1 2 3 4 5 6 7 8 9 10 11 12 13]] [:r 61 [1 2 3 4 5 8 9]] [:append 61 10] [:append 61 11]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 5 to 60.
+  - T2 < T3, because T3 observed T2's append of 7 to key 61.
+  - T3 < T4, because T3 did not observe T4's append of 8 to 61.
+  - T4 < T5, because T5 appended 9 after T4 appended 8 to 61.
+  - T5 < T6, because T6 appended 10 after T5 appended 9 to 61.
+  - However, T6 < T1, because T1 observed T6's append of 11 to key 61: a contradiction!

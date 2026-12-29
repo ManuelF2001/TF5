@@ -1,0 +1,8 @@
+G0-realtime #0
+Let:
+  T1 = {:index 340, :time 16458987848, :type :ok, :process 1, :f :txn, :value [[:append 18 9] [:r 6 [1 2 3 4 5 6 7 8 9 10]] [:append 18 10] [:r 18 [1 2 3 4 5 6 7 8 9 10]]]}
+  T2 = {:index 343, :time 16562245001, :type :ok, :process 3, :f :txn, :value [[:append 18 13] [:append 18 14]]}
+
+Then:
+  - T1 < T2, because T1 completed at index 340, 0.076 seconds before the invocation of T2, at index 342.
+  - However, T2 < T1, because T1 appended 9 after T2 appended 14 to 18: a contradiction!

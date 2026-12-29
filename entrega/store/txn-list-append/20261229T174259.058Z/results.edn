@@ -1,0 +1,846 @@
+{:perf {:latency-graph {:valid? true},
+        :rate-graph {:valid? true},
+        :valid? true},
+ :timeline {:valid? true},
+ :exceptions {:valid? true},
+ :stats {:valid? true,
+         :count 221,
+         :ok-count 193,
+         :fail-count 28,
+         :info-count 0,
+         :by-f {:txn {:valid? true,
+                      :count 221,
+                      :ok-count 193,
+                      :fail-count 28,
+                      :info-count 0}}},
+ :availability {:valid? true, :ok-fraction 0.8733032},
+ :net {:all {:send-count 2252,
+             :recv-count 2252,
+             :msg-count 2252,
+             :msgs-per-op 10.190045},
+       :clients {:send-count 448, :recv-count 448, :msg-count 448},
+       :servers {:send-count 1804,
+                 :recv-count 1804,
+                 :msg-count 1804,
+                 :msgs-per-op 8.162896},
+       :valid? true},
+ :workload {:valid? false,
+            :anomaly-types (:G-single-item-realtime :G2-item),
+            :anomalies {:G-single-item-realtime [{:cycle [#jepsen.history.Op{:index 326,
+                                                                             :time 15384205423,
+                                                                             :type :ok,
+                                                                             :process 1,
+                                                                             :f :txn,
+                                                                             :value [[:r
+                                                                                      18
+                                                                                      [1
+                                                                                       2
+                                                                                       3
+                                                                                       4
+                                                                                       5
+                                                                                       6
+                                                                                       7
+                                                                                       8
+                                                                                       9
+                                                                                       10
+                                                                                       11
+                                                                                       12
+                                                                                       13
+                                                                                       14
+                                                                                       15]]]}
+                                                          #jepsen.history.Op{:index 323,
+                                                                             :time 15283288853,
+                                                                             :type :ok,
+                                                                             :process 0,
+                                                                             :f :txn,
+                                                                             :value [[:r
+                                                                                      6
+                                                                                      [1
+                                                                                       2
+                                                                                       3
+                                                                                       4
+                                                                                       5
+                                                                                       6
+                                                                                       7
+                                                                                       8
+                                                                                       9
+                                                                                       10
+                                                                                       11
+                                                                                       12
+                                                                                       13
+                                                                                       14
+                                                                                       15]]
+                                                                                     [:append
+                                                                                      17
+                                                                                      7]
+                                                                                     [:append
+                                                                                      18
+                                                                                      16]]}
+                                                          #jepsen.history.Op{:index 326,
+                                                                             :time 15384205423,
+                                                                             :type :ok,
+                                                                             :process 1,
+                                                                             :f :txn,
+                                                                             :value [[:r
+                                                                                      18
+                                                                                      [1
+                                                                                       2
+                                                                                       3
+                                                                                       4
+                                                                                       5
+                                                                                       6
+                                                                                       7
+                                                                                       8
+                                                                                       9
+                                                                                       10
+                                                                                       11
+                                                                                       12
+                                                                                       13
+                                                                                       14
+                                                                                       15]]]}],
+                                                  :steps ({:type :rw,
+                                                           :key 18,
+                                                           :value 15,
+                                                           :value' 16,
+                                                           :a-mop-index 0,
+                                                           :b-mop-index 2}
+                                                          {:type :realtime,
+                                                           :a' #jepsen.history.Op{:index 323,
+                                                                                  :time 15283288853,
+                                                                                  :type :ok,
+                                                                                  :process 0,
+                                                                                  :f :txn,
+                                                                                  :value [[:r
+                                                                                           6
+                                                                                           [1
+                                                                                            2
+                                                                                            3
+                                                                                            4
+                                                                                            5
+                                                                                            6
+                                                                                            7
+                                                                                            8
+                                                                                            9
+                                                                                            10
+                                                                                            11
+                                                                                            12
+                                                                                            13
+                                                                                            14
+                                                                                            15]]
+                                                                                          [:append
+                                                                                           17
+                                                                                           7]
+                                                                                          [:append
+                                                                                           18
+                                                                                           16]]},
+                                                           :b #jepsen.history.Op{:index 324,
+                                                                                 :time 15317905826,
+                                                                                 :type :invoke,
+                                                                                 :process 1,
+                                                                                 :f :txn,
+                                                                                 :value [[:r
+                                                                                          18
+                                                                                          nil]]}}),
+                                                  :type :G-single-item-realtime}
+                                                 {:cycle [#jepsen.history.Op{:index 381,
+                                                                             :time 17841775596,
+                                                                             :type :ok,
+                                                                             :process 2,
+                                                                             :f :txn,
+                                                                             :value [[:append
+                                                                                      6
+                                                                                      16]
+                                                                                     [:r
+                                                                                      19
+                                                                                      [1
+                                                                                       2
+                                                                                       3
+                                                                                       4
+                                                                                       5
+                                                                                       6
+                                                                                       7
+                                                                                       9]]
+                                                                                     [:r
+                                                                                      3
+                                                                                      [1
+                                                                                       2]]
+                                                                                     [:r
+                                                                                      19
+                                                                                      [1
+                                                                                       2
+                                                                                       3
+                                                                                       4
+                                                                                       5
+                                                                                       6
+                                                                                       7
+                                                                                       9]]]}
+                                                          #jepsen.history.Op{:index 378,
+                                                                             :time 17740669522,
+                                                                             :type :ok,
+                                                                             :process 0,
+                                                                             :f :txn,
+                                                                             :value [[:r
+                                                                                      21
+                                                                                      [1
+                                                                                       2
+                                                                                       3]]
+                                                                                     [:append
+                                                                                      19
+                                                                                      11]
+                                                                                     [:r
+                                                                                      20
+                                                                                      [1]]
+                                                                                     [:r
+                                                                                      19
+                                                                                      [1
+                                                                                       2
+                                                                                       3
+                                                                                       4
+                                                                                       5
+                                                                                       6
+                                                                                       7
+                                                                                       9
+                                                                                       11]]]}
+                                                          #jepsen.history.Op{:index 381,
+                                                                             :time 17841775596,
+                                                                             :type :ok,
+                                                                             :process 2,
+                                                                             :f :txn,
+                                                                             :value [[:append
+                                                                                      6
+                                                                                      16]
+                                                                                     [:r
+                                                                                      19
+                                                                                      [1
+                                                                                       2
+                                                                                       3
+                                                                                       4
+                                                                                       5
+                                                                                       6
+                                                                                       7
+                                                                                       9]]
+                                                                                     [:r
+                                                                                      3
+                                                                                      [1
+                                                                                       2]]
+                                                                                     [:r
+                                                                                      19
+                                                                                      [1
+                                                                                       2
+                                                                                       3
+                                                                                       4
+                                                                                       5
+                                                                                       6
+                                                                                       7
+                                                                                       9]]]}],
+                                                  :steps ({:type :rw,
+                                                           :key 19,
+                                                           :value 9,
+                                                           :value' 11,
+                                                           :a-mop-index 1,
+                                                           :b-mop-index 1}
+                                                          {:type :realtime,
+                                                           :a' #jepsen.history.Op{:index 378,
+                                                                                  :time 17740669522,
+                                                                                  :type :ok,
+                                                                                  :process 0,
+                                                                                  :f :txn,
+                                                                                  :value [[:r
+                                                                                           21
+                                                                                           [1
+                                                                                            2
+                                                                                            3]]
+                                                                                          [:append
+                                                                                           19
+                                                                                           11]
+                                                                                          [:r
+                                                                                           20
+                                                                                           [1]]
+                                                                                          [:r
+                                                                                           19
+                                                                                           [1
+                                                                                            2
+                                                                                            3
+                                                                                            4
+                                                                                            5
+                                                                                            6
+                                                                                            7
+                                                                                            9
+                                                                                            11]]]},
+                                                           :b #jepsen.history.Op{:index 379,
+                                                                                 :time 17744094209,
+                                                                                 :type :invoke,
+                                                                                 :process 2,
+                                                                                 :f :txn,
+                                                                                 :value [[:append
+                                                                                          6
+                                                                                          16]
+                                                                                         [:r
+                                                                                          19
+                                                                                          nil]
+                                                                                         [:r
+                                                                                          3
+                                                                                          nil]
+                                                                                         [:r
+                                                                                          19
+                                                                                          nil]]}}),
+                                                  :type :G-single-item-realtime}
+                                                 {:cycle [#jepsen.history.Op{:index 80,
+                                                                             :time 3006781553,
+                                                                             :type :ok,
+                                                                             :process 4,
+                                                                             :f :txn,
+                                                                             :value [[:r
+                                                                                      10
+                                                                                      [1
+                                                                                       2
+                                                                                       5
+                                                                                       6
+                                                                                       7]]
+                                                                                     [:r
+                                                                                      10
+                                                                                      [1
+                                                                                       2
+                                                                                       5
+                                                                                       6
+                                                                                       7]]]}
+                                                          #jepsen.history.Op{:index 77,
+                                                                             :time 2905443930,
+                                                                             :type :ok,
+                                                                             :process 3,
+                                                                             :f :txn,
+                                                                             :value [[:append
+                                                                                      10
+                                                                                      8]]}
+                                                          #jepsen.history.Op{:index 80,
+                                                                             :time 3006781553,
+                                                                             :type :ok,
+                                                                             :process 4,
+                                                                             :f :txn,
+                                                                             :value [[:r
+                                                                                      10
+                                                                                      [1
+                                                                                       2
+                                                                                       5
+                                                                                       6
+                                                                                       7]]
+                                                                                     [:r
+                                                                                      10
+                                                                                      [1
+                                                                                       2
+                                                                                       5
+                                                                                       6
+                                                                                       7]]]}],
+                                                  :steps ({:type :rw,
+                                                           :key 10,
+                                                           :value 7,
+                                                           :value' 8,
+                                                           :a-mop-index 0,
+                                                           :b-mop-index 0}
+                                                          {:type :realtime,
+                                                           :a' #jepsen.history.Op{:index 77,
+                                                                                  :time 2905443930,
+                                                                                  :type :ok,
+                                                                                  :process 3,
+                                                                                  :f :txn,
+                                                                                  :value [[:append
+                                                                                           10
+                                                                                           8]]},
+                                                           :b #jepsen.history.Op{:index 78,
+                                                                                 :time 2928670578,
+                                                                                 :type :invoke,
+                                                                                 :process 4,
+                                                                                 :f :txn,
+                                                                                 :value [[:r
+                                                                                          10
+                                                                                          nil]
+                                                                                         [:r
+                                                                                          10
+                                                                                          nil]]}}),
+                                                  :type :G-single-item-realtime}
+                                                 {:cycle [#jepsen.history.Op{:index 135,
+                                                                             :time 5104982346,
+                                                                             :type :ok,
+                                                                             :process 4,
+                                                                             :f :txn,
+                                                                             :value [[:r
+                                                                                      12
+                                                                                      [1
+                                                                                       2
+                                                                                       3]]]}
+                                                          #jepsen.history.Op{:index 132,
+                                                                             :time 5004238965,
+                                                                             :type :ok,
+                                                                             :process 3,
+                                                                             :f :txn,
+                                                                             :value [[:append
+                                                                                      12
+                                                                                      4]
+                                                                                     [:append
+                                                                                      12
+                                                                                      5]]}
+                                                          #jepsen.history.Op{:index 135,
+                                                                             :time 5104982346,
+                                                                             :type :ok,
+                                                                             :process 4,
+                                                                             :f :txn,
+                                                                             :value [[:r
+                                                                                      12
+                                                                                      [1
+                                                                                       2
+                                                                                       3]]]}],
+                                                  :steps ({:type :rw,
+                                                           :key 12,
+                                                           :value 3,
+                                                           :value' 4,
+                                                           :a-mop-index 0,
+                                                           :b-mop-index 0}
+                                                          {:type :realtime,
+                                                           :a' #jepsen.history.Op{:index 132,
+                                                                                  :time 5004238965,
+                                                                                  :type :ok,
+                                                                                  :process 3,
+                                                                                  :f :txn,
+                                                                                  :value [[:append
+                                                                                           12
+                                                                                           4]
+                                                                                          [:append
+                                                                                           12
+                                                                                           5]]},
+                                                           :b #jepsen.history.Op{:index 134,
+                                                                                 :time 5012512052,
+                                                                                 :type :invoke,
+                                                                                 :process 4,
+                                                                                 :f :txn,
+                                                                                 :value [[:r
+                                                                                          12
+                                                                                          nil]]}}),
+                                                  :type :G-single-item-realtime}
+                                                 {:cycle [#jepsen.history.Op{:index 289,
+                                                                             :time 13235646910,
+                                                                             :type :ok,
+                                                                             :process 4,
+                                                                             :f :txn,
+                                                                             :value [[:r
+                                                                                      17
+                                                                                      [1
+                                                                                       2]]]}
+                                                          #jepsen.history.Op{:index 287,
+                                                                             :time 13134345872,
+                                                                             :type :ok,
+                                                                             :process 3,
+                                                                             :f :txn,
+                                                                             :value [[:append
+                                                                                      6
+                                                                                      15]
+                                                                                     [:append
+                                                                                      17
+                                                                                      3]
+                                                                                     [:append
+                                                                                      18
+                                                                                      1]]}
+                                                          #jepsen.history.Op{:index 289,
+                                                                             :time 13235646910,
+                                                                             :type :ok,
+                                                                             :process 4,
+                                                                             :f :txn,
+                                                                             :value [[:r
+                                                                                      17
+                                                                                      [1
+                                                                                       2]]]}],
+                                                  :steps ({:type :rw,
+                                                           :key 17,
+                                                           :value 2,
+                                                           :value' 3,
+                                                           :a-mop-index 0,
+                                                           :b-mop-index 1}
+                                                          {:type :realtime,
+                                                           :a' #jepsen.history.Op{:index 287,
+                                                                                  :time 13134345872,
+                                                                                  :type :ok,
+                                                                                  :process 3,
+                                                                                  :f :txn,
+                                                                                  :value [[:append
+                                                                                           6
+                                                                                           15]
+                                                                                          [:append
+                                                                                           17
+                                                                                           3]
+                                                                                          [:append
+                                                                                           18
+                                                                                           1]]},
+                                                           :b #jepsen.history.Op{:index 288,
+                                                                                 :time 13147468194,
+                                                                                 :type :invoke,
+                                                                                 :process 4,
+                                                                                 :f :txn,
+                                                                                 :value [[:r
+                                                                                          17
+                                                                                          nil]]}}),
+                                                  :type :G-single-item-realtime}],
+                        :G2-item [{:cycle [#jepsen.history.Op{:index 61,
+                                                              :time 2495527594,
+                                                              :type :ok,
+                                                              :process 1,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       8
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7]]
+                                                                      [:r
+                                                                       8
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7]]
+                                                                      [:append
+                                                                       10
+                                                                       1]
+                                                                      [:append
+                                                                       10
+                                                                       2]]}
+                                           #jepsen.history.Op{:index 58,
+                                                              :time 2445687240,
+                                                              :type :ok,
+                                                              :process 0,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       9
+                                                                       [2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        8
+                                                                        9
+                                                                        10
+                                                                        11
+                                                                        12
+                                                                        13
+                                                                        14
+                                                                        15
+                                                                        16]]
+                                                                      [:r
+                                                                       5
+                                                                       nil]
+                                                                      [:r
+                                                                       6
+                                                                       nil]
+                                                                      [:append
+                                                                       8
+                                                                       8]]}
+                                           #jepsen.history.Op{:index 66,
+                                                              :time 2547044215,
+                                                              :type :ok,
+                                                              :process 2,
+                                                              :f :txn,
+                                                              :value [[:append
+                                                                       5
+                                                                       1]
+                                                                      [:r
+                                                                       10
+                                                                       nil]
+                                                                      [:append
+                                                                       7
+                                                                       9]]}
+                                           #jepsen.history.Op{:index 61,
+                                                              :time 2495527594,
+                                                              :type :ok,
+                                                              :process 1,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       8
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7]]
+                                                                      [:r
+                                                                       8
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7]]
+                                                                      [:append
+                                                                       10
+                                                                       1]
+                                                                      [:append
+                                                                       10
+                                                                       2]]}],
+                                   :steps ({:type :rw,
+                                            :key 8,
+                                            :value 7,
+                                            :value' 8,
+                                            :a-mop-index 0,
+                                            :b-mop-index 3}
+                                           {:type :rw,
+                                            :key 5,
+                                            :value :elle.list-append/init,
+                                            :value' 1,
+                                            :a-mop-index 1,
+                                            :b-mop-index 0}
+                                           {:type :rw,
+                                            :key 10,
+                                            :value :elle.list-append/init,
+                                            :value' 1,
+                                            :a-mop-index 1,
+                                            :b-mop-index 2}),
+                                   :type :G2-item}
+                                  {:cycle [#jepsen.history.Op{:index 10,
+                                                              :time 658286860,
+                                                              :type :ok,
+                                                              :process 4,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       8
+                                                                       nil]
+                                                                      [:r
+                                                                       9
+                                                                       nil]
+                                                                      [:append
+                                                                       8
+                                                                       1]
+                                                                      [:r
+                                                                       7
+                                                                       nil]]}
+                                           #jepsen.history.Op{:index 12,
+                                                              :time 709038124,
+                                                              :type :ok,
+                                                              :process 5,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       8
+                                                                       nil]
+                                                                      [:append
+                                                                       9
+                                                                       2]
+                                                                      [:r
+                                                                       8
+                                                                       nil]
+                                                                      [:r
+                                                                       9
+                                                                       [2]]]}
+                                           #jepsen.history.Op{:index 10,
+                                                              :time 658286860,
+                                                              :type :ok,
+                                                              :process 4,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       8
+                                                                       nil]
+                                                                      [:r
+                                                                       9
+                                                                       nil]
+                                                                      [:append
+                                                                       8
+                                                                       1]
+                                                                      [:r
+                                                                       7
+                                                                       nil]]}],
+                                   :steps ({:type :rw,
+                                            :key 9,
+                                            :value :elle.list-append/init,
+                                            :value' 2,
+                                            :a-mop-index 1,
+                                            :b-mop-index 1}
+                                           {:type :rw,
+                                            :key 8,
+                                            :value :elle.list-append/init,
+                                            :value' 1,
+                                            :a-mop-index 0,
+                                            :b-mop-index 2}),
+                                   :type :G2-item}
+                                  {:cycle [#jepsen.history.Op{:index 241,
+                                                              :time 10574654814,
+                                                              :type :ok,
+                                                              :process 1,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       14
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7
+                                                                        8
+                                                                        9
+                                                                        10
+                                                                        12]]
+                                                                      [:append
+                                                                       16
+                                                                       5]]}
+                                           #jepsen.history.Op{:index 240,
+                                                              :time 10524835902,
+                                                              :type :ok,
+                                                              :process 0,
+                                                              :f :txn,
+                                                              :value [[:append
+                                                                       14
+                                                                       13]
+                                                                      [:append
+                                                                       14
+                                                                       14]
+                                                                      [:r
+                                                                       16
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4]]
+                                                                      [:r
+                                                                       16
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4]]]}
+                                           #jepsen.history.Op{:index 241,
+                                                              :time 10574654814,
+                                                              :type :ok,
+                                                              :process 1,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       14
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7
+                                                                        8
+                                                                        9
+                                                                        10
+                                                                        12]]
+                                                                      [:append
+                                                                       16
+                                                                       5]]}],
+                                   :steps ({:type :rw,
+                                            :key 14,
+                                            :value 12,
+                                            :value' 13,
+                                            :a-mop-index 0,
+                                            :b-mop-index 0}
+                                           {:type :rw,
+                                            :key 16,
+                                            :value 4,
+                                            :value' 5,
+                                            :a-mop-index 2,
+                                            :b-mop-index 1}),
+                                   :type :G2-item}
+                                  {:cycle [#jepsen.history.Op{:index 210,
+                                                              :time 9143628047,
+                                                              :type :ok,
+                                                              :process 0,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       14
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7
+                                                                        8]]
+                                                                      [:append
+                                                                       15
+                                                                       13]]}
+                                           #jepsen.history.Op{:index 213,
+                                                              :time 9244830816,
+                                                              :type :ok,
+                                                              :process 2,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       15
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7
+                                                                        8
+                                                                        9
+                                                                        10
+                                                                        11
+                                                                        12]]
+                                                                      [:r
+                                                                       15
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7
+                                                                        8
+                                                                        9
+                                                                        10
+                                                                        11
+                                                                        12]]
+                                                                      [:r
+                                                                       15
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7
+                                                                        8
+                                                                        9
+                                                                        10
+                                                                        11
+                                                                        12]]
+                                                                      [:append
+                                                                       14
+                                                                       9]]}
+                                           #jepsen.history.Op{:index 210,
+                                                              :time 9143628047,
+                                                              :type :ok,
+                                                              :process 0,
+                                                              :f :txn,
+                                                              :value [[:r
+                                                                       14
+                                                                       [1
+                                                                        2
+                                                                        3
+                                                                        4
+                                                                        5
+                                                                        6
+                                                                        7
+                                                                        8]]
+                                                                      [:append
+                                                                       15
+                                                                       13]]}],
+                                   :steps ({:type :rw,
+                                            :key 14,
+                                            :value 8,
+                                            :value' 9,
+                                            :a-mop-index 0,
+                                            :b-mop-index 3}
+                                           {:type :rw,
+                                            :key 15,
+                                            :value 12,
+                                            :value' 13,
+                                            :a-mop-index 0,
+                                            :b-mop-index 1}),
+                                   :type :G2-item}]},
+            :not #{:repeatable-read :strong-snapshot-isolation},
+            :also-not #{:serializable
+                        :strong-serializable
+                        :strong-session-serializable}},
+ :valid? false}

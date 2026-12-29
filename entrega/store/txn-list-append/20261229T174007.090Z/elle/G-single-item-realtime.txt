@@ -1,0 +1,54 @@
+G-single-item-realtime #0
+Let:
+  T1 = {:index 34, :time 1519691530, :type :ok, :process 2, :f :txn, :value [[:r 7 [1 2]] [:append 9 10]]}
+  T2 = {:index 37, :time 1571301715, :type :ok, :process 4, :f :txn, :value [[:r 9 [3 4 6 7 10]]]}
+  T3 = {:index 39, :time 1672790742, :type :ok, :process 5, :f :txn, :value [[:append 8 5] [:r 8 [1 2 3 4 5]] [:r 7 [1 2]] [:append 9 11]]}
+  T4 = {:index 49, :time 2285273902, :type :ok, :process 3, :f :txn, :value [[:append 8 6] [:append 8 7] [:append 9 16]]}
+  T5 = {:index 31, :time 1419307565, :type :ok, :process 1, :f :txn, :value [[:append 9 8] [:append 9 9] [:r 8 [1 2 3 4]]]}
+
+Then:
+  - T1 < T2, because T2 observed T1's append of 10 to key 9.
+  - T2 < T3, because T2 did not observe T3's append of 11 to 9.
+  - T3 < T4, because T4 appended 6 after T3 appended 5 to 8.
+  - T4 < T5, because T5 appended 8 after T4 appended 16 to 9.
+  - However, T5 < T1, because T5 completed at index 31, 0.009 seconds before the invocation of T1, at index 32: a contradiction!
+
+
+G-single-item-realtime #1
+Let:
+  T1 = {:index 377, :time 18653551276, :type :ok, :process 0, :f :txn, :value [[:r 20 [1 2 3 4 6 7 9]] [:r 20 [1 2 3 4 6 7 9]]]}
+  T2 = {:index 379, :time 18756155588, :type :ok, :process 0, :f :txn, :value [[:r 2 [1 2]] [:append 20 10]]}
+  T3 = {:index 384, :time 19062438192, :type :ok, :process 2, :f :txn, :value [[:append 20 11] [:r 18 [1 2 5 6 7 8 9 10]] [:r 6 [1 2 3 4 5 6 7 8 9 10]]]}
+  T4 = {:index 367, :time 18088398865, :type :ok, :process 0, :f :txn, :value [[:r 5 [2 3 5 6 7 8]] [:append 19 13] [:append 20 8]]}
+  T5 = {:index 369, :time 18242423633, :type :ok, :process 2, :f :txn, :value [[:r 20 [1 2 3 4 6 7 9]]]}
+  T6 = {:index 371, :time 18395569244, :type :ok, :process 3, :f :txn, :value [[:r 20 [1 2 3 4 6 7 9]] [:r 20 [1 2 3 4 6 7 9]] [:append 18 10]]}
+  T7 = {:index 374, :time 18448283844, :type :ok, :process 4, :f :txn, :value [[:append 6 10]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 10 to 20.
+  - T2 < T3, because T3 appended 11 after T2 appended 10 to 20.
+  - T3 < T4, because T4 appended 8 after T3 appended 11 to 20.
+  - T4 < T5, because T4 completed at index 367, 0.072 seconds before the invocation of T5, at index 368.
+  - T5 < T6, because T5 completed at index 369, 0.077 seconds before the invocation of T6, at index 370.
+  - T6 < T7, because T6 completed at index 371, 0.032 seconds before the invocation of T7, at index 372.
+  - However, T7 < T1, because T7 completed at index 374, 0.124 seconds before the invocation of T1, at index 376: a contradiction!
+
+
+G-single-item-realtime #2
+Let:
+  T1 = {:index 377, :time 18653551276, :type :ok, :process 0, :f :txn, :value [[:r 20 [1 2 3 4 6 7 9]] [:r 20 [1 2 3 4 6 7 9]]]}
+  T2 = {:index 379, :time 18756155588, :type :ok, :process 0, :f :txn, :value [[:r 2 [1 2]] [:append 20 10]]}
+  T3 = {:index 384, :time 19062438192, :type :ok, :process 2, :f :txn, :value [[:append 20 11] [:r 18 [1 2 5 6 7 8 9 10]] [:r 6 [1 2 3 4 5 6 7 8 9 10]]]}
+  T4 = {:index 367, :time 18088398865, :type :ok, :process 0, :f :txn, :value [[:r 5 [2 3 5 6 7 8]] [:append 19 13] [:append 20 8]]}
+  T5 = {:index 369, :time 18242423633, :type :ok, :process 2, :f :txn, :value [[:r 20 [1 2 3 4 6 7 9]]]}
+  T6 = {:index 371, :time 18395569244, :type :ok, :process 3, :f :txn, :value [[:r 20 [1 2 3 4 6 7 9]] [:r 20 [1 2 3 4 6 7 9]] [:append 18 10]]}
+  T7 = {:index 374, :time 18448283844, :type :ok, :process 4, :f :txn, :value [[:append 6 10]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 10 to 20.
+  - T2 < T3, because T3 appended 11 after T2 appended 10 to 20.
+  - T3 < T4, because T4 appended 8 after T3 appended 11 to 20.
+  - T4 < T5, because T4 completed at index 367, 0.072 seconds before the invocation of T5, at index 368.
+  - T5 < T6, because T5 completed at index 369, 0.077 seconds before the invocation of T6, at index 370.
+  - T6 < T7, because T6 completed at index 371, 0.032 seconds before the invocation of T7, at index 372.
+  - However, T7 < T1, because T7 completed at index 374, 0.124 seconds before the invocation of T1, at index 376: a contradiction!

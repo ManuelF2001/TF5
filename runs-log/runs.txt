@@ -1,0 +1,14 @@
+active NONDET=0 rate=10: valid=yes ok=193  fail=8    info=0    msgs/op=8.905473 anomalies=-  20261229T173545.469Z
+active NONDET=0 rate=50: valid=yes ok=962  fail=17   info=0    msgs/op=2.7660878 anomalies=-  20261229T173620.447Z
+active NONDET=0.1 rate=50: valid=NO  ok=844  fail=128  info=0    msgs/op=2.7530863 anomalies=G-nonadjacent-item,G-nonadjacent-item-realtime,G-single-item,G-single-item-realtime,G0,G0-realtime,G1a,G1c,G1c-realtime,G2-item,cycle-search-timeout,dirty-update,incompatible-order  20261229T173655.185Z
+cert clean: valid=yes ok=161  fail=40   info=0    msgs/op=9.004975 anomalies=-  20261229T173819.949Z
+cert partition: valid=yes ok=116  fail=76   info=4    msgs/op=7.015306 anomalies=-  20261229T173852.739Z
+cert NONDET=0.1: valid=yes ok=156  fail=40   info=0    msgs/op=9.112245 anomalies=-  20261229T173928.209Z
+cert CERT=r run1: valid=NO  ok=178  fail=23   info=0    msgs/op=9.004975 anomalies=G-nonadjacent-item,G-single-item,G-single-item-realtime,G0,G0-realtime,G1c,G1c-realtime,incompatible-order  20261229T174007.090Z
+cert CERT=r run2: valid=NO  ok=194  fail=25   info=0    msgs/op=8.210046 anomalies=G-nonadjacent-item,G0,G0-realtime,cycle-search-timeout,incompatible-order  20261229T174040.647Z
+cert CERT=r run3: valid=NO  ok=183  fail=27   info=0    msgs/op=8.495238 anomalies=G-single-item,G-single-item-realtime,G0,G0-realtime,G1c-realtime,incompatible-order  20261229T174120.343Z
+cert CERT=w run1: valid=NO  ok=172  fail=23   info=0    msgs/op=9.005128 anomalies=G-single-item-realtime,G2-item  20261229T174154.094Z
+cert CERT=w run2: valid=NO  ok=176  fail=18   info=0    msgs/op=9.268042 anomalies=G-single-item-realtime,G2-item  20261229T174226.890Z
+cert CERT=w run3: valid=NO  ok=193  fail=28   info=0    msgs/op=8.162896 anomalies=G-single-item-realtime,G2-item  20261229T174259.058Z
+cert NONDET=0 rate=50: valid=yes ok=515  fail=456  info=0    msgs/op=2.7497425 anomalies=-  20261229T174408.839Z
+cert NONDET=0.1 rate=50: valid=yes ok=478  fail=508  info=0    msgs/op=2.6288033 anomalies=-  20261229T174442.572Z

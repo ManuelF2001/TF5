@@ -1,0 +1,10 @@
+G0 #0
+Let:
+  T1 = {:index 1649, :time 16983007839, :type :ok, :process 2, :f :txn, :value [[:append 66 8] [:append 66 9] [:append 64 9]]}
+  T2 = {:index 1664, :time 17135918781, :type :ok, :process 4, :f :txn, :value [[:append 68 3] [:append 64 10] [:r 68 [1 2 3]] [:append 66 11]]}
+  T3 = {:index 1679, :time 17288935156, :type :ok, :process 4, :f :txn, :value [[:r 68 [1 2 3 4 5 6]] [:append 66 12] [:append 66 13]]}
+
+Then:
+  - T1 < T2, because T2 appended 10 after T1 appended 9 to 64.
+  - T2 < T3, because T3 appended 12 after T2 appended 11 to 66.
+  - However, T3 < T1, because T1 appended 8 after T3 appended 13 to 66: a contradiction!

@@ -1,0 +1,40 @@
+G2-item #0
+Let:
+  T1 = {:index 61, :time 2495527594, :type :ok, :process 1, :f :txn, :value [[:r 8 [1 2 3 4 5 6 7]] [:r 8 [1 2 3 4 5 6 7]] [:append 10 1] [:append 10 2]]}
+  T2 = {:index 58, :time 2445687240, :type :ok, :process 0, :f :txn, :value [[:r 9 [2 3 4 5 8 9 10 11 12 13 14 15 16]] [:r 5 nil] [:r 6 nil] [:append 8 8]]}
+  T3 = {:index 66, :time 2547044215, :type :ok, :process 2, :f :txn, :value [[:append 5 1] [:r 10 nil] [:append 7 9]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 8 to 8.
+  - T2 < T3, because T2 observed the initial (nil) state of 5, which T3 created by appending 1.
+  - However, T3 < T1, because T3 observed the initial (nil) state of 10, which T1 created by appending 1: a contradiction!
+
+
+G2-item #1
+Let:
+  T1 = {:index 10, :time 658286860, :type :ok, :process 4, :f :txn, :value [[:r 8 nil] [:r 9 nil] [:append 8 1] [:r 7 nil]]}
+  T2 = {:index 12, :time 709038124, :type :ok, :process 5, :f :txn, :value [[:r 8 nil] [:append 9 2] [:r 8 nil] [:r 9 [2]]]}
+
+Then:
+  - T1 < T2, because T1 observed the initial (nil) state of 9, which T2 created by appending 2.
+  - However, T2 < T1, because T2 observed the initial (nil) state of 8, which T1 created by appending 1: a contradiction!
+
+
+G2-item #2
+Let:
+  T1 = {:index 241, :time 10574654814, :type :ok, :process 1, :f :txn, :value [[:r 14 [1 2 3 4 5 6 7 8 9 10 12]] [:append 16 5]]}
+  T2 = {:index 240, :time 10524835902, :type :ok, :process 0, :f :txn, :value [[:append 14 13] [:append 14 14] [:r 16 [1 2 3 4]] [:r 16 [1 2 3 4]]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 13 to 14.
+  - However, T2 < T1, because T2 did not observe T1's append of 5 to 16: a contradiction!
+
+
+G2-item #3
+Let:
+  T1 = {:index 210, :time 9143628047, :type :ok, :process 0, :f :txn, :value [[:r 14 [1 2 3 4 5 6 7 8]] [:append 15 13]]}
+  T2 = {:index 213, :time 9244830816, :type :ok, :process 2, :f :txn, :value [[:r 15 [1 2 3 4 5 6 7 8 9 10 11 12]] [:r 15 [1 2 3 4 5 6 7 8 9 10 11 12]] [:r 15 [1 2 3 4 5 6 7 8 9 10 11 12]] [:append 14 9]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 9 to 14.
+  - However, T2 < T1, because T2 did not observe T1's append of 13 to 15: a contradiction!

@@ -1,0 +1,16 @@
+G-single-item #0
+Let:
+  T1 = {:index 99, :time 5317487289, :type :ok, :process 0, :f :txn, :value [[:r 10 [2]] [:r 7 [1 2 3 4 5]] [:r 10 [2]] [:append 10 3]]}
+  T2 = {:index 105, :time 5470762465, :type :ok, :process 3, :f :txn, :value [[:append 4 3] [:append 7 6] [:append 6 4]]}
+  T3 = {:index 118, :time 6031499327, :type :ok, :process 1, :f :txn, :value [[:append 10 7] [:append 7 7] [:r 6 [1 2 3 4 5]] [:r 11 [1 2 3]]]}
+  T4 = {:index 119, :time 6032598153, :type :ok, :process 3, :f :txn, :value [[:r 5 [1]] [:append 10 8] [:append 11 5]]}
+  T5 = {:index 135, :time 6745336378, :type :ok, :process 4, :f :txn, :value [[:append 11 6] [:append 10 14]]}
+  T6 = {:index 140, :time 6846874137, :type :ok, :process 5, :f :txn, :value [[:r 10 [1 2 5 6 7 8 9 10 11 12 13 14]] [:append 10 15] [:r 10 [1 2 5 6 7 8 9 10 11 12 13 14 15]]]}
+
+Then:
+  - T1 < T2, because T1 did not observe T2's append of 6 to 7.
+  - T2 < T3, because T3 appended 7 after T2 appended 6 to 7.
+  - T3 < T4, because T4 appended 8 after T3 appended 7 to 10.
+  - T4 < T5, because T5 appended 6 after T4 appended 5 to 11.
+  - T5 < T6, because T6 appended 15 after T5 appended 14 to 10.
+  - However, T6 < T1, because T1 appended 3 after T6 appended 15 to 10: a contradiction!

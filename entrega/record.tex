@@ -1,0 +1,238 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\run}[1]{\texttt{store/txn-list-append/#1}}
+\newcommand{\rn}[1]{\texttt{#1}}
+
+% Lab record: at most three pages. Keep the section structure.
+
+\title{Fault-Tolerant Distributed Systems -- Lab record}
+\author{Lab \textbf{5} -- Group \textbf{7}:\\ Francisco Maia (PG65408), Rui Castro (PG65440), Manuel Fernandes (PG61151)}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-3em}
+
+\section*{1. Claim}
+
+\noindent\emph{Under assumptions} $N=3$ servers running the Raft log of
+Lab~4 (\texttt{raftlog.py}); the network may delay, drop and partition
+messages; every replica starts from the same (empty) state,
+\emph{if at most} $f=1$ server \emph{fails by} being cut off (a majority
+stays connected), \emph{the service guarantees}:
+(i)~\emph{active replication} (\texttt{active.py}) is strictly
+serializable \emph{only if the engine is deterministic}: the log gives
+every replica the same transactions in the same order, but not the same
+outcome; with local aborts (\texttt{NONDET=0.1}) replicas diverge and
+clients read values of transactions they were told aborted;
+(ii)~\emph{certification} (\texttt{cert.py}) is strictly serializable
+even with a non-deterministic engine, because only the delegate executes,
+and every replica decides with a deterministic test on data in the log.\\
+\emph{Evidence:} without faults both are valid (\rn{173109.553Z},
+\rn{173819.949Z}); with \texttt{NONDET=0.1} active is invalid at rates
+10 and 50 (\rn{173147.039Z}, \rn{173655.185Z}) and certification is valid
+(\rn{173928.209Z}, \rn{174442.572Z}); certification is valid under
+partitions (\rn{173852.739Z}). Weakening the test breaks it in 6/6 runs.
+All runs: \run{20261229T}\emph{hhmmss}, 3 nodes, 20\,s, rate 10 unless stated.\\
+\emph{Not covered:} crashes and restarts (Raft state is not persisted),
+5 nodes, latency, more than one run per configuration in Part~4, and
+any claim about availability (transactions answered \emph{no leader},
+error~11, or timed out).
+
+\section*{2. Design and predictions}
+
+\textbf{Part 0/1 (active).} The log gives the same initial state, the same
+transactions and the same order; the database must give a deterministic
+outcome (same state + same transaction $\Rightarrow$ same result and
+same commit/abort). In \texttt{active.py} the node the client contacts
+only \texttt{submit}s; \emph{every} node executes each transaction in
+\texttt{apply}, when it learns the entry is committed, in log order; the
+contacted node answers with \emph{its own} outcome (via \texttt{done}).
+Other sources of non-determinism in a real server: concurrent execution
+with locks (thread scheduling decides the serial order and the deadlock
+victim) and functions such as \texttt{now()}, \texttt{random()} or
+sequences filled in concurrently. To be deterministic it must give up
+intra-replica concurrency (execute serially, or a deterministic schedule
+with read/write sets declared in advance), and evaluate such functions
+once and log the value; and never abort for local reasons.
+
+\textbf{Part 2 (T1 at n0, T2 at n1, indexes 7 and 8).} T1 read $x=[\,]$,
+missing T2's \texttt{append x 2}: T1$\xrightarrow{rw}$T2; T2 read
+$y=[\,]$, missing T1's \texttt{append y 1}: T2$\xrightarrow{rw}$T1. The
+cycle (G2, write skew) is not serializable. At index 8 every server must
+know that T2 read $y$ on a state that did not include index~7, and that
+index~7 wrote $y$.
+
+\textbf{Our design.} \emph{Entry:} \texttt{txn\_id}, \texttt{delegate},
+\texttt{base} (= \texttt{raftlog.applied()} when the delegate executed),
+\texttt{read\_set}, \texttt{write\_set}, \texttt{writes} (the new value
+of each written key, as returned by \texttt{db.execute}).
+\emph{Test} (at every replica, in log order): keep
+\texttt{last\_write[k]} = index of the last committed entry that wrote
+$k$; abort the entry if some $k\in$ \texttt{read\_set} $\cup$
+\texttt{write\_set} has \texttt{last\_write[k]} $>$ \texttt{base};
+otherwise \texttt{db.install(writes)} and set \texttt{last\_write[k]} to
+the index. It only uses the log and the decisions of earlier entries, so
+all replicas decide the same. \emph{Reply:} \texttt{txn\_ok} with the
+delegate's result on commit, error~30 on abort; a local abort at the
+delegate is error~14 and never enters the log. Read-only transactions go
+through the log too: answered at once by the delegate, they read a state
+that is consistent (serializable, a prefix of the log) but possibly
+stale, as \texttt{LOCAL\_READS} in Lab~4: not strictly serializable.
+The test is traced as \texttt{certify} (index, decision, base, keys
+checked, conflicts \texttt{[k, last\_write[k]]}).
+
+\textbf{What breaks without each part of the test.}
+Without the \emph{read set} (variant b, snapshot isolation): write skew,
+exactly the T1/T2 example, observed as G2-item in 3/3 runs (Section~3).
+Without the \emph{write set} (variant a): since \texttt{writes} carries
+whole lists, two concurrent appends to $x$ computed on the same base
+both commit and the second overwrites the first: \texttt{append x 3}
+and \texttt{append x 4} on $x=[1]$ commit $x=[1,3]$ then $x=[1,4]$, and
+3 is lost although its client got \texttt{txn\_ok}. Observed as
+incompatible-order in 3/3 runs (Section~3). Without \emph{base} (i.e.\
+comparing with nothing), no conflict can be detected at all.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.1cm}p{4.2cm}p{4.6cm}p{3.6cm}@{}}
+\toprule
+Scenario & Predicted & Observed (runs) & Why it differs \\
+\midrule
+active, no faults & strictly serializable & valid (\rn{173109.553Z}) & -- \\
+active, \texttt{NONDET=0.1} & replicas diverge, reads of aborted txns &
+invalid: G1a, incompatible-order, G1c, G-single (\rn{173147.039Z}) & -- \\
+cert, no faults / partition / \texttt{NONDET} & valid & valid, valid, valid
+(\rn{173819.949Z}, \rn{173852.739Z}, \rn{173928.209Z}) & -- \\
+(a) read keys only & lost append, lost update, ww cycles (G0/G2) &
+invalid 3/3: incompatible-order, G0, G1c, G-single (\rn{174007.090Z},
+\rn{174040.647Z}, \rn{174120.343Z}) & the lost append shows as
+incompatible-order, not as \emph{lost-update} \\
+(b) written keys only (SI) & no lost append; write skew (G2, G-single,
+-realtime) & invalid 3/3: G2-item, G-single-item-realtime
+(\rn{174154.094Z}, \rn{174226.890Z}, \rn{174259.058Z}) & as predicted \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{3. Evidence}
+
+\textbf{Part 1, q.\,2 -- G1a in active replication} (\rn{173147.039Z}).
+Process p5 sent \texttt{[append 9 16, r 9]} to n2 (t=3.457\,s); it is
+log entry 30. \texttt{./timeline.py -{}-event abort} shows
+\texttt{n2 abort index=30} only: n2's engine aborted it and answered
+p5 \texttt{:abort} (error 14, ``surely did not take place''), while n0
+and n1 executed and installed it. Then p0, through n0 (t=3.750), and p1,
+through n1 (t=3.851), read \texttt{9 = [\dots\ 15 16]}: Elle reports G1a
+(read of an aborted write; history ops 67 and 71). p2, through n2
+(t=3.903), reads 9 \emph{without} 16. The copies also differ elsewhere:
+n0's list for key 9 lacks 7 and n2's lacks 4 (by timing, entry 7 =
+\texttt{append 9 4} aborted only at n2, and entry 13 = \texttt{append 9 7}
+only at n0), so reads of key 9 are not prefixes of each other
+(incompatible-order).
+
+\textbf{Part 3, q.\,2 (a) -- a lost append} (\rn{174007.090Z},
+\texttt{CERT=r}). Key 10 was \texttt{[1,2]} after index 26. Entry 28,
+\texttt{c9.5} = p3's \texttt{[append 4 1, r 8, append 10 3, r 10]},
+delegate n0, \texttt{base=27}, checked \texttt{[8,10]}, no conflict:
+\emph{commit}, installs $10=[1,2,3]$ (p3 reads \texttt{[1 2 3]}).
+Entry 30, \texttt{c11.5} = p5's \texttt{[r 7, append 8 11, append 10 4]},
+delegate n2, \emph{also} \texttt{base=27}, so its \texttt{writes} has
+$10=[1,2,4]$; it checked only \texttt{[7]}: \emph{commit} at all three
+nodes, overwriting $[1,2,3]$. Both clients got \texttt{txn\_ok}, but 3 is
+gone: later reads return \texttt{[1 2 4 6 7 8 9]}, and Elle reports
+incompatible-order for key 10 (\texttt{[1 2 3]} vs.\ \texttt{[1 2 4 \dots]}).
+With the full test, entry 30 checks key 10 with \texttt{last\_write[10]=28
+$>$ 27} and aborts.
+
+\textbf{(b) -- write skew} (\rn{174154.094Z}, \texttt{CERT=w}, Elle
+G2-item \#0). Entry 40 (\texttt{c11.7}, p5 via n2, base 39):
+\texttt{[r 8, append 11 4]}; entry 42 (\texttt{c7.9}, p1 via n1, base 39):
+\texttt{[r 11 $\to$ [1 2 3], r 8, append 8 15]}. Entry 42 checked only
+\texttt{[8]} (\texttt{last\_write[8]} $\le$ 39) and committed, although
+\texttt{last\_write[11]}=41 $>$ 39: each read missed the other's append,
+the T1/T2 cycle of Part~2. \emph{Why (b) never loses an append}: an entry
+that writes $k$ commits only if no entry after its base wrote $k$, so
+the value it installs was computed on a state that already contained
+every committed append to $k$; it extends the list, never replaces a
+newer one.
+
+\textbf{Part 4 -- comparison.} One run per cell; commits = ok;
+aborts = error 30 (cert) / 14 (only with \texttt{NONDET}); 11 = no
+leader; msgs/op from \texttt{./txnsummary.py}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrp{4.7cm}@{}}
+\toprule
+ & commits & aborts (30) & no leader (11) & msgs/op & valid with \texttt{NONDET=0.1} \\
+\midrule
+active, rate 10 (\rn{173109.553Z}) & 199 & 0 & 6 & 8.92 & no: 24 aborts (14), G1a\dots\ (\rn{173147.039Z}) \\
+active, rate 50 (\rn{173620.447Z}) & 962 & 0 & 17 & 2.77 & no: 115 aborts (14), G0, G1a, G2\dots\ (\rn{173655.185Z}) \\
+cert, rate 10 (\rn{173819.949Z}) & 161 & 36 & 4 & 9.00 & yes: 14 (30) + 21 (14) (\rn{173928.209Z}) \\
+cert, rate 50 (\rn{174408.839Z}) & 515 & 440 & 16 & 2.75 & yes: 391 (30) + 102 (14) (\rn{174442.572Z}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\emph{Messages}: equal for both, one log entry per transaction.
+They are mostly Raft heartbeats (every 50\,ms to 2 followers, plus replies,
+$\approx$80/s), so msgs/op falls from $\approx$9 to $\approx$2.8 when
+the rate goes from 10 to 50 (our estimate from the constants in
+\texttt{raftlog.py}). Certification entries are larger (they carry whole
+lists); we did not measure bytes. \emph{Aborts}: active never aborts
+(transactions run serially in log order, so they cannot conflict) but
+needs a deterministic engine and executes everything 3 times;
+certification executes once but aborts every transaction that overlaps a
+conflicting commit between its base and its index: 18\% at rate 10 and
+45\% at rate 50. \emph{Suits}: active -- deterministic engine (stored
+procedures), short transactions, frequent conflicts, cheap execution;
+certification -- off-the-shelf (non-deterministic) engine, rare conflicts,
+transactions expensive to execute with small write sets; long transactions
+widen the base-to-index window and raise the abort rate.
+
+\section*{4. Limitations and open questions}
+
+One run per configuration in Part~4 and three in Part~3.2: rates are not
+averages. We did not crash nodes (Raft is in memory), nor test 5 nodes or
+latency. We did not run the variant where the delegate answers read-only
+transactions at once (our claim about it is by analysis). We did not
+measure bytes per message, nor where the 45\% aborts at rate 50 come from
+(hot keys vs.\ the lag of \texttt{base} at followers). Next: repeat
+Part~4 runs, count read-only vs.\ update aborts from the
+\texttt{certify} traces, and run \texttt{MS\_CRASH} with the leader.
+
+\section*{5. AI log}
+
+Assistant: Claude Code. \textbf{Prompt 1}: ``complete Lab 5 from start to
+end'' (runs, design, implementation, record). Following
+\texttt{kit/AGENTS.md}, the assistant ran Part~1, then stopped and asked
+for the group's design and predictions instead of choosing them.
+\textbf{Prompt 2}: our design (entry, test, reply) and predictions for
+(a)/(b), as in Section~2. The assistant implemented it in
+\texttt{cert.py}; it flagged one ambiguity it resolved itself (our
+``values or appends'' in \texttt{writes}: it used values, as returned by
+\texttt{db.execute}) and added the \texttt{CERT=r|w|rw} switch to run the
+variants. Our prediction for (a) included \emph{lost-update}; Elle
+reported the lost append as incompatible-order. The anomaly explanations
+(Section~3) and the Part~0/1/2 answers were drafted by the assistant from
+the traces and the code; \textbf{to do by the group}: check them, and
+record here anything corrected or rejected.
+
+\section*{6. Contributions}
+
+\begin{itemize}
+\item Manuel Fernandes: \dots
+\item Francisco Maia: \dots
+\item Rui Castro: \dots
+\end{itemize}
+
+\end{document}
